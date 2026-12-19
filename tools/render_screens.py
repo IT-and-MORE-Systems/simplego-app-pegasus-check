@@ -490,8 +490,8 @@ SCREENS = [
 
 def find_chrome(arg=None):
     cands = [arg, os.environ.get("CHROME"), shutil.which("google-chrome"), shutil.which("chromium"),
-             r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-             r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"]
+             os.path.join(os.environ.get("ProgramFiles", ""), "Google", "Chrome", "Application", "chrome.exe"),
+             os.path.join(os.environ.get("ProgramFiles(x86)", ""), "Google", "Chrome", "Application", "chrome.exe")]
     for c in cands:
         if c and os.path.exists(c):
             return c
