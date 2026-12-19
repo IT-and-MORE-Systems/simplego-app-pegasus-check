@@ -12,7 +12,7 @@ dist/
 out/
 
 # The Inter font is downloaded by tools/fetch_fonts.py (SIL OFL), not committed
-screens/fonts/*.ttf
+screens/fonts/
 
 # Local configuration and data that may hold secrets or phone data: never commit
 *.local
