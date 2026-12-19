@@ -1,0 +1,95 @@
+# Trademark Notice / Markenrechtliche Hinweise
+
+SimpleGo Pegasus - Third-Party Trademark Information
+
+---
+
+## English
+
+### Trademark Disclaimer
+
+SimpleGo Pegasus is an independent, open-source project. It is not affiliated with, endorsed by, sponsored by, or officially connected with any of the owners named below.
+
+**About the name.** "Pegasus" is also the name of the spyware that NSO Group sells. SimpleGo Pegasus is *not* that software, does not contain it, was not made by or with NSO Group, and does the opposite: it looks for traces of it. We chose the name because it says what the App looks for. **The name is a working name pending a trademark and naming check** (see below). It may change before the first public release.
+
+### Third-Party Trademarks
+
+| Trademark | Owner | Our usage |
+|---|---|---|
+| Pegasus | NSO Group Technologies Ltd. (as the name of its spyware product; many unrelated parties use the word for other products) | named only to say what the App looks for |
+| Predator | Intellexa alliance / Cytrox (name of a spyware product) | named only to say what the App looks for |
+| Graphite | Paragon Solutions (name of a spyware product) | named in help texts |
+| Candiru, RCS Lab | their owners | named in help texts |
+| MVT, Mobile Verification Toolkit, AndroidQF | the MVT project (copyright holders of the MVT files) | the program the App runs as a separate process |
+| Amnesty International | Amnesty International | named as a source of tools and lists and as a place to get help; no logo |
+| Access Now | Access Now | named as a place to get help; no logo |
+| Reporters Without Borders (RSF) | Reporters sans frontières | named as a place to get help; no logo |
+| Citizen Lab | The Citizen Lab, University of Toronto | named as a source in the help texts |
+| Apple, iPhone, iMessage, FaceTime, Lockdown Mode | Apple Inc. | named to describe the phone being checked and its settings |
+| Android, Google, Google Pixel | Google LLC | named to describe the phone being checked and its settings |
+| GrapheneOS | GrapheneOS project | named in the protection advice |
+| Tor | The Tor Project, Inc. | the network used to download public lists; no onion logo |
+| WhatsApp | WhatsApp LLC / Meta Platforms, Inc. | named in a help text and as a data source MVT reads |
+| Samsung | Samsung Electronics Co., Ltd. | named in one help text |
+| Linux | Linus Torvalds | the operating system family the App runs on |
+| Inter | Rasmus Andersson | typeface (SIL Open Font License 1.1) |
+
+All other trademarks belong to their owners.
+
+### What We Do Not Claim
+
+- No ownership of these trademarks
+- No official partnership or endorsement; above all none by NSO Group, Amnesty International, Access Now or the MVT project
+- No use of logos or brand assets of these owners
+- No implication of approval by them
+
+### Name check (first look, 2026-12-19, not legal advice)
+
+- "Pegasus" is widely used as a name for software and apps (for example an e-mail client, a scientific workflow system, accounting software, an airline's app). Several PEGASUS word marks in software classes are reported in the US, and the EU registers were not checked. We found no PEGASUS software mark owned by NSO Group; "Pegasus" appears to be its product name only.
+- We found no existing app that is both called "Pegasus" and is a spyware detector. We found no collision with the exact phrase "SimpleGo Pegasus". Other detection tools avoid the word in their names and use it only in descriptions.
+- The larger risk is confusion: users, journalists or app-store reviewers may think the App is NSO's product or contains it. Using "Pegasus" in the descriptive text ("checks for traces of Pegasus and similar spyware") is safer than using it in the product name.
+- To do before a public release: search EUIPO eSearch plus, TMView, DPMA and USPTO for PEGASUS in classes 9, 42 and 45, check the app stores, and decide with a lawyer whether to keep the name. The report of this work lists alternative names.
+
+### Legal Basis
+
+EU: Article 14(1)(c) of Directive (EU) 2015/2436. Germany: Section 23 MarkenG.
+
+### Contact
+
+Trademark concerns: https://github.com/IT-and-MORE-Systems/simplego-app-pegasus/issues
+
+---
+
+## Deutsch
+
+### Markenhinweis
+
+SimpleGo Pegasus ist ein unabhängiges Open-Source-Projekt. Es steht in keiner Verbindung zu den oben und unten genannten Inhabern und wird von ihnen weder unterstützt noch gesponsert.
+
+**Zum Namen.** "Pegasus" ist auch der Name der Spyware, die die NSO Group verkauft. SimpleGo Pegasus ist *nicht* diese Software, enthält sie nicht, wurde nicht von oder mit der NSO Group gemacht und tut das Gegenteil: Es sucht nach ihren Spuren. Wir haben den Namen gewählt, weil er sagt, wonach die App sucht. **Der Name ist ein Arbeitsname, der noch auf Marken- und Namensrechte geprüft wird** (siehe unten). Er kann sich vor der ersten öffentlichen Veröffentlichung ändern.
+
+### Marken Dritter
+
+Die Tabelle oben nennt Marke, Inhaber und unsere Verwendung. Alle übrigen Marken gehören ihren jeweiligen Inhabern.
+
+### Was wir nicht beanspruchen
+
+- Kein Eigentum an diesen Marken
+- Keine offizielle Partnerschaft oder Billigung, vor allem keine durch die NSO Group, Amnesty International, Access Now oder das MVT-Projekt
+- Keine Verwendung von Logos oder Markenwerten dieser Inhaber
+- Keine Andeutung einer Genehmigung durch sie
+
+### Namensprüfung (erster Blick, 19.12.2026, keine Rechtsberatung)
+
+- "Pegasus" wird häufig als Name für Software und Apps benutzt (zum Beispiel für einen E-Mail-Client, ein wissenschaftliches Workflow-System, Buchhaltungssoftware, die App einer Fluggesellschaft). In den USA sind mehrere PEGASUS-Wortmarken in Softwareklassen gemeldet, die EU-Register wurden nicht geprüft. Eine PEGASUS-Softwaremarke der NSO Group haben wir nicht gefunden; "Pegasus" scheint nur ihr Produktname zu sein.
+- Eine App, die sowohl "Pegasus" heißt als auch Spyware erkennt, haben wir nicht gefunden. Mit dem genauen Namen "SimpleGo Pegasus" haben wir keine Kollision gefunden. Andere Erkennungswerkzeuge vermeiden das Wort im Namen und benutzen es nur in der Beschreibung.
+- Das größere Risiko ist Verwechslung: Nutzende, Journalisten oder Prüfer von App-Stores könnten die App für ein Produkt der NSO halten oder glauben, sie enthalte es. "Pegasus" im Beschreibungstext ("sucht nach Spuren von Pegasus und ähnlicher Spyware") ist sicherer als im Produktnamen.
+- Vor einer öffentlichen Veröffentlichung: PEGASUS in EUIPO eSearch plus, TMView, DPMA und USPTO für die Klassen 9, 42 und 45 recherchieren, die App-Stores prüfen und mit einer Anwältin oder einem Anwalt entscheiden, ob der Name bleibt. Der Bericht zu dieser Arbeit nennt Alternativen.
+
+### Rechtsgrundlage
+
+EU: Art. 14 Abs. 1 lit. c der Richtlinie (EU) 2015/2436. Deutschland: § 23 MarkenG.
+
+### Kontakt
+
+Markenrechtliche Anliegen: https://github.com/IT-and-MORE-Systems/simplego-app-pegasus/issues
