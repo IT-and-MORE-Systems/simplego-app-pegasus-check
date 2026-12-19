@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Engine environment (hash-locked)
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --require-hashes -r engine/requirements-dev.lock -r engine/requirements.lock
+      - name: Unit tests
+        run: .venv/bin/python -m pytest -q
+
+  mvt:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Environments (hash-locked)
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --require-hashes -r engine/requirements-dev.lock -r engine/requirements.lock
+          python -m venv mvt-venv
+          mvt-venv/bin/pip install --require-hashes --no-deps -r engine/pegasus/data/mvt-requirements.txt
+      - name: MVT public test artifacts (pinned tag, outside the repository)
+        run: tools/fetch_mvt_test_artifacts.sh "$RUNNER_TEMP/mvt-src"
+      - name: Tests with the real, pinned MVT
+        env:
+          PEGASUS_MVT_VENV: ${{ github.workspace }}/mvt-venv
+          PEGASUS_MVT_ARTIFACTS: ${{ runner.temp }}/mvt-src/tests/artifacts
+        run: .venv/bin/python -m pytest -q
