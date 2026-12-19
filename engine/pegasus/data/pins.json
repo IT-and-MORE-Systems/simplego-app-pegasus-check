@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "note": "Pinned third-party programs. They run as separate processes and are never copied into this repository.",
+  "mvt": {
+    "version": "2026.12.17",
+    "license": "MVT License 1.1 (adapted MPL 2.0, with a Consensual Use Restriction)",
+    "source": "https://github.com/mvt-project/mvt",
+    "source_tag_commit": "420534b5211484a226fa109bfc49c7a0aecc2f84",
+    "wheel_sha256": "787c78a70c1e8e4ee37fb1cafec0bb8349e6cc4d0ce34aeb9f77ad1511a08758",
+    "sdist_sha256": "dd10b15fa56ada40e7a8e8cdc52654e07cfe7ce1335b09d80c4618f8caa752e0",
+    "lock_file": "mvt-requirements.txt",
+    "lock_sha256": "c9771c0164891133616df851959d6ea7f5f2fe1c962acff207e1ca7793d11900"
+  },
+  "pymobiledevice3": {
+    "version": "11.78.1",
+    "license": "GPL-3.0-or-later",
+    "source": "https://github.com/doronz88/pymobiledevice3",
+    "lock_file": "pymobiledevice3-requirements.txt",
+    "lock_sha256": "e87be637020316e33816d8d61b984acf9717426c6bee14aca394947800fe0464",
+    "purpose": "iPhone: make an encrypted, iTunes-compatible backup (MVT's current recommendation)"
+  },
+  "androidqf": {
+    "version": "1.8.3",
+    "license": "MVT License 1.1",
+    "source": "https://github.com/mvt-project/androidqf",
+    "assets": {
+      "linux_amd64": {"name": "androidqf_linux_amd64_1.8.3", "sha256": "59e6071fd41c4cee71f31f9a179ac3ebf9e783cece8422d89a73452335369ebe"},
+      "linux_arm64": {"name": "androidqf_linux_arm64_1.8.3", "sha256": "c2c729058e4cb96150e98b0a9f1ab211e179743a4e5d64dd37a3e9f3fd49d619"},
+      "windows_amd64": {"name": "androidqf_windows_amd64_1.8.3_unsigned.exe", "sha256": "2a5aa89b8aa2145d1246372ef3310ffd1e6d8a457c59b0a232c3de79892d4650"}
+    },
+    "purpose": "Android: collect the data MVT checks (replaces the removed MVT check-adb)"
+  },
+  "indicator_index": "https://raw.githubusercontent.com/mvt-project/mvt-indicators/main/indicators.yaml"
+}
