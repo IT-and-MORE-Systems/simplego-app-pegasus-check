@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Build and render output
+build/
+dist/
+out/
+
+# The Inter font is downloaded by tools/fetch_fonts.py (SIL OFL), not committed
+screens/fonts/*.ttf
+
+# Local configuration and data that may hold secrets or phone data: never commit
+*.local
+*.local.json
+local_keys/
+key.txt
+*.age
+*.sealed
+vault.json
+captures/
+*.pcap
+*.pcapng
+backups/
+acquisitions/
+mvt-output/
+*.ab
+Manifest.db
+.env
+
+# Test caches (MVT's public test artifacts stay outside the repository)
+.cache/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
