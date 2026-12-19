@@ -262,7 +262,7 @@ def s_connect_ios(lang):
             '<p class="t" style="text-align:left;margin-top:14px;font-size:14px">%s</p></div></div></div>') % (
         E(t(lang, "connect_ios.title")), _steps(lang, keys, 1), E(t(lang, "connect_ios.password_label")),
         "Min. 8" if lang == "en" else "Mind. 8", E(t(lang, "common.back")), E(t(lang, "connect_ios.start_backup")),
-        '<div class="icobox" style="width:70px;height:70px">%s</div>' % ico("phone"), '<span style="color:var(--gold)">— — —</span>',
+        '<div class="icobox" style="width:70px;height:70px">%s</div>' % ico("phone"), '<span style="color:var(--gold)">- - -</span>',
         '<div class="icobox" style="width:70px;height:70px">%s</div>' % ico("usb"),
         E(t(lang, "connect_ios.status_found")), E(t(lang, "connect_ios.note")))
     return frame(lang, "check", main)
