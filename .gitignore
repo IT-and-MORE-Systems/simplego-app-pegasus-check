@@ -43,3 +43,9 @@ Manifest.db
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Android / Gradle
+android/.gradle/
+android/**/build/
+android/local.properties
+.kotlin/

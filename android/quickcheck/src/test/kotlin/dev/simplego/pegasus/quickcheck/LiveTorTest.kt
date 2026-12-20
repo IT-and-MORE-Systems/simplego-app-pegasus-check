@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (c) 2026 IT and More Systems (SimpleGo)
+package dev.simplego.pegasus.quickcheck
+
+import kotlin.test.*
+
+/**
+ * The public lists over a real Tor. Runs only when PEGASUS_TOR_SOCKS=host:port is set (Orbot on a phone,
+ * a Tor on the PC), otherwise it is skipped. Nothing about a phone is involved: the snapshot is synthetic and
+ * the one "planted" app id is taken from a real public list.
+ */
+class LiveTorTest {
+    private val socks = System.getenv("PEGASUS_TOR_SOCKS").orEmpty()
+
+    @Test fun realListsOverTorAndAPlantedPublicAppId() {
+        if (socks.isEmpty()) { println("skipped: PEGASUS_TOR_SOCKS not set"); return }
+        val fetcher = TorFetcher(socks.substringBefore(":"), socks.substringAfter(":").toInt())
+        val store = ListStore(TestData.tmp())
+        val m = store.update(fetcher, { fetcher.isTor() })
+        println("LIVE lists=${m.items.size} entries=${m.items.sumOf { it.entries }} newest=${m.newestEntry()} fetched=${m.fetchedAt.take(10)}")
+        assertTrue(m.items.size >= 10); assertEquals("tor", m.via)
+        val lists = store.load()
+        val (item, list) = lists.first { it.second.appIds.isNotEmpty() }
+        val planted = list.appIds.first()
+        val certList = lists.firstOrNull { it.second.certHashes.isNotEmpty() }
+        println("LIVE planted app id from \"${item.name}\" (${list.appIds.size} app ids in that list); cert-hash lists: ${lists.count { it.second.certHashes.isNotEmpty() }}")
+        val hit = QuickCheck(store).run("live1", TestData.consent("live1")) { TestData.benign.copy(apps = TestData.benign.apps + AppInfo(planted)) }
+        assertEquals(Verdict.SUSPICIOUS_ENTRY, hit.verdict)
+        assertTrue(hit.findings.any { it.value == planted && it.listName == item.name })
+        val miss = QuickCheck(store).run("live2", TestData.consent("live2")) { TestData.benign }
+        assertEquals(Verdict.NOTHING_SUSPICIOUS, miss.verdict)
+        if (certList != null) {
+            val h = certList.second.certHashes.first()
+            val viaCert = QuickCheck(store).run("live3", TestData.consent("live3")) { TestData.benign.copy(apps = listOf(AppInfo("invalid.example.x", certSha256 = listOf(h)))) }
+            assertEquals(Category.CERT, viaCert.findings.first().category)
+        }
+    }
+}
