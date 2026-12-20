@@ -3,7 +3,7 @@ id: what-it-can-and-cannot-find
 title: What the check can and cannot find, and why "no known traces" is not proof
 short: What it can and cannot find
 summary: The limits of public indicator lists, iPhone backups and Android collections.
-updated: 2026-12-19
+updated: 2026-12-20
 sources: S14, S15, S05
 ---
 ## What it can find
@@ -15,7 +15,7 @@ sources: S14, S15, S05
 ## What it cannot find
 
 - **Anything new or private.** Public lists only hold what has been published. MVT's own documentation says that public indicators are insufficient to decide that a device is "clean", and that relying on them alone can give a false sense of security. Experts also use lists that are not public.
-- **Traces that are no longer there.** Restarts, updates and cleanup routines in the spyware can remove traces. Android logs are limited and older entries are overwritten.
+- **Traces that are no longer there.** Restarts, updates and cleanup routines in the spyware can remove traces (for example, Amnesty International reported on 2021-07-18 that Pegasus on iOS no longer kept itself after a restart). Android logs are limited and older entries are overwritten.
 - **Things a backup does not hold.** An iPhone backup contains only part of what is on the phone. A full file-system dump is more complete, but it needs a jailbreak, and this App does not offer it. Android gives fewer useful data sources than iPhone, which is why the Android check is more limited.
 - **Spyware that leaves no trace in the data we read.**
 

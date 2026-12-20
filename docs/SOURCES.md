@@ -1,6 +1,6 @@
 # Sources for the knowledge and help section
 
-Every text in `engine/pegasus/data/knowledge/` is written in our own words and carries the date it was written (`updated:` in its header; the App shows the newest date). This file lists what each text rests on. It was checked on **2026-12-19**.
+Every text in `engine/pegasus/data/knowledge/` is written in our own words and carries the date it was written (`updated:` in its header; the App shows the newest date). This file lists what each text rests on. It was checked on **2026-12-19**; three texts were changed on 2026-12-20 (see their `updated:` lines).
 
 "Fetched" means a person or tool opened the page and read it on 2026-12-19. "Excerpt only" means the page could not be opened (it answered 403 or was blocked) and we know it only from a search-result excerpt or from a second source that cites it. Claims that rest on an excerpt only are worded cautiously or left out. Nothing is quoted at length.
 
@@ -47,7 +47,7 @@ Every text in `engine/pegasus/data/knowledge/` is written in our own words and c
 |---|---|---|
 | Factory reset after a finding | CPJ lists it as an option if the phone must stay in use. RSF and Access Now say it can destroy evidence and does not stop re-infection. | Do not reset; ask the experts first. |
 | Update before an examination | Access Now: update. BSI: update unless a forensic analysis is planned. | Left to the helpline; both views are named. |
-| Restart as protection | The 2021 reports describe Pegasus on iOS as not persistent. Citizen Lab's December 2026 Paragon report describes functions that survived restarts and updates. | A weak extra habit, not a protection. |
+| Restart as protection | Amnesty International (2021-07-18, S02) and RSF (2021-07-23, S18) describe Pegasus on iOS as not surviving a restart. Citizen Lab (2026-12-10, S21, Paragon in Thailand) describes functions built to survive restarts and updates. | A weak extra habit; every statement about surviving or not surviving a restart names its source and date in the text itself (rule from the project owner, 2026-12-20, checked by a test). |
 | Intrusion Logging scope | Google: Android 16 December update or newer. TechCrunch and Amnesty: Pixel only for now. | "Offered on Pixel phones first"; has to be on beforehand. |
 | Vendor status | Sanctions, ownership and contracts changed during 2025 and 2026. | The vendor list carries an "as of" date. |
 

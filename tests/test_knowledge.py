@@ -26,7 +26,7 @@ def test_every_topic_exists_dated_and_has_content(lang):
 
 def test_the_app_can_show_one_date():
     for lang in ("en", "de"):
-        assert knowledge.last_updated(lang) == "2026-12-19"
+        assert knowledge.last_updated(lang) == "2026-12-20"
 
 
 def test_german_and_english_cover_the_same_ground():
@@ -87,3 +87,21 @@ def test_help_texts_name_the_two_expert_organisations_in_both_languages():
 def test_sources_file_is_dated_and_marks_what_was_not_fetched():
     assert "2026-12-19" in SOURCES
     assert "excerpt only" in SOURCES.lower()
+
+
+RESTART_WORDS = re.compile(r"restart|reboot|neustart|persist|surviv|überleb|neu starten|nicht mehr gehalten", re.I)
+DATE = re.compile(r"\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4}")
+ORGS = re.compile(r"Citizen Lab|Amnesty|Reporters Without Borders|Reporter ohne Grenzen|RSF|CPJ|Committee to Protect", re.I)
+
+
+def test_every_statement_about_surviving_a_restart_names_source_and_date():
+    """Rule from the project owner (2026-12-20): in the text itself, not only in the sources file."""
+    checked = 0
+    for lang in ("en", "de"):
+        for t in knowledge.load(lang).values():
+            for line in t.body.splitlines():
+                if line.startswith("#") or not RESTART_WORDS.search(line):
+                    continue
+                checked += 1
+                assert DATE.search(line) and ORGS.search(line), (t.id, lang, line[:100])
+    assert checked >= 6

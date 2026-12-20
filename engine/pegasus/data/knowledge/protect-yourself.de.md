@@ -3,7 +3,7 @@ id: protect-yourself
 title: So schützen Sie sich
 short: So schützen Sie sich
 summary: Updates, Neustarts, Blockierungsmodus, Schutz unter Android, weniger Apps und getrennte Geräte, und wie weit jeder Schritt hilft.
-updated: 2026-12-19
+updated: 2026-12-20
 sources: S09, S10, S11, S12, S13, S17, S18, S19, S21, S23, S24
 ---
 Kein Schritt macht ein Telefon immun. Jeder macht einen Angriff schwerer, teurer oder auffälliger. Die Tabelle sagt, was man erwarten kann.
@@ -11,7 +11,7 @@ Kein Schritt macht ein Telefon immun. Jeder macht einen Angriff schwerer, teurer
 | Schritt | Was er bewirkt | Wie weit er reicht |
 |---|---|---|
 | Updates schnell installieren | Schließt bekannte Lücken. Mehrere dokumentierte Angriffe wurden durch Updates behoben. | Hilft nicht gegen eine Lücke, die noch niemand kennt. |
-| Regelmäßig neu starten | Bei iPhones kann ein Neustart manche Implantate stoppen, die nur im Arbeitsspeicher leben. | Eine schwache Zusatzgewohnheit. Citizen Labs Bericht vom Dezember 2026 zu einem Paragon-Fall beschreibt Funktionen, die Neustarts und Updates überlebten. |
+| Regelmäßig neu starten | Bei iPhones kann ein Neustart manche Implantate stoppen, die nur im Arbeitsspeicher leben (Reporter ohne Grenzen, 23.07.2021, zu Pegasus; Amnesty International, 18.07.2021, fand Pegasus unter iOS nach einem Neustart nicht mehr vor). | Eine schwache Zusatzgewohnheit. Citizen Lab berichtete am 10.12.2026 zu einem Paragon-Spyware-Fall in Thailand, dass manche Funktionen darauf angelegt waren, Neustarts und iOS-Updates zu überleben. |
 | Blockierungsmodus (iPhone) | Braucht iOS 16 oder neuer. Blockiert die meisten Anhangsarten in Nachrichten und Link-Vorschauen, einige komplexe Webfunktionen, unbekannte FaceTime-Anrufe und Konfigurationsprofile. | Verkleinert die Angriffsfläche deutlich. Apple verspricht nicht, dass er jeden Angriff stoppt. Er entfernt keine Spyware, die schon da ist. |
 | Erweiterter Schutz (Android) | Ein Schalter, der ein Bündel an Schutzmaßnahmen einschaltet. Wo verfügbar, gibt es auch Intrusion Logging, das Ereignisse aufzeichnet, die Fachleute später lesen können. | Die Aufzeichnung muss vorher an sein, sie lässt sich nicht nachträglich hinzufügen. 2026 wird sie zuerst auf Pixel-Telefonen angeboten. |
 | Google Advanced Protection Program (Konto) | Braucht einen Passkey oder Sicherheitsschlüssel, begrenzt den Zugriff Dritter und verschärft die Kontowiederherstellung. | Schützt das Konto, nicht das Telefon. |

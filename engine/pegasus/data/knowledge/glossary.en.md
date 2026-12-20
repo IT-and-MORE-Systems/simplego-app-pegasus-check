@@ -3,7 +3,7 @@ id: glossary
 title: Glossary
 short: Glossary
 summary: The words you meet in this App, in plain language.
-updated: 2026-12-19
+updated: 2026-12-20
 sources: S01, S03, S09, S10, S13, S14, S15
 ---
 ## Advanced Protection
@@ -58,7 +58,7 @@ A feature of Linux that gives a program its own, empty network. This App uses it
 An attack that needs one tap from you, usually on a link.
 
 ## Persistence
-Whether spyware survives a restart of the phone. Some implants do not, others do.
+Whether spyware survives a restart of the phone. Some implants do not: Amnesty International (2021-07-18) found Pegasus on iOS no longer kept itself after a restart. Others do: Citizen Lab reported on 2026-12-10, on a Paragon spyware case in Thailand, that some functions were built to survive restarts and iOS updates.
 
 ## STIX2
 A standard file format for sharing indicators. The lists this App uses are STIX2 files.

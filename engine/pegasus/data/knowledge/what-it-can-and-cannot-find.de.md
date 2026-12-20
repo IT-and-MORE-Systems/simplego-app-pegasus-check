@@ -3,7 +3,7 @@ id: what-it-can-and-cannot-find
 title: Was die Prüfung finden kann und was nicht, und warum "keine bekannten Spuren" kein Beweis ist
 short: Was sie finden kann und was nicht
 summary: Die Grenzen öffentlicher Indikatorlisten, von iPhone-Backups und Android-Sammlungen.
-updated: 2026-12-19
+updated: 2026-12-20
 sources: S14, S15, S05
 ---
 ## Was sie finden kann
@@ -15,7 +15,7 @@ sources: S14, S15, S05
 ## Was sie nicht finden kann
 
 - **Alles Neue oder Nichtöffentliche.** Öffentliche Listen enthalten nur, was veröffentlicht wurde. Die Dokumentation von MVT selbst sagt, dass öffentliche Indikatoren nicht ausreichen, um ein Gerät als "sauber" einzustufen, und dass man sich mit ihnen allein in falscher Sicherheit wiegen kann. Fachleute nutzen auch Listen, die nicht öffentlich sind.
-- **Spuren, die nicht mehr da sind.** Neustarts, Updates und Aufräumroutinen der Spyware können Spuren entfernen. Android-Protokolle sind begrenzt, ältere Einträge werden überschrieben.
+- **Spuren, die nicht mehr da sind.** Neustarts, Updates und Aufräumroutinen der Spyware können Spuren entfernen (zum Beispiel berichtete Amnesty International am 18.07.2021, Pegasus unter iOS habe sich nach einem Neustart nicht mehr gehalten). Android-Protokolle sind begrenzt, ältere Einträge werden überschrieben.
 - **Dinge, die ein Backup nicht enthält.** Ein iPhone-Backup enthält nur einen Teil dessen, was auf dem Telefon ist. Ein vollständiger Dateisystem-Abzug ist umfassender, braucht aber einen Jailbreak, und den bietet diese App nicht an. Android liefert weniger brauchbare Datenquellen als das iPhone, deshalb ist die Android-Prüfung begrenzter.
 - **Spyware, die in den gelesenen Daten keine Spur hinterlässt.**
 
