@@ -28,7 +28,7 @@ Eine Nachricht von Apple, die Ihnen sagt, dass Sie möglicherweise gezielt von S
 Eine optionale Einstellung auf iPhone, iPad und Mac, die viele Funktionen sperrt, die Angreifende nutzen, auf Kosten der Bequemlichkeit.
 
 ## Einvernehmliche Forensik
-Ein Gerät nur mit der informierten Einwilligung seiner Besitzerin oder seines Besitzers untersuchen. Die Lizenz von MVT verlangt das.
+Ein Gerät nur mit der informierten Einwilligung der Person untersuchen, die es benutzt. Die Lizenz von MVT verlangt das und nennt diese Person die Data Owner: wer das Gerät rechtmäßig benutzt hat, und das ist nicht immer die Besitzerin oder der Besitzer (Firmentelefon: die Mitarbeiterin oder der Mitarbeiter).
 
 ## Exploit
 Ein Stück Code, das einen Fehler in Software ausnutzt, damit sie etwas tut, was ihre Hersteller nicht vorgesehen haben.

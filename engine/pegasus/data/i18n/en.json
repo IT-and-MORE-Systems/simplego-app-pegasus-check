@@ -1,7 +1,8 @@
 {
-  "app.name": "SimpleGo Pegasus",
+  "app.name": "SimpleGo Pegasus Check",
   "app.tagline": "Check a phone for known traces of mercenary spyware",
   "app.offline_note": "Works offline. Nothing is sent anywhere.",
+  "app.independence": "SimpleGo Pegasus Check is independent. It is not affiliated with or endorsed by Amnesty International.",
   "app.version": "Version 0.1.0 alpha",
 
   "nav.check": "Check a phone",
@@ -23,7 +24,7 @@
   "common.android": "Android phone",
 
   "start.title": "Check a phone",
-  "start.subtitle": "Looks for known traces of Pegasus, Predator and other mercenary spyware. The phone's owner decides, and the data stays on this laptop.",
+  "start.subtitle": "Looks for known traces of Pegasus, Predator and other mercenary spyware. The person who uses the phone decides, and the data stays on this laptop.",
   "start.card_ios": "Check an iPhone",
   "start.card_ios_line": "Encrypted backup over USB, then the check",
   "start.card_android": "Check an Android phone",
@@ -36,14 +37,20 @@
   "start.lists_line": "Fetched {fetched} over Tor, newest entry {newest}",
   "start.lists_stale": "The lists are {days} days old. Update them over Tor before you check.",
   "start.how_title": "How a check goes",
-  "start.how_1": "The owner of the phone agrees to what is read",
+  "start.how_1": "The person who uses the phone agrees to what is read",
   "start.how_2": "The phone is connected by USB",
   "start.how_3": "The App compares, offline, with public lists",
   "start.how_4": "An honest result, which you can delete at any time",
-  "start.for_whom": "For the owner of the phone, or with the owner's own consent. There is no hidden or remote mode.",
+  "start.for_whom": "For the person who uses the phone, or with that person's own consent. There is no hidden or remote mode.",
 
   "consent.title": "Before we start: your consent",
-  "consent.intro": "This check reads private data from the phone. Only the owner of the phone can agree to it, and only if they are not under pressure. Please read each point and tick it.",
+  "consent.intro": "This check reads private data from the phone. Only the person who uses the phone can agree to it, and only if they are not under pressure. Please read each point and tick it.",
+  "consent.data_owner": "Who agrees",
+  "consent.data_owner_text": "The person who uses this phone must agree, in person. For a company phone that is the employee who uses it, not only the company. For a family phone it is the person who uses it, not only whoever paid for it.",
+  "consent.who_title": "Who is confirming?",
+  "consent.who_user": "I am the person who uses this phone",
+  "consent.who_owner_only": "I own or manage this phone, but someone else uses it",
+  "consent.who_owner_only_note": "Then the person who uses it must confirm, personally. The licence of the checking program requires that person's consent.",
   "consent.what_is_read": "What is read",
   "consent.what_is_read_text": "A copy of the phone's data that the check needs: messages, call and web traces, installed apps, system logs and settings. On an iPhone this is an encrypted backup. On an Android phone it is what AndroidQF collects, including SMS if you allow it.",
   "consent.privacy": "What this means for your privacy",
@@ -55,11 +62,11 @@
   "consent.limits": "What a result can and cannot say",
   "consent.limits_text": "The check compares with public lists of known traces. \"No known traces found\" is not proof that nothing is there. A suspicious trace is a reason to ask an expert, not a verdict.",
   "consent.own_free_choice": "My decision",
-  "consent.own_free_choice_text": "I am the owner of this phone, or its owner has agreed. I decide freely and nobody is forcing me.",
-  "consent.owner_present": "The owner of the phone is here and confirms this personally.",
+  "consent.own_free_choice_text": "I use this phone and I decide freely. Nobody is forcing me.",
+  "consent.owner_present": "The person who uses the phone is here and confirms this personally.",
   "consent.start": "I agree, start the check",
   "consent.cannot_skip": "The check cannot start until every point is ticked.",
-  "consent.license_note": "This consent step follows the licence of MVT, the program that does the check: it may be used only with the explicit, informed consent of the person whose data is read.",
+  "consent.license_note": "The licence of MVT, the program that does the check, allows it only with the informed consent of the Data Owner: the person who made legitimate use of the device, who is not always its owner.",
 
   "connect_ios.title": "Connect the iPhone",
   "connect_ios.step_cable": "Connect the iPhone to this laptop with a USB cable and unlock it.",
@@ -181,7 +188,7 @@
   "kb.not_advice": "General information, not legal or personal security advice.",
 
   "err.tor": "Tor is not reachable. The lists were not updated.",
-  "err.consent": "The check cannot start without the owner's consent.",
+  "err.consent": "The check cannot start without the consent of the person who uses the phone.",
   "err.vault": "The passphrase is wrong, or the data is damaged.",
   "err.runtime": "The checking program (MVT) is missing or is not the pinned version."
 }

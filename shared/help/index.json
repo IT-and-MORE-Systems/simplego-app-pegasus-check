@@ -234,29 +234,29 @@
       "files": {
         "en": {
           "path": "what-the-check-does.en.md",
-          "sha256": "3cb0d7b291ab7326b7ee559d5544d57973f4d7b5b9eb1d6ef852e3e8f1494ec0",
+          "sha256": "48daa5768b646c53b80a1452a3be405f2c6f0360888cfb185e454000843cf26e",
           "title": "What the check does, step by step",
           "short": "What the check does",
           "summary": "From consent to deletion: what is read, where it goes and what is compared.",
-          "updated": "2026-12-19",
+          "updated": "2026-12-20",
           "sources": [
             "S14",
             "S15"
           ],
-          "words": 371
+          "words": 383
         },
         "de": {
           "path": "what-the-check-does.de.md",
-          "sha256": "1024f93ad1efd02f95c4caad68284c8bdfc981be2ad9c287906d80d29226169e",
+          "sha256": "59006a03618bb788a73595d814f4944688cdfd9e93725cacbc006ccc0fb98acb",
           "title": "Was die Prüfung tut, Schritt für Schritt",
           "short": "Was die Prüfung tut",
           "summary": "Von der Einwilligung bis zum Löschen: was gelesen wird, wohin es geht und was verglichen wird.",
-          "updated": "2026-12-19",
+          "updated": "2026-12-20",
           "sources": [
             "S14",
             "S15"
           ],
-          "words": 353
+          "words": 365
         }
       }
     },
@@ -343,7 +343,7 @@
       "files": {
         "en": {
           "path": "glossary.en.md",
-          "sha256": "b3ce8cce96f518365a7ef0692425bcc954099167169280e023ee82d4c166e19d",
+          "sha256": "3aa476f0b5ed8c487744d46199d03e2b16689e0255f8ca1b5280805bb4230e87",
           "title": "Glossary",
           "short": "Glossary",
           "summary": "The words you meet in this App, in plain language.",
@@ -357,11 +357,11 @@
             "S14",
             "S15"
           ],
-          "words": 539
+          "words": 567
         },
         "de": {
           "path": "glossary.de.md",
-          "sha256": "1ab9f58a56fce1f52ee7344478662d317c08a91f174bc4d31d0ea57e8178c862",
+          "sha256": "370a4d2188383cc0d78bab532b4362c317267d185e68e54ed8f0588ad3f77119",
           "title": "Glossar",
           "short": "Glossar",
           "summary": "Die Wörter, die Ihnen in dieser App begegnen, in einfacher Sprache.",
@@ -375,7 +375,7 @@
             "S14",
             "S15"
           ],
-          "words": 511
+          "words": 540
         }
       }
     },
@@ -386,31 +386,31 @@
       "files": {
         "en": {
           "path": "faq.en.md",
-          "sha256": "8b36b54774b627c3a5e57736d5d19c45f8c39b76b88244fb9da2d152eccd2529",
+          "sha256": "169f6944e74c9f4e313024fd9dc6d1bc927049f208a4a91eb71b5557daa8805f",
           "title": "Questions and answers",
           "short": "Questions and answers",
           "summary": "Short answers to the questions people ask first.",
-          "updated": "2026-12-19",
+          "updated": "2026-12-20",
           "sources": [
             "S14",
             "S15",
             "S16"
           ],
-          "words": 502
+          "words": 548
         },
         "de": {
           "path": "faq.de.md",
-          "sha256": "7d423709a4e709f9f6dca16da2fe2dfb30b987293e2f57af3697d39e34903ae1",
+          "sha256": "8f204704c94385c4287ed7a5175936f3f41e0d0054ea09335a0a8bf9da6e9be6",
           "title": "Fragen und Antworten",
           "short": "Fragen und Antworten",
           "summary": "Kurze Antworten auf die Fragen, die Menschen zuerst stellen.",
-          "updated": "2026-12-19",
+          "updated": "2026-12-20",
           "sources": [
             "S14",
             "S15",
             "S16"
           ],
-          "words": 475
+          "words": 520
         }
       }
     }

@@ -25,7 +25,7 @@ A copy of the data on a phone. An iPhone backup made over USB can be encrypted w
 A file that changes system settings on an iPhone. Spyware or a malicious actor can use one. Lockdown Mode prevents new profiles.
 
 ## Consensual forensics
-Examining a device only with the informed consent of its owner. MVT's licence requires it.
+Examining a device only with the informed consent of the person who uses it. MVT's licence requires it and calls this person the Data Owner: whoever made legitimate use of the device, who is not always its owner (a company phone: the employee).
 
 ## Exploit
 A piece of code that uses a flaw in software to make it do something that its makers did not intend.

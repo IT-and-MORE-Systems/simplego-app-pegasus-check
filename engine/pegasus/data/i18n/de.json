@@ -1,7 +1,8 @@
 {
-  "app.name": "SimpleGo Pegasus",
+  "app.name": "SimpleGo Pegasus Check",
   "app.tagline": "Ein Telefon auf bekannte Spuren von Söldner-Spyware prüfen",
   "app.offline_note": "Arbeitet offline. Es wird nichts irgendwohin gesendet.",
+  "app.independence": "SimpleGo Pegasus Check ist unabhängig. Es steht in keiner Verbindung zu Amnesty International und wird von dieser Organisation nicht unterstützt.",
   "app.version": "Version 0.1.0 alpha",
 
   "nav.check": "Telefon prüfen",
@@ -23,7 +24,7 @@
   "common.android": "Android-Telefon",
 
   "start.title": "Telefon prüfen",
-  "start.subtitle": "Sucht nach bekannten Spuren von Pegasus, Predator und anderer Söldner-Spyware. Die Besitzerin oder der Besitzer des Telefons entscheidet, und die Daten bleiben auf diesem Laptop.",
+  "start.subtitle": "Sucht nach bekannten Spuren von Pegasus, Predator und anderer Söldner-Spyware. Die Person, die das Telefon benutzt, entscheidet, und die Daten bleiben auf diesem Laptop.",
   "start.card_ios": "iPhone prüfen",
   "start.card_ios_line": "Verschlüsseltes Backup per USB, danach die Prüfung",
   "start.card_android": "Android-Telefon prüfen",
@@ -36,14 +37,20 @@
   "start.lists_line": "Über Tor geladen am {fetched}, neuester Eintrag {newest}",
   "start.lists_stale": "Die Listen sind {days} Tage alt. Aktualisieren Sie sie vor der Prüfung über Tor.",
   "start.how_title": "So läuft eine Prüfung ab",
-  "start.how_1": "Die Besitzerin oder der Besitzer des Telefons stimmt zu, was gelesen wird",
+  "start.how_1": "Die Person, die das Telefon benutzt, stimmt zu, was gelesen wird",
   "start.how_2": "Das Telefon wird per USB verbunden",
   "start.how_3": "Die App vergleicht offline mit öffentlichen Listen",
   "start.how_4": "Ein ehrliches Ergebnis, das Sie jederzeit löschen können",
-  "start.for_whom": "Für die Besitzerin oder den Besitzer des Telefons, oder mit deren eigener Einwilligung. Es gibt keinen versteckten oder Fernzugriffs-Modus.",
+  "start.for_whom": "Für die Person, die das Telefon benutzt, oder mit deren eigener Einwilligung. Es gibt keinen versteckten oder Fernzugriffs-Modus.",
 
   "consent.title": "Bevor wir beginnen: Ihre Einwilligung",
-  "consent.intro": "Diese Prüfung liest private Daten vom Telefon. Nur die Besitzerin oder der Besitzer des Telefons kann zustimmen, und nur ohne Druck. Bitte lesen Sie jeden Punkt und haken Sie ihn ab.",
+  "consent.intro": "Diese Prüfung liest private Daten vom Telefon. Nur die Person, die das Telefon benutzt, kann zustimmen, und nur ohne Druck. Bitte lesen Sie jeden Punkt und haken Sie ihn ab.",
+  "consent.data_owner": "Wer zustimmt",
+  "consent.data_owner_text": "Die Person, die dieses Telefon benutzt, muss persönlich zustimmen. Bei einem Firmentelefon ist das die Mitarbeiterin oder der Mitarbeiter, nicht nur die Firma. Bei einem Familientelefon die Person, die es benutzt.",
+  "consent.who_title": "Wer bestätigt das?",
+  "consent.who_user": "Ich bin die Person, die dieses Telefon benutzt",
+  "consent.who_owner_only": "Mir gehört dieses Telefon oder ich verwalte es, aber jemand anderes benutzt es",
+  "consent.who_owner_only_note": "Dann muss die Person, die es benutzt, persönlich bestätigen. Die Lizenz des Prüfprogramms verlangt ihre Einwilligung.",
   "consent.what_is_read": "Was gelesen wird",
   "consent.what_is_read_text": "Eine Kopie der Daten des Telefons, die die Prüfung braucht: Nachrichten, Anruf- und Web-Spuren, installierte Apps, Systemprotokolle und Einstellungen. Beim iPhone ist das ein verschlüsseltes Backup. Beim Android-Telefon ist es das, was AndroidQF sammelt, auf Wunsch einschließlich SMS.",
   "consent.privacy": "Was das für Ihre Privatsphäre bedeutet",
@@ -55,11 +62,11 @@
   "consent.limits": "Was ein Ergebnis sagen kann und was nicht",
   "consent.limits_text": "Die Prüfung vergleicht mit öffentlichen Listen bekannter Spuren. \"Keine bekannten Spuren gefunden\" ist kein Beweis, dass nichts da ist. Eine verdächtige Spur ist ein Grund, Fachleute zu fragen, kein Urteil.",
   "consent.own_free_choice": "Meine Entscheidung",
-  "consent.own_free_choice_text": "Ich bin Besitzerin oder Besitzer dieses Telefons, oder sie bzw. er hat zugestimmt. Ich entscheide frei und niemand zwingt mich.",
-  "consent.owner_present": "Die Besitzerin oder der Besitzer des Telefons ist hier und bestätigt das persönlich.",
+  "consent.own_free_choice_text": "Ich benutze dieses Telefon und entscheide frei. Niemand zwingt mich.",
+  "consent.owner_present": "Die Person, die das Telefon benutzt, ist hier und bestätigt das persönlich.",
   "consent.start": "Ich stimme zu, Prüfung starten",
   "consent.cannot_skip": "Die Prüfung startet erst, wenn jeder Punkt abgehakt ist.",
-  "consent.license_note": "Dieser Schritt folgt der Lizenz von MVT, dem Programm, das die Prüfung ausführt: Es darf nur mit der ausdrücklichen, informierten Einwilligung der Person benutzt werden, deren Daten gelesen werden.",
+  "consent.license_note": "Nach der Lizenz von MVT darf die Prüfung nur mit der informierten Einwilligung der Data Owner laufen: der Person, die das Gerät rechtmäßig benutzt hat, nicht immer der Besitzerin oder dem Besitzer.",
 
   "connect_ios.title": "iPhone verbinden",
   "connect_ios.step_cable": "Verbinden Sie das iPhone per USB-Kabel mit diesem Laptop und entsperren Sie es.",
@@ -181,7 +188,7 @@
   "kb.not_advice": "Allgemeine Informationen, keine Rechts- oder persönliche Sicherheitsberatung.",
 
   "err.tor": "Tor ist nicht erreichbar. Die Listen wurden nicht aktualisiert.",
-  "err.consent": "Die Prüfung kann ohne die Einwilligung der Besitzerin oder des Besitzers nicht starten.",
+  "err.consent": "Die Prüfung kann ohne die Einwilligung der Person, die das Telefon benutzt, nicht starten.",
   "err.vault": "Die Passphrase ist falsch, oder die Daten sind beschädigt.",
   "err.runtime": "Das Prüfprogramm (MVT) fehlt oder ist nicht die festgelegte Version."
 }

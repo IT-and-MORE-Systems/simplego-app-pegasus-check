@@ -3,7 +3,7 @@ id: faq
 title: Fragen und Antworten
 short: Fragen und Antworten
 summary: Kurze Antworten auf die Fragen, die Menschen zuerst stellen.
-updated: 2026-12-19
+updated: 2026-12-20
 sources: S14, S15, S16
 ---
 ## Heißt "Keine bekannten Spuren gefunden", dass mein Telefon frei von Spyware ist?
@@ -13,7 +13,7 @@ Nein. Es heißt, dass die Prüfung Ihr Telefon mit öffentlichen Listen verglich
 Nein. Sie schaut nur nach. Wenn sie eine verdächtige Spur findet, lassen Sie das Telefon, wie es ist, und wenden Sie sich an Fachleute.
 
 ## Kann ich das Telefon einer anderen Person prüfen?
-Nur mit deren eigener, freier und informierter Einwilligung, persönlich gegeben. Die App fragt vor jeder Prüfung danach, und ihre Lizenzbedingungen verlangen es. Es gibt keinen versteckten oder Fernzugriffs-Modus, und es wird keinen geben.
+Nur mit der eigenen, freien und informierten Einwilligung der Person, die dieses Telefon benutzt, persönlich gegeben. Diese Person muss zustimmen, nicht nur, wem das Telefon gehört: Bei einem Firmentelefon muss die Mitarbeiterin oder der Mitarbeiter zustimmen, die oder der es benutzt, nicht nur die Firma; bei einem Familientelefon die Person, die es benutzt. Die App fragt vor jeder Prüfung danach, und die Lizenz des Prüfprogramms verlangt es. Es gibt keinen versteckten oder Fernzugriffs-Modus, und es wird keinen geben.
 
 ## Wer sollte das benutzen?
 Menschen, die einen echten Grund zur Sorge haben: Journalistinnen und Journalisten, Menschenrechtsverteidigende, Rechtsanwältinnen und Rechtsanwälte, Politikerinnen und Politiker und die Menschen, die mit ihnen arbeiten. Die meisten Menschen sind nie betroffen.

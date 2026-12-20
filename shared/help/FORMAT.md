@@ -1,6 +1,6 @@
 # Shared help data: format 1
 
-One data source for the help section of SimpleGo Pegasus on the laptop, on Android and (later) on the SimpleGo Phone. The texts exist once, here. No platform keeps a copy: the laptop engine reads this folder, the Android app packages it as assets straight from here (`assets.srcDir("../../shared")`), the Phone firmware build embeds it from here. A test fails when `index.json` is out of date, so a reader can trust it.
+One data source for the help section of SimpleGo Pegasus Check on the laptop, on Android and (later) on the SimpleGo Phone. The texts exist once, here. No platform keeps a copy: the laptop engine reads this folder, the Android app packages it as assets straight from here (`assets.srcDir("../../shared")`), the Phone firmware build embeds it from here. A test fails when `index.json` is out of date, so a reader can trust it.
 
 ## Files
 

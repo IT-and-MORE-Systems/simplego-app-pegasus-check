@@ -3,7 +3,7 @@ id: faq
 title: Questions and answers
 short: Questions and answers
 summary: Short answers to the questions people ask first.
-updated: 2026-12-19
+updated: 2026-12-20
 sources: S14, S15, S16
 ---
 ## Does "no known traces found" mean my phone is free of spyware?
@@ -13,7 +13,7 @@ No. It means that the check compared your phone with public lists and found no m
 No. It only looks. If it finds a suspicious trace, keep the phone as it is and contact experts.
 
 ## Can I check someone else's phone?
-Only with that person's own, free and informed consent, given in person. The App asks for it before every check, and its licence terms require it. There is no hidden or remote mode, and there will not be one.
+Only with the own, free and informed consent of the person who uses that phone, given in person. That person is the one who must agree, not only whoever owns the phone: for a company phone, the employee who uses it must agree, not only the company; for a family phone, the person who uses it. The App asks for this before every check, and the licence of the checking program requires it. There is no hidden or remote mode, and there will not be one.
 
 ## Who should use this?
 People who have a real reason to worry: journalists, human rights defenders, lawyers, politicians, and the people who work with them. Most people are never targeted.
