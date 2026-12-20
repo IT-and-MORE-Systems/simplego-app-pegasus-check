@@ -184,6 +184,7 @@ def check_icon():
 # ---------------------------------------------------------------------------
 LISTS = "2026-12-19", "2026-12-03"
 COUNTS = dict(apps=143, admins=2, accessibility=3, vpn=1, ca=0)
+APKS = 37
 
 
 def m_start(lang):
@@ -214,13 +215,13 @@ def m_consent(lang):
 
 def m_running(lang):
     t = texts(lang)
-    st = [("m.run.apps", 2), ("m.run.admins", 2), ("m.run.accessibility", 2), ("m.run.vpn", 2), ("m.run.ca", 2), ("m.run.compare", 1), ("m.run.save", 0)]
+    st = [("m.run.apps", 2), ("m.run.admins", 2), ("m.run.accessibility", 2), ("m.run.vpn", 2), ("m.run.ca", 2), ("m.run.apks", 2), ("m.run.compare", 1), ("m.run.save", 0)]
     rows = "".join('<div class="step %s"><div class="n">%s</div><div>%s</div></div>' % (
         "done" if s == 2 else ("" if s == 1 else "dim"), "✓" if s == 2 else ("•" if s == 1 else ""),
         E(fmt(t[k], entries="11,645"))) for k, s in st)
     body = ('<div style="text-align:center">%s</div><div class="card" style="margin-top:6px;padding:6px 16px">%s</div>'
             '<p style="margin-top:14px;color:#B4B4BB;font-size:15px">%s</p><div class="btn red s" style="margin-top:16px">%s</div>') % (
-        scanner(190, sweep=.78), rows, E(t["m.run.note"]), E(t["m.run.cancel"]))
+        scanner(170, sweep=.8), rows, E(t["m.run.note"]), E(t["m.run.cancel"]))
     return frame(lang, t["m.run.title"], body)
 
 
@@ -235,15 +236,15 @@ def m_result_none(lang):
             '<div class="card" style="margin-top:12px"><h3>%s</h3><p>%s</p><p style="margin-top:8px">%s</p></div>'
             '<div class="btn gold s" style="margin-top:14px">%s</div><div class="btn red s" style="margin-top:10px">%s</div>') % (
         rs.ico("scan"), E(t["m.hdr_1"]), E(t["m.res_none.headline"]), E(t["m.res_none.lead"]), _limit(t),
-        E(t["m.res.checked_title"]), E(fmt(t["m.res.checked"], **COUNTS)), E(fmt(t["m.res.lists"], fetched=LISTS[0], newest=LISTS[1])),
+        E(t["m.res.checked_title"]), E(fmt(t["m.res.checked"], **COUNTS) + " " + fmt(t["m.res.checked_apk"], n=APKS)), E(fmt(t["m.res.lists"], fetched=LISTS[0], newest=LISTS[1])),
         E(t["m.res.btn_laptop"]), E(t["m.res.btn_delete"]))
     return frame(lang, t["m.start.title"], body, sample=True)
 
 
 def m_result_susp(lang):
     t = texts(lang)
-    cat = t["m.cat.app"]
-    found = fmt(fmt(fmt(t["m.res_susp.found_line"], category=cat), value="invalid.example.planted.spy"), list="Sample list")
+    cat = t["m.cat.apk"]
+    found = fmt(fmt(fmt(t["m.res_susp.found_line"], category=cat), value="9f2c4a71…e41a"), list="Sample list")
     now = "".join('<div class="step" style="padding:6px 0;align-items:flex-start"><div class="n" style="border-color:rgba(242,162,58,.5);color:#F2C88A">%d</div><div style="font-size:14px;line-height:19px">%s</div></div>' % (i, E(t["m.res_susp.now_%d" % i])) for i in (1, 2, 3, 4))
     experts = "".join('<div class="card gold" style="padding:9px 14px"><h3 style="font-size:14px;line-height:18px">%s</h3><p style="font-size:12px;line-height:16px">%s</p></div>' % (
         E(t["result_susp.help_" + k]), E(t["result_susp.help_%s_line" % k])) for k in ("amnesty", "accessnow", "rsf"))
