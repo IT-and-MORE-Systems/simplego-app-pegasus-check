@@ -1,6 +1,6 @@
 # Disclaimer / Haftungsausschluss
 
-SimpleGo Pegasus - Liability Disclaimer
+SimpleGo Pegasus Check - Liability Disclaimer
 
 Copyright (C) 2026 IT & MORE Systems
 
@@ -10,11 +10,11 @@ Copyright (C) 2026 IT & MORE Systems
 
 ### General Disclaimer
 
-SimpleGo Pegasus is provided AS IS and AS AVAILABLE without warranty of any kind. The authors make no representations concerning the security, suitability, or reliability of this software.
+SimpleGo Pegasus Check is provided AS IS and AS AVAILABLE without warranty of any kind. The authors make no representations concerning the security, suitability, or reliability of this software.
 
 ### This is not a security guarantee and not forensic advice
 
-SimpleGo Pegasus compares data from a phone with public lists of known traces. It cannot prove that a phone is free of spyware, and it can miss spyware that is new, rare, private, or that leaves no trace in the data it reads. "No known traces found" is not a statement that nothing is there. A "suspicious trace" can be a false alarm. The App does not remove spyware and gives no forensic opinion. If you have a serious reason for concern, contact an expert, for example Amnesty International's Security Lab or the Access Now Digital Security Helpline.
+SimpleGo Pegasus Check compares data from a phone with public lists of known traces. It cannot prove that a phone is free of spyware, and it can miss spyware that is new, rare, private, or that leaves no trace in the data it reads. "No known traces found" is not a statement that nothing is there. A "suspicious trace" can be a false alarm. The App does not remove spyware and gives no forensic opinion. If you have a serious reason for concern, contact an expert, for example Amnesty International's Security Lab or the Access Now Digital Security Helpline.
 
 ### The mobile quick check
 
@@ -22,7 +22,7 @@ The quick check on a phone compares only the names and signing certificates of a
 
 ### Consent
 
-The App must only be used on your own phone, or on a phone whose owner has given free, informed consent in person. Using MVT without that consent is prohibited by its licence. Using this App to examine another person's phone without their consent may also be a crime in your country. The App has no hidden or remote mode.
+The App must only be used on a phone when the person who uses that phone has given free, informed consent in person (for your own phone, that is you). For a company phone that is the employee who uses it, not only the company; the owner of a phone cannot agree for the person who uses it. Using MVT without that consent is prohibited by its licence. Using this App to examine another person's phone without their consent may also be a crime in your country. The App has no hidden or remote mode.
 
 ### No Warranty
 
@@ -38,7 +38,7 @@ The authors shall not be liable for any damages resulting from the use or inabil
 ### Intended Use
 
 This software is designed for:
-- Checking your own phone, or a phone with its owner's consent
+- Checking your own phone, or a phone whose user has consented in person
 - Educational and research purposes
 - Testing with synthetic data and public test artifacts
 
@@ -57,11 +57,11 @@ IMPORTANT:
 
 ### Allgemeiner Haftungsausschluss
 
-SimpleGo Pegasus wird "WIE BESEHEN" und "WIE VERFÜGBAR" ohne jegliche Gewährleistung bereitgestellt. Die Autoren geben keine Zusicherungen zur Sicherheit, Eignung oder Verlässlichkeit dieser Software.
+SimpleGo Pegasus Check wird "WIE BESEHEN" und "WIE VERFÜGBAR" ohne jegliche Gewährleistung bereitgestellt. Die Autoren geben keine Zusicherungen zur Sicherheit, Eignung oder Verlässlichkeit dieser Software.
 
 ### Das ist keine Sicherheitsgarantie und keine forensische Beratung
 
-SimpleGo Pegasus vergleicht Daten eines Telefons mit öffentlichen Listen bekannter Spuren. Es kann nicht beweisen, dass ein Telefon frei von Spyware ist, und kann Spyware übersehen, die neu, selten oder nicht öffentlich ist oder in den gelesenen Daten keine Spur hinterlässt. "Keine bekannten Spuren gefunden" sagt nicht, dass nichts da ist. Eine "verdächtige Spur" kann ein Fehlalarm sein. Die App entfernt keine Spyware und gibt kein forensisches Gutachten. Wenn Sie einen ernsten Grund zur Sorge haben, wenden Sie sich an Fachleute, zum Beispiel das Security Lab von Amnesty International oder die Digital Security Helpline von Access Now.
+SimpleGo Pegasus Check vergleicht Daten eines Telefons mit öffentlichen Listen bekannter Spuren. Es kann nicht beweisen, dass ein Telefon frei von Spyware ist, und kann Spyware übersehen, die neu, selten oder nicht öffentlich ist oder in den gelesenen Daten keine Spur hinterlässt. "Keine bekannten Spuren gefunden" sagt nicht, dass nichts da ist. Eine "verdächtige Spur" kann ein Fehlalarm sein. Die App entfernt keine Spyware und gibt kein forensisches Gutachten. Wenn Sie einen ernsten Grund zur Sorge haben, wenden Sie sich an Fachleute, zum Beispiel das Security Lab von Amnesty International oder die Digital Security Helpline von Access Now.
 
 ### Die mobile Schnellprüfung
 
@@ -69,7 +69,7 @@ Die Schnellprüfung auf einem Telefon vergleicht nur die Namen und Signaturzerti
 
 ### Einwilligung
 
-Die App darf nur auf Ihrem eigenen Telefon benutzt werden, oder auf einem Telefon, dessen Besitzerin oder Besitzer persönlich frei und informiert zugestimmt hat. Die Benutzung von MVT ohne diese Einwilligung verbietet seine Lizenz. Wer mit dieser App das Telefon einer anderen Person ohne deren Einwilligung untersucht, kann sich auch strafbar machen. Die App hat keinen versteckten oder Fernzugriffs-Modus.
+Die App darf nur auf einem Telefon benutzt werden, wenn die Person, die dieses Telefon benutzt, persönlich frei und informiert zugestimmt hat (bei Ihrem eigenen Telefon sind das Sie). Bei einem Firmentelefon ist das die Mitarbeiterin oder der Mitarbeiter, die oder der es benutzt, nicht nur die Firma; wem ein Telefon gehört, kann nicht für die Person zustimmen, die es benutzt. Die Benutzung von MVT ohne diese Einwilligung verbietet seine Lizenz. Wer mit dieser App das Telefon einer anderen Person ohne deren Einwilligung untersucht, kann sich auch strafbar machen. Die App hat keinen versteckten oder Fernzugriffs-Modus.
 
 ### Keine Gewährleistung
 
@@ -85,7 +85,7 @@ Die Autoren haften, soweit gesetzlich zulässig, nicht für Schäden, die aus de
 ### Bestimmungsgemäße Verwendung
 
 Diese Software ist gedacht für:
-- Die Prüfung des eigenen Telefons oder eines Telefons mit Einwilligung seiner Besitzerin oder seines Besitzers
+- Die Prüfung des eigenen Telefons oder eines Telefons, dessen Benutzerin oder Benutzer persönlich eingewilligt hat
 - Ausbildungs- und Forschungszwecke
 - Tests mit synthetischen Daten und öffentlichen Testdaten
 

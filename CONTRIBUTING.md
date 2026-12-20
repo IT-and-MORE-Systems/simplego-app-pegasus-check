@@ -1,4 +1,4 @@
-# Contributing to SimpleGo Pegasus
+# Contributing to SimpleGo Pegasus Check
 
 Thank you for your interest. Please read the [Code of Conduct](CODE_OF_CONDUCT.md) first.
 
@@ -28,8 +28,8 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Coding rules
 
-- **MVT stays a separate, unmodified program.** Never import MVT, never copy its code or its test artifacts into this repository. Call its commands as a child process and read its JSON.
-- **Consent first.** Nothing that touches phone data may run before `CheckStore._require_consent`. There is no flag, option or environment variable that skips or pre-answers it, and none may be added. A hidden or remote mode will not be accepted.
+- **MVT stays a separate, unmodified program and is never shipped in our package** (the App installs it from PyPI, hash-checked). Never import MVT, never copy its code or its test artifacts into this repository. Call its commands as a child process and read its JSON.
+- **Consent first, by the right person.** Nothing that touches phone data may run before `CheckStore._require_consent`. The person who uses the phone (the licence's Data Owner) must agree, not only its owner or employer: never weaken the `data_owner` item, the `confirmed_by` check or the consent version. There is no flag, option or environment variable that skips or pre-answers it, and none may be added. A hidden or remote mode will not be accepted.
 - **Honest wording.** Result texts never say "clean", "safe" or "infected" (`wording.FORBIDDEN`). A change to result wording needs a test in both languages.
 - **Offline and private.** MVT runs with network access off. The only network use is the Tor download of public indicator lists. No fallback to a direct connection, ever.
 - No secrets, device identifiers or personal data in code, logs, tests or commits. Test values are synthetic and marked (`example.org`, `MARKER-...`).

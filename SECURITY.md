@@ -2,11 +2,11 @@
 
 ## Supported versions
 
-SimpleGo Pegasus is pre-release software (0.1.0-alpha). Only the latest commit on `main` is supported.
+SimpleGo Pegasus Check is pre-release software (0.1.0-alpha). Only the latest commit on `main` is supported.
 
 ## Reporting a vulnerability
 
-Please report vulnerabilities **privately** through GitHub Private Vulnerability Reporting: https://github.com/IT-and-MORE-Systems/simplego-app-pegasus/security/advisories/new
+Please report vulnerabilities **privately** through GitHub Private Vulnerability Reporting: https://github.com/IT-and-MORE-Systems/simplego-app-pegasus-check/security/advisories/new
 
 Never open a public issue for a security problem. Never put real phone data, backups or results into a report.
 

@@ -38,7 +38,7 @@ Honest limits: overwriting a file is best effort. On SSDs with wear levelling, o
 |---|---|
 | Someone steals the laptop (off) | sealed files need the passphrase (scrypt) |
 | Someone gets the laptop while it is unlocked and the vault is open | the history and results are readable. The vault locks when the App closes. |
-| Someone coerces the owner into a check | not preventable by software. The consent screen says that nobody may be forced, and the licence of MVT forbids it. |
+| Someone coerces the person who uses the phone into a check | not preventable by software. The consent screen says that nobody may be forced, and the licence of MVT forbids it. |
 | A person with access to the phone checks it secretly | the engine has no silent mode and needs the phone's owner at the consent step and for the backup password and the trust prompt on the phone. It cannot stop someone who has the unlocked phone and the laptop from clicking through. |
 | A planted or changed indicator file | refused: it must be a STIX2 bundle and match its stored hash; a changed file is detected at use |
 | A hostile backup or archive | extraction checks paths; MVT parses it without network access |

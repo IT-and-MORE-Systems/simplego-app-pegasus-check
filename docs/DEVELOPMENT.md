@@ -56,7 +56,7 @@ python -m pegasus status
 python -m pegasus indicators update --socks 127.0.0.1:9050      # needs Tor
 python -m pegasus knowledge list --lang de
 python -m pegasus check new --platform ios                       # prints an id
-python -m pegasus check consent ID --accept what_is_read,privacy,where_kept,how_deleted,limits,own_free_choice --owner-present
+python -m pegasus check consent ID --accept data_owner,what_is_read,privacy,where_kept,how_deleted,limits,own_free_choice --confirmed-by user --present
 python -m pegasus check analyze ID --input /path/to/decrypted-or-plain/backup
 python -m pegasus check show ID --lang en
 python -m pegasus history
@@ -71,7 +71,7 @@ The vault passphrase is asked for, or taken from `PEGASUS_PASSPHRASE` for script
 python tools/fetch_fonts.py           # Inter, SIL OFL, into screens/fonts (not committed)
 python tools/render_screens.py        # docs/screens/*.png, English and German, from the engine's own texts
 python tools/make_design_gif.py       # docs/screens/pegasus-design.{en,de}.{gif,png}
-python tools/make_banner.py           # .github/assets/simplego_pegasus_banner.png
+python tools/make_banner.py           # .github/assets/simplego_pegasus-check_banner.png
 ```
 
 The screens are laptop screens and show no SimpleGo Dock (the Dock is the phone host's element). The bar on top and the sidebar are a mock of the laptop host. If a screen ever shows the Dock, it has to be built exactly from the Dock reference of the SimpleGo project (starry sky, GO, chevrons, side handles).

@@ -1,6 +1,6 @@
 # Architecture
 
-SimpleGo Pegasus checks a phone for known traces of mercenary spyware. It is a front end: the checking is done by MVT, a separate, unmodified program. This repository holds the engine (Python) and the design of the screens. The screens are images for now, and the engine is tested on a PC. Neither runs inside SimpleGo OS yet.
+SimpleGo Pegasus Check checks a phone for known traces of mercenary spyware. It is a front end: the checking is done by MVT, a separate, unmodified program. This repository holds the engine (Python) and the design of the screens. The screens are images for now, and the engine is tested on a PC. Neither runs inside SimpleGo OS yet.
 
 ## Why Python for the engine
 

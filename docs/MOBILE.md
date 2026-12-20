@@ -1,6 +1,6 @@
 # Mobile version
 
-Decision of the project owner, 2026-12-20: SimpleGo Pegasus also comes out as a mobile version, even if it holds only the help texts. **The thorough check stays on the laptop.** This page says what each mobile device gets, what is built in this repository, and what is only planned.
+Decision of the project owner, 2026-12-20: SimpleGo Pegasus Check also comes out as a mobile version, even if it holds only the help texts. **The thorough check stays on the laptop.** This page says what each mobile device gets, what is built in this repository, and what is only planned.
 
 ## Scope, stated in the App
 
@@ -58,7 +58,7 @@ The lists are MVT's public STIX2 lists (the same ones as on the laptop), fetched
 
 ### Consent, privacy, delete
 
-- Consent first, as on the laptop: six items (what is read, privacy, where the result stays, how it is deleted, the limits, the owner's free decision) plus "the owner is here". `QuickCheck.run` does not call the collector, and so reads nothing, unless a valid consent for that check is given.
+- Consent first, as on the laptop: seven items (who agrees: the person who uses the phone, not only its owner; what is read; privacy; where the result stays; how it is deleted; the limits; the user's free decision), a question who is confirming (a confirmation by someone who only owns or manages the phone is refused), plus "the person who uses the phone is here". `QuickCheck.run` does not call the collector, and so reads nothing, unless a valid consent for that check is given.
 - The result holds only counts, matches and the lists used. The list of apps is not kept (a test checks that an app name that did not match does not appear in the result).
 - Results are encrypted with AES-256-GCM, a key per check (Android Keystore on the device; an in-memory key store in the tests), bound to the check id. Delete destroys the key first, then overwrites and removes the file.
 - Nothing is sent anywhere. The only network use is the Tor download of the public lists.
@@ -72,7 +72,7 @@ Two headlines, both always with the note above:
 | nothing matched | Quick check: nothing suspicious found | Schnellprüfung: nichts Verdächtiges gefunden |
 | a match | Quick check: suspicious entry found | Schnellprüfung: verdächtiger Eintrag gefunden |
 
-A match shows what was found, says it can be a false alarm, names Amnesty International Security Lab, the Access Now Digital Security Helpline and the RSF Digital Security Lab, and advises: keep the phone as it is, do the full laptop check with SimpleGo Pegasus on a laptop you trust (not on this phone), use another device for sensitive messages, contact an expert from another device.
+A match shows what was found, says it can be a false alarm, names Amnesty International Security Lab, the Access Now Digital Security Helpline and the RSF Digital Security Lab, and advises: keep the phone as it is, do the full laptop check with SimpleGo Pegasus Check on a laptop you trust (not on this phone), use another device for sensitive messages, contact an expert from another device.
 
 ### What the project owner decided about it (2026-12-20)
 
@@ -99,7 +99,7 @@ Nothing is built on the Phone in this run. What the Phone would read, and what t
 
 | Item | Plan |
 |---|---|
-| App descriptor | `simplego.pegasus.help` (an `sg_app_desc_t` with no services, no hooks, no quick function, no conflicts, no broker grants: no network, no radio, no storage write); `deactivate_policy` irrelevant; `remove_warning_key` says that Remove deletes nothing of the user's data |
+| App descriptor | `simplego.pegasus-check.help` (an `sg_app_desc_t` with no services, no hooks, no quick function, no conflicts, no broker grants: no network, no radio, no storage write); `deactivate_policy` irrelevant; `remove_warning_key` says that Remove deletes nothing of the user's data |
 | Data format | exactly the shared data of this repository: `index.json` and the ten `.md` texts per language, format 1, rules in `shared/help/FORMAT.md` |
 | Size | about 58 KB of text in both languages (one language about 29 KB), 24 KB index: fits comfortably in flash; one text at a time (at most about 4 KB) is read into RAM |
 | Integrity | the SHA-256 of each text is checked against the index (mbedTLS is on the Phone already) before it is shown; a mismatch shows an error and not the text |

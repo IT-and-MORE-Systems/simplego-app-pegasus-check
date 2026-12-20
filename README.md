@@ -1,6 +1,6 @@
-<p align="center"><img src=".github/assets/simplego_pegasus_banner.png" alt="SimpleGo Pegasus" width="100%"></p>
+<p align="center"><img src=".github/assets/simplego_pegasus-check_banner.png" alt="SimpleGo Pegasus Check" width="100%"></p>
 
-<h1 align="center">SimpleGo Pegasus</h1>
+<h1 align="center">SimpleGo Pegasus Check</h1>
 
 <p align="center"><strong>A friendly, offline front end for checking a phone for known traces of mercenary spyware.</strong></p>
 <p align="center">For journalists, agencies and people at risk: iPhone and Android, consent first, honest results, everything stays on the laptop.</p>
@@ -19,11 +19,13 @@
 
 ## What it is
 
-`simplego.pegasus` is an App for SimpleGo OS (Linux) that checks iPhones and Android phones for known traces of mercenary spyware such as Pegasus and Predator. It does not do the checking itself. It installs a pinned version of Amnesty International's [Mobile Verification Toolkit (MVT)](https://github.com/mvt-project/mvt) in its own environment, starts it as a separate program, reads the JSON it writes and explains the result in plain English and German.
+`simplego.pegasus-check` is an App for SimpleGo OS (Linux) that checks iPhones and Android phones for known traces of mercenary spyware such as Pegasus and Predator. It does not do the checking itself. At setup it installs a pinned version of the [Mobile Verification Toolkit (MVT)](https://github.com/mvt-project/mvt) from PyPI, hash-checked, into its own environment (MVT is never part of this repository or of our package), starts it as a separate program, reads the JSON it writes and explains the result in plain English and German.
+
+**SimpleGo Pegasus Check is independent. It is not affiliated with or endorsed by Amnesty International** (or by the MVT project). MVT and Amnesty International are named here only factually: MVT is the program we run, and Amnesty International's Security Lab publishes some of the public indicator lists we compare with and is one of the places to get expert help. No logos of third parties are used.
 
 | Part | What it does |
 |---|---|
-| Consent | Before every check the owner of the phone confirms, in person, what is read, what it means for privacy, where the results stay and how they are deleted. No check without it. There is no hidden or remote mode. |
+| Consent | Before every check the person who uses the phone (the "Data Owner" of MVT's licence: for a company phone the employee, not only the company) confirms, in person, what is read, what it means for privacy, where the results stay and how they are deleted. No check without it. There is no hidden or remote mode. |
 | Indicator lists | Public lists of known traces, fetched over Tor and stored with their source and date. The date is shown on every result. |
 | iPhone | An encrypted backup over USB (pymobiledevice3, as MVT now recommends), then `mvt-ios`. |
 | Android | A collection with AndroidQF (MVT's replacement for the removed `check-adb`), encrypted with age while it is written, then `mvt-android`. |
@@ -39,15 +41,15 @@
 
 ## Mobile version (2026-12-20)
 
-SimpleGo Pegasus also comes in a mobile version. **The thorough check stays on the laptop.** The mobile version holds the whole help section (the same texts as on the laptop, from one shared data source in `shared/`) and, on Android, a **quick check** of the phone itself: installed apps and their signing certificates, device admin apps, enabled accessibility services, VPN apps and user-installed CA certificates, compared with the public lists (fetched over Tor through Orbot). Its result always says that only the laptop check is thorough and that spyware on the same phone could hide from an app on that phone. The Android engine (Kotlin) is built and tested on the PC; no app was installed on any phone. The iPhone companion and the SimpleGo Phone help App are plans. See [docs/MOBILE.md](docs/MOBILE.md).
+SimpleGo Pegasus Check also comes in a mobile version. **The thorough check stays on the laptop.** The mobile version holds the whole help section (the same texts as on the laptop, from one shared data source in `shared/`) and, on Android, a **quick check** of the phone itself: installed apps and their signing certificates, device admin apps, enabled accessibility services, VPN apps and user-installed CA certificates, compared with the public lists (fetched over Tor through Orbot). Its result always says that only the laptop check is thorough and that spyware on the same phone could hide from an app on that phone. The Android engine (Kotlin) is built and tested on the PC; no app was installed on any phone. The iPhone companion and the SimpleGo Phone help App are plans. See [docs/MOBILE.md](docs/MOBILE.md).
 
-<p align="center"><img src="docs/screens/mobile/overview.en.png" alt="SimpleGo Pegasus mobile screens" width="100%"></p>
+<p align="center"><img src="docs/screens/mobile/overview.en.png" alt="SimpleGo Pegasus Check mobile screens" width="100%"></p>
 
 ## Screens
 
 The design proposal, as images in English and German, is in [docs/screens/](docs/screens/): start, consent, connect the phone (iPhone and Android), progress, the two results, history, delete, indicator lists, and the knowledge and help section.
 
-<p align="center"><img src="docs/screens/pegasus-design.en.gif" alt="SimpleGo Pegasus design" width="80%"></p>
+<p align="center"><img src="docs/screens/pegasus-design.en.gif" alt="SimpleGo Pegasus Check design" width="80%"></p>
 
 ## Getting started
 
@@ -97,7 +99,7 @@ MVT's licence allows use only with the explicit, informed consent of the person 
 
 ## Acknowledgments
 
-[Amnesty International Security Lab](https://securitylab.amnesty.org) and the [MVT project](https://github.com/mvt-project/mvt) for the toolkit and the indicator lists, [AndroidQF](https://github.com/mvt-project/androidqf), [pymobiledevice3](https://github.com/doronz88/pymobiledevice3), [age](https://age-encryption.org) and [pyrage](https://github.com/woodruffw/pyrage), [Tor](https://www.torproject.org), [Citizen Lab](https://citizenlab.ca) and all the researchers whose published work the help texts rest on, and [Inter](https://github.com/rsms/inter) by Rasmus Andersson.
+the [MVT project](https://github.com/mvt-project/mvt) for the toolkit, [Amnesty International Security Lab](https://securitylab.amnesty.org) and the other researchers named in [docs/SOURCES.md](docs/SOURCES.md) for the public indicator lists (mentioned factually; no affiliation, see above), [AndroidQF](https://github.com/mvt-project/androidqf), [pymobiledevice3](https://github.com/doronz88/pymobiledevice3), [age](https://age-encryption.org) and [pyrage](https://github.com/woodruffw/pyrage), [Tor](https://www.torproject.org), [Citizen Lab](https://citizenlab.ca) and all the researchers whose published work the help texts rest on, and [Inter](https://github.com/rsms/inter) by Rasmus Andersson.
 
 ---
 
