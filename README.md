@@ -15,6 +15,8 @@
 
 **Engine and screens on the PC, not yet in SimpleGo OS.** The engine (Python), the Android quick check engine (Kotlin) and the design screens run and are tested on a PC, in Linux or WSL (Python) and on the JVM (Kotlin). Nothing here has been tried on a real phone: no phone was scanned while building it, and the tests use only public test data and synthetic data. The App's host side in SimpleGo OS does not exist yet.
 
+> **Not yet reviewed by a person.** The help texts (English and German) and the contact addresses of the expert organisations (Access Now, Amnesty International Security Lab, RSF Digital Security Lab) have **not been read and checked by a person yet**. They were written from sources that were opened on 2026-12-19 (see [docs/SOURCES.md](docs/SOURCES.md)); some pages could not be opened and are marked "excerpt only". Facts about companies, products, settings and help organisations change quickly. Check a contact address on the organisation's own website before you rely on it. The German texts in particular need a native review.
+
 ## What it is
 
 `simplego.pegasus` is an App for SimpleGo OS (Linux) that checks iPhones and Android phones for known traces of mercenary spyware such as Pegasus and Predator. It does not do the checking itself. It installs a pinned version of Amnesty International's [Mobile Verification Toolkit (MVT)](https://github.com/mvt-project/mvt) in its own environment, starts it as a separate program, reads the JSON it writes and explains the result in plain English and German.

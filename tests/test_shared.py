@@ -18,7 +18,7 @@ def test_the_help_index_is_current():
 
 def test_the_laptop_reads_the_shared_folder_and_no_second_copy_exists():
     assert knowledge.DATA == SHARED / "help"
-    copies = [p for p in ROOT.rglob("*.en.md") if "shared" not in p.parts and ".git" not in p.parts]
+    copies = [p for p in ROOT.rglob("*.en.md") if "shared" not in p.parts and not any(x.startswith(".") or x.endswith("venv") or x in ("build", "node_modules") for x in p.relative_to(ROOT).parts)]
     assert copies == []
     assert not (ROOT / "engine" / "pegasus" / "data" / "knowledge").exists()
 
