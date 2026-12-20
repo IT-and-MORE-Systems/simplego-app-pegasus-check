@@ -56,5 +56,5 @@ object TestData {
         vpnApps = listOf(VpnApp("invalid.example.vpn")), userCaCerts = listOf(CaCert("22".repeat(32), "33".repeat(20), "Example Corporate CA")),
     )
 
-    fun consent(id: String) = Consent.confirm(id, ConsentItems.ALL, ownerPresent = true)
+    fun consent(id: String) = Consent.confirm(id, ConsentItems.ALL, ConfirmedBy.USER, personPresent = true)
 }

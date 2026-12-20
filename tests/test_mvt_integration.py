@@ -19,7 +19,7 @@ import pytest
 
 from pegasus import agekeys, indicators
 from pegasus.checks import CheckStore
-from pegasus.consent import ITEMS
+from pegasus.consent import ITEMS, ROLE_USER
 from pegasus.mvtrun import MvtRuntime, sandbox_available
 from pegasus.results import VERDICT_NONE, VERDICT_SUSPICIOUS
 from tests import synth
@@ -61,7 +61,7 @@ def test_mvt_runs_without_any_network():
 def test_a_planted_match_in_public_ios_data_is_reported(layout, vault, runtime):
     store, man = _store(layout, vault, runtime, [synth.PLANTED])
     cid = store.new_check("ios")
-    store.give_consent(cid, ITEMS, True)
+    store.give_consent(cid, ITEMS, ROLE_USER, True)
     store.prepare_workdir(cid)
     res = store.analyze(cid, _copy_backup(layout, cid))
     assert res.verdict == VERDICT_SUSPICIOUS
@@ -78,7 +78,7 @@ def test_a_planted_match_in_public_ios_data_is_reported(layout, vault, runtime):
 def test_the_same_data_with_another_list_gives_no_known_traces(layout, vault, runtime):
     store, _ = _store(layout, vault, runtime, ["unrelated.example.org"])
     cid = store.new_check("ios")
-    store.give_consent(cid, ITEMS, True)
+    store.give_consent(cid, ITEMS, ROLE_USER, True)
     store.prepare_workdir(cid)
     res = store.analyze(cid, _copy_backup(layout, cid))
     assert res.verdict == VERDICT_NONE and res.matches == []
@@ -88,7 +88,7 @@ def test_the_same_data_with_another_list_gives_no_known_traces(layout, vault, ru
 def test_android_through_an_age_encrypted_acquisition(layout, vault, runtime, tmp_path):
     store, _ = _store(layout, vault, runtime, ["unrelated.example.org"])
     cid = store.new_check("android")
-    store.give_consent(cid, ITEMS, True)
+    store.give_consent(cid, ITEMS, ROLE_USER, True)
     recipient = store.android_age_recipient(cid)
     enc = tmp_path / "acq.zip.age"
     flat = shutil.make_archive(str(tmp_path / "acq"), "zip", pathlib.Path(MVT_ARTIFACTS) / "androidqf")
@@ -105,7 +105,7 @@ def test_android_through_an_age_encrypted_acquisition(layout, vault, runtime, tm
 def test_delete_after_a_real_check_removes_everything(layout, vault, runtime):
     store, _ = _store(layout, vault, runtime, [synth.PLANTED])
     cid = store.new_check("ios")
-    store.give_consent(cid, ITEMS, True)
+    store.give_consent(cid, ITEMS, ROLE_USER, True)
     store.prepare_workdir(cid)
     store.analyze(cid, _copy_backup(layout, cid), keep_data=True)
     assert (layout.check_dir(cid) / "data.sealed").stat().st_size > 1000

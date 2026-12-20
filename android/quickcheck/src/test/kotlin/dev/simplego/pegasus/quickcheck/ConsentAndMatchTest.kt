@@ -8,18 +8,39 @@ import dev.simplego.pegasus.quickcheck.TestData.PLANTED_CERT
 import dev.simplego.pegasus.quickcheck.TestData.PLANTED_PKG
 
 class ConsentTest {
-    @Test fun ownerMustBePresent() { assertFailsWith<ConsentRequired> { Consent.confirm("c1", ConsentItems.ALL, ownerPresent = false) } }
+    private val user = ConfirmedBy.USER
+
+    @Test fun thePersonWhoUsesThePhoneMustBePresent() { assertFailsWith<ConsentRequired> { Consent.confirm("c1", ConsentItems.ALL, user, personPresent = false) } }
 
     @Test fun everyItemIsNeeded() {
         for (missing in ConsentItems.ALL) {
-            val e = assertFailsWith<ConsentRequired> { Consent.confirm("c1", ConsentItems.ALL - missing, ownerPresent = true) }
+            val e = assertFailsWith<ConsentRequired> { Consent.confirm("c1", ConsentItems.ALL - missing, user, personPresent = true) }
             assertTrue(missing in e.message!!)
         }
+        assertTrue("data_owner" in ConsentItems.ALL)
+    }
+
+    @Test fun theOwnerOfTheDeviceAloneCannotAgree() {
+        // a company phone: the company (device owner) says yes, the employee who uses it has not agreed
+        val e = assertFailsWith<ConsentRequired> { Consent.confirm("c1", ConsentItems.ALL, ConfirmedBy.DEVICE_OWNER_ONLY, personPresent = true) }
+        assertTrue("uses the phone" in e.message!!)
+        val nothingRead = SnapshotCollector { error("must not be called") }
+        assertFailsWith<ConsentRequired> { QuickCheck(TestData.storeWithLists()).run("c1", null, nothingRead) }
     }
 
     @Test fun consentBelongsToOneCheck() {
-        val c = Consent.confirm("c1", ConsentItems.ALL, true)
+        val c = Consent.confirm("c1", ConsentItems.ALL, user, true)
         assertTrue(c.isValidFor("c1")); assertFalse(c.isValidFor("c2"))
+    }
+
+    @Test fun aConsentOfAnEarlierVersionIsNotValid() {
+        val old = Consent("c1", ConsentItems.ALL.filter { it != "data_owner" }.toSet(), "1", "2026-12-19T00:00:00Z", ConfirmedBy.USER)
+        assertFalse(old.isValidFor("c1"))
+        val deviceOwnerRecord = Consent("c1", ConsentItems.ALL.toSet(), ConsentItems.VERSION, "2026-12-20T00:00:00Z", ConfirmedBy.DEVICE_OWNER_ONLY)
+        assertFalse(deviceOwnerRecord.isValidFor("c1"))
+        var called = 0
+        assertFailsWith<ConsentRequired> { QuickCheck(TestData.storeWithLists()).run("c1", deviceOwnerRecord) { called++; TestData.benign } }
+        assertEquals(0, called)
     }
 
     @Test fun nothingIsReadFromThePhoneWithoutConsent() {
@@ -27,7 +48,7 @@ class ConsentTest {
         var called = 0
         val collector = SnapshotCollector { called++; TestData.benign }
         assertFailsWith<ConsentRequired> { QuickCheck(store).run("c1", null, collector) }
-        assertFailsWith<ConsentRequired> { QuickCheck(store).run("c1", Consent.confirm("other", ConsentItems.ALL, true), collector) }
+        assertFailsWith<ConsentRequired> { QuickCheck(store).run("c1", Consent.confirm("other", ConsentItems.ALL, ConfirmedBy.USER, true), collector) }
         assertEquals(0, called, "the collector must not run before consent")
         QuickCheck(store).run("c1", TestData.consent("c1"), collector)
         assertEquals(1, called)

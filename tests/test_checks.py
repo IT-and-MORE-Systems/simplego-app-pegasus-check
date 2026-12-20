@@ -54,10 +54,10 @@ def test_the_lists_given_to_mvt_are_the_stored_ones(layout, consented, lists):
 
 
 def test_no_lists_no_check(layout, vault):
-    from pegasus.consent import ITEMS
+    from pegasus.consent import ITEMS, ROLE_USER
     store = CheckStore(layout, vault, runtime=synth.FakeRuntime([]))
     cid = store.new_check("ios")
-    store.give_consent(cid, ITEMS, True)
+    store.give_consent(cid, ITEMS, ROLE_USER, True)
     with pytest.raises(FetchError):
         store.analyze(cid, layout.work_dir(cid))
 

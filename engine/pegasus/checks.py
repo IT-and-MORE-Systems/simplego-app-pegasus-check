@@ -72,9 +72,9 @@ class CheckStore:
                                     "created_at": _stamp(self.clock()), "consent": None})
         return cid
 
-    def give_consent(self, cid, accepted_items, owner_present) -> None:
+    def give_consent(self, cid, accepted_items, confirmed_by, present) -> None:
         meta, key = self._read_meta(cid)
-        rec = consent_mod.confirm(cid, meta["platform"], accepted_items, owner_present,
+        rec = consent_mod.confirm(cid, meta["platform"], accepted_items, confirmed_by, present,
                                   lang=meta["lang"], now=self.clock())
         meta["consent"] = rec.to_dict()
         meta["state"] = "consented"

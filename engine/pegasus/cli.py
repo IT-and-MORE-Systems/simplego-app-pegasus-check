@@ -43,7 +43,7 @@ def _out(obj):
 
 
 def build_parser():
-    ap = argparse.ArgumentParser(prog="pegasus", description="SimpleGo Pegasus engine (alpha)")
+    ap = argparse.ArgumentParser(prog="pegasus", description="SimpleGo Pegasus Check engine (alpha)")
     ap.add_argument("--version", action="version", version=__version__)
     ap.add_argument("--mvt-venv", default=os.environ.get("PEGASUS_MVT_VENV"),
                     help="folder of the pinned MVT environment")
@@ -61,11 +61,14 @@ def build_parser():
     n = cs.add_parser("new")
     n.add_argument("--platform", choices=["ios", "android"], required=True)
     n.add_argument("--lang", default="en", choices=["en", "de"])
-    co = cs.add_parser("consent", help="the owner confirms, item by item")
+    co = cs.add_parser("consent", help="the person who uses the phone confirms, item by item")
     co.add_argument("id")
     co.add_argument("--accept", required=True, help="comma list of: " + ",".join(ITEMS))
-    co.add_argument("--owner-present", action="store_true",
-                    help="the owner of the phone is here and confirms this personally")
+    co.add_argument("--confirmed-by", required=True, choices=["user", "device-owner-only"],
+                    help="who confirms: the person who uses the phone, or someone who only owns or manages it "
+                         "(the second is refused: the user must agree)")
+    co.add_argument("--present", action="store_true",
+                    help="the person who uses the phone is here and confirms this personally")
     an = cs.add_parser("analyze")
     an.add_argument("id")
     an.add_argument("--input", required=True)
@@ -108,7 +111,7 @@ def main(argv=None):
             if args.step == "new":
                 _out({"id": store.new_check(args.platform, args.lang)})
             elif args.step == "consent":
-                store.give_consent(args.id, [x for x in args.accept.split(",") if x], args.owner_present)
+                store.give_consent(args.id, [x for x in args.accept.split(",") if x], args.confirmed_by.replace("-", "_"), args.present)
                 _out({"id": args.id, "consent": "recorded"})
             elif args.step == "analyze":
                 res = store.analyze(args.id, args.input, backup_password=os.environ.get("PEGASUS_BACKUP_PASSWORD"),

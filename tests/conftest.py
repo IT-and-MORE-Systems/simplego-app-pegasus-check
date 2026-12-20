@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 
 from pegasus import indicators                       # noqa: E402
 from pegasus.checks import CheckStore                 # noqa: E402
-from pegasus.consent import ITEMS                     # noqa: E402
+from pegasus.consent import ITEMS, ROLE_USER                     # noqa: E402
 from pegasus.paths import Layout                      # noqa: E402
 from pegasus.vault import Vault                       # noqa: E402
 from tests import synth                               # noqa: E402
@@ -45,7 +45,7 @@ def consented(layout, vault, lists):
     def make(platform="ios", alerts=None, runtime=None):
         store = CheckStore(layout, vault, runtime=runtime or synth.FakeRuntime(alerts or []))
         cid = store.new_check(platform)
-        store.give_consent(cid, ITEMS, owner_present=True)
+        store.give_consent(cid, ITEMS, ROLE_USER, True)
         return store, cid
     return make
 

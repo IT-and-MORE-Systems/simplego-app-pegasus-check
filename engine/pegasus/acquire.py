@@ -9,7 +9,7 @@ recommends today and checks that the pinned tools are the ones that run:
   Android  AndroidQF (the collector that replaced MVT's removed check-adb)
 
 It never runs them on its own: running one is a step the App shows, after
-consent, with the phone in the owner's hand. Passwords and keys never appear
+consent, with the phone in the hand of the person who uses it. Passwords and keys never appear
 in a command line the App writes to a log (see `redact`).
 """
 import hashlib
