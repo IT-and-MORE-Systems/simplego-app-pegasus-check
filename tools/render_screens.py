@@ -4,7 +4,7 @@
 """Render the design proposal screens (laptop, 1440 x 900) to PNG, English and German.
 
 The texts come from the engine's own tables (engine/pegasus/data/i18n and
-data/knowledge), so the screens show exactly the words the App will use. The
+shared/help), so the screens show exactly the words the App will use. The
 data in the result screens is a sample, marked as such in the corner.
 
     python tools/fetch_fonts.py
@@ -77,7 +77,7 @@ def mark(size=34):
 def scanner(size=300, sweep=None, alert=False, label=None):
     """The glass scanner ring: concentric rings, ticks, a gold sweep arc and a flare."""
     c = size / 2
-    col1, col2 = ("#e0664f", "#ffb3a3") if alert else ("#d4af37", "#f1d886")
+    col1, col2 = ("#F2A23A", "#F2C88A") if alert else ("#d4af37", "#f1d886")
     ticks = []
     for i in range(72):
         import math
@@ -223,7 +223,7 @@ def s_start(lang):
             '<div class="card"><h3>%s</h3><p>%s</p></div><div class="card"><h3>%s</h3><p>%s</p></div></div></div>'
             '<div style="flex:none;padding-top:6px">%s</div></div>'
             '<div class="rule" style="margin-top:20px"></div><h2 style="margin-top:0">%s</h2><div class="grid3" style="grid-template-columns:repeat(4,1fr);gap:22px">%s</div>'
-            '<p style="margin-top:14px;color:var(--dim);font-size:13.5px;max-width:900px">%s</p>') % (
+            '<p style="margin-top:14px;color:var(--dim);font-size:14px;max-width:900px">%s</p>') % (
         E(t(lang, "nav.check")), E(t(lang, "start.title")), E(t(lang, "start.subtitle")),
         ico("phone"), E(t(lang, "start.card_ios")), E(t(lang, "start.card_ios_line")),
         ico("phone"), E(t(lang, "start.card_android")), E(t(lang, "start.card_android_line")),
@@ -242,7 +242,7 @@ def s_consent(lang):
             '<div class="card cols" style="margin-top:20px;padding:6px 28px">%s</div>'
             '<div class="row" style="margin-top:18px"><div class="box on">%s</div><div style="font-size:16px">%s</div></div>'
             '<div class="row" style="margin-top:18px"><span class="btn ghost">%s</span><span class="btn gold">%s</span><div class="sp"></div>'
-            '<div style="color:var(--dim);font-size:13px;max-width:430px">%s</div></div>') % (
+            '<div style="color:var(--dim);font-size:14px;max-width:430px">%s</div></div>') % (
         E(t(lang, "consent.title")), E(t(lang, "consent.intro")), rows, ico("check"), E(t(lang, "consent.owner_present")),
         E(t(lang, "common.back")), E(t(lang, "consent.start")), E(t(lang, "consent.license_note")))
     return frame(lang, "check", main)
@@ -327,9 +327,9 @@ def s_result_none(lang):
             '<div class="grid2" style="margin-top:20px;gap:20px">'
             '<div class="card gold" style="padding:18px 22px"><h3>%s</h3><p>%s</p></div>'
             '<div class="card" style="padding:18px 22px"><h3>%s</h3><p>%s</p><p style="margin-top:6px">%s</p><p style="margin-top:6px">%s</p></div></div>'
-            '<div class="card" style="margin-top:20px;padding:16px 22px"><div class="row"><h3 style="margin:0">%s</h3><span style="color:var(--dim);font-size:13.5px">%s</span></div>'
+            '<div class="card" style="margin-top:20px;padding:16px 22px"><div class="row"><h3 style="margin:0">%s</h3><span style="color:var(--dim);font-size:14px">%s</span></div>'
             '<div class="row" style="flex-wrap:wrap;gap:8px;margin:12px 0 4px">%s</div></div>'
-            '<div class="card" style="margin-top:16px;padding:14px 22px 6px"><div class="row"><h3>%s</h3><span style="color:var(--dim);font-size:13.5px">%s</span></div>%s</div>') % (
+            '<div class="card" style="margin-top:16px;padding:14px 22px 6px"><div class="row"><h3>%s</h3><span style="color:var(--dim);font-size:14px">%s</span></div>%s</div>') % (
         scanner(180), E(w["checked_line"]), E(w["headline"]), E(w["lead"]),
         E(t(lang, "result_none.btn_help")), E(t(lang, "result_none.btn_save")), E(t(lang, "result_none.btn_delete")),
         E(t(lang, "result_none.not_proof_title")), E(w["not_proof"]),
@@ -346,21 +346,21 @@ def s_result_susp(lang):
     r = sample_result(VERDICT_SUSPICIOUS)
     w = wording.render(r, lang)
     found = "".join('<div class="row" style="padding:8px 0"><span class="pill alert">%s</span><div style="font-size:15px">%s</div></div>' % (LEVEL[lang], E(x)) for x in w["found"])
-    tl = "".join('<div class="row" style="font-size:13.5px;color:var(--muted);padding:3px 0"><span style="color:var(--gold2);width:150px">%s</span><span>%s</span></div>' % (
+    tl = "".join('<div class="row" style="font-size:14px;color:var(--muted);padding:3px 0"><span style="color:var(--gold2);width:150px">%s</span><span>%s</span></div>' % (
         E(x.time), E(x.message)) for x in r.timeline)
-    now = "".join('<div class="step" style="padding:9px 0"><div class="num" style="border-color:var(--alertline);color:#ffb3a3">%d</div><div class="x" style="font-size:15px">%s</div></div>' % (i + 1, E(x)) for i, x in enumerate(w["now"]))
+    now = "".join('<div class="step" style="padding:9px 0"><div class="num" style="border-color:var(--alertline);color:#F2C88A">%d</div><div class="x" style="font-size:15px">%s</div></div>' % (i + 1, E(x)) for i, x in enumerate(w["now"]))
     experts = ""
     for k in ("amnesty", "accessnow", "rsf"):
-        experts += '<div class="card gold" style="padding:14px 20px"><h3 style="font-size:16px">%s</h3><p style="font-size:13.5px">%s</p></div>' % (
+        experts += '<div class="card gold" style="padding:14px 20px"><h3 style="font-size:16px">%s</h3><p style="font-size:14px">%s</p></div>' % (
             E(t(lang, "result_susp.help_" + k)), E(t(lang, "result_susp.help_%s_line" % k)))
     main = ('<div class="row" style="gap:36px;align-items:center"><div style="flex:none;width:170px;text-align:center">%s</div>'
-            '<div style="flex:1"><div class="pill alert">%s</div><h1 style="margin-top:8px;font-size:38px;color:#ffb3a3">%s</h1><p class="lead" style="font-size:15.5px;margin-top:6px">%s</p></div></div>'
+            '<div style="flex:1"><div class="pill alert">%s</div><h1 style="margin-top:8px;font-size:38px;color:#F2C88A">%s</h1><p class="lead" style="font-size:15.5px;margin-top:6px">%s</p></div></div>'
             '<div class="grid2" style="margin-top:16px;gap:18px"><div>'
             '<div class="card alert" style="padding:12px 22px"><h3 style="font-size:16px">%s</h3>%s<div style="margin-top:4px">%s</div></div>'
             '<div class="card" style="margin-top:14px;padding:12px 22px"><h3 style="font-size:16px">%s</h3><p style="font-size:14px">%s</p></div></div>'
             '<div class="card" style="padding:6px 22px"><h3 style="font-size:16px;margin-top:10px">%s</h3>%s</div></div>'
             '<h2 style="margin:16px 0 8px">%s</h2><div class="grid3" style="gap:14px">%s</div>'
-            '<p class="t" style="font-size:13px;margin-top:8px;color:var(--dim)">%s</p>') % (
+            '<p class="t" style="font-size:14px;margin-top:8px;color:var(--dim)">%s</p>') % (
         scanner(170, alert=True), E(w["checked_line"]), E(w["headline"]), E(w["lead"]),
         E(t(lang, "result_susp.found_title")), found, tl,
         E(t(lang, "result_susp.meaning_title")), E(w["meaning"]),
@@ -376,7 +376,7 @@ def s_history(lang, overlay=""):
         pill = ('<span class="pill alert">%s</span>' % E(t(lang, "history.res_susp"))) if v == VERDICT_SUSPICIOUS else ('<span class="pill gold">%s</span>' % E(t(lang, "history.res_none")))
         rows += "<tr><td>%s</td><td>%s</td><td>%s</td><td class='m'>%s</td><td style='text-align:right'><span class='btn ghost' style='padding:7px 18px;font-size:14px'>%s</span> <span class='btn ghost' style='padding:7px 14px'>%s</span></td></tr>" % (
             d, E(t(lang, "common." + ("iphone" if p == "ios" else "android"))), pill, E(t(lang, "history.lists_cell", newest=nw)),
-            E(t(lang, "common.open")), ico("trash").replace("<svg", '<svg width="16" height="16" stroke="#ffb3a3"'))
+            E(t(lang, "common.open")), ico("trash").replace("<svg", '<svg width="16" height="16" stroke="#E8857B"'))
     main = ('<div class="crumbs"><span class="on">%s</span></div><h1>%s</h1><p class="lead">%s</p>'
             '<div class="card" style="margin-top:26px;padding:12px 18px"><table><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th></th></tr>%s</table></div>'
             '<div class="row" style="margin-top:20px"><span class="pill">%s %s</span><div class="sp"></div><span class="btn danger">%s</span></div>') % (
@@ -388,16 +388,16 @@ def s_history(lang, overlay=""):
 
 
 def s_delete(lang):
-    items = "".join('<div class="row" style="padding:6px 0"><span style="color:var(--alert)">%s</span><span style="font-size:16px">%s</span></div>' % (
+    items = "".join('<div class="row" style="padding:6px 0"><span style="color:var(--red)">%s</span><span style="font-size:16px">%s</span></div>' % (
         ico("trash").replace("<svg", '<svg width="18" height="18" stroke="currentColor"'), E(t(lang, k)))
         for k in ("delete.item_result", "delete.item_key", "delete.item_data", "delete.item_history"))
-    ov = ('<div class="scrim"></div><div class="dialog"><div class="row"><div class="icobox" style="border-color:var(--alertline);background:var(--alertbg)">%s</div>'
+    ov = ('<div class="scrim"></div><div class="dialog"><div class="row"><div class="icobox" style="border-color:var(--redline);background:var(--redbg)">%s</div>'
           '<div><h1 style="font-size:28px">%s</h1><p class="t" style="color:var(--muted)">%s</p></div></div>'
           '<div style="margin:18px 0 8px">%s</div><p class="t" style="font-size:14px;color:var(--muted)">%s</p>'
-          '<p class="t" style="font-size:13px;color:var(--dim);margin-top:8px">%s</p>'
+          '<p class="t" style="font-size:14px;color:var(--dim);margin-top:8px">%s</p>'
           '<div style="margin-top:18px"><div class="label">%s</div><div class="field"><span>%s</span></div></div>'
           '<div class="row" style="margin-top:22px"><span class="btn ghost">%s</span><div class="sp"></div><span class="btn danger">%s</span></div></div>') % (
-        ico("trash").replace("<svg", '<svg stroke="#ffb3a3"'), E(t(lang, "delete.title")), E(t(lang, "delete.lead")), items,
+        ico("trash").replace("<svg", '<svg style="stroke:#E8857B"'), E(t(lang, "delete.title")), E(t(lang, "delete.lead")), items,
         E(t(lang, "delete.not_deleted")), E(t(lang, "delete.ssd_note")), E(t(lang, "delete.confirm_label")),
         E(t(lang, "delete.confirm_word")), E(t(lang, "common.cancel")), E(t(lang, "delete.btn_delete")))
     return s_history(lang, overlay=ov)
@@ -424,14 +424,14 @@ KB_ICONS = {"what-is-mercenary-spyware": "shield", "zero-click": "phone", "who-i
 
 def s_kb_home(lang):
     texts = knowledge.load(lang)
-    tiles = "".join('<div class="card %s" style="padding:18px 18px"><div class="icobox" style="width:42px;height:42px;border-radius:12px">%s</div>'
-                    '<h3 style="font-size:16.5px;line-height:1.25;margin-top:12px">%s</h3><p style="font-size:13.5px;margin-top:10px">%s</p>'
+    tiles = "".join('<div class="card %s" style="padding:14px 16px"><div class="icobox" style="width:40px;height:40px;border-radius:12px">%s</div>'
+                    '<h3 style="font-size:16.5px;line-height:1.25;margin-top:8px">%s</h3><p style="font-size:14px;margin-top:10px">%s</p>'
                     '<div style="margin-top:10px;font-size:12px;color:var(--dim)">%s</div></div>' % (
         "gold" if i in ("after-a-suspicious-finding", "what-it-can-and-cannot-find") else "", ico(KB_ICONS[i]),
         E(x.short), E(x.summary), E(t(lang, "common.updated", date=x.updated))) for i, x in texts.items())
     main = ('<div class="crumbs"><span class="on">%s</span></div><div class="row"><div><h1>%s</h1><p class="lead">%s</p></div><div class="sp"></div>'
             '<span class="pill gold">%s</span></div><div class="grid5" style="margin-top:22px;grid-template-columns:repeat(5,1fr);gap:14px">%s</div>'
-            '<p class="t" style="margin-top:14px;color:var(--dim);font-size:13px">%s &nbsp;·&nbsp; docs/SOURCES.md</p>') % (
+            '<p class="t" style="margin-top:14px;color:var(--dim);font-size:14px">%s &nbsp;·&nbsp; docs/SOURCES.md</p>') % (
         E(t(lang, "nav.knowledge")), E(t(lang, "kb.title")), E(t(lang, "kb.subtitle")),
         E(t(lang, "kb.last_updated", date=knowledge.last_updated(lang))), tiles, E(t(lang, "kb.not_advice")))
     return frame(lang, "knowledge", main)
@@ -490,6 +490,26 @@ SCREENS = [
 ]
 
 
+CHECK_JS = """<script>window.addEventListener('load',function(){
+var m=document.querySelector('.main'),o=m?m.scrollHeight-m.clientHeight:0,tiny=[],mid={};
+document.querySelectorAll('body *').forEach(function(e){var t=[].filter.call(e.childNodes,function(n){return n.nodeType==3&&n.textContent.trim()}).map(function(n){return n.textContent.trim()}).join(' ');
+if(!t)return;var f=parseFloat(getComputedStyle(e).fontSize);if(f<12)tiny.push(f+':'+t.slice(0,30));else if(f<14){var k=f+' '+(e.className||e.tagName);mid[k]=(mid[k]||0)+1}});
+document.body.setAttribute('data-check',JSON.stringify({overflow:o,tiny:tiny,mid:mid}))});</script>"""
+
+
+def run_check(chrome, page):
+    """Overflow of the main area and font sizes below the limits (12 px small print, 14 px body)."""
+    import json as _json
+    html_text = page.read_text(encoding="utf-8").replace("</body>", CHECK_JS + "</body>")
+    chk = page.with_suffix(".check.html")
+    chk.write_text(html_text, encoding="utf-8")
+    out = subprocess.run([chrome, "--headless=new", "--disable-gpu", "--window-size=1440,900", "--virtual-time-budget=2500",
+                          "--dump-dom", "file:///" + str(chk).replace("\\", "/")], capture_output=True, text=True, timeout=120).stdout
+    m = re.search(r"data-check='([^']*)'|data-check=\"([^\"]*)\"", out)
+    raw = html.unescape(m.group(1) or m.group(2)) if m else "{}"
+    return _json.loads(raw)
+
+
 def find_chrome(arg=None):
     cands = [arg, os.environ.get("CHROME"), shutil.which("google-chrome"), shutil.which("chromium"),
              os.path.join(os.environ.get("ProgramFiles", ""), "Google", "Chrome", "Application", "chrome.exe"),
@@ -517,6 +537,12 @@ def main():
         for lang in ("en", "de"):
             page = work / ("%s.%s.html" % (name, lang))
             page.write_text(fn(lang), encoding="utf-8")
+            if "--check" in sys.argv:
+                res = run_check(chrome, page)
+                bad = res.get("tiny") or (res.get("overflow", 0) > 0 and not name[:2] in ("11", "12", "13", "14", "15", "16", "17"))
+                print(("CHECK-FAIL " if bad else "check ok  ") + page.name, "overflow=%s" % res.get("overflow"), "tiny=%s" % res.get("tiny"),
+                      "12-14px: %s" % ", ".join(sorted(res.get("mid", {}))))
+                continue
             png = out / ("%s.%s.png" % (name, lang))
             subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                             "--window-size=1440,900", "--virtual-time-budget=2500", "--screenshot=" + str(png),

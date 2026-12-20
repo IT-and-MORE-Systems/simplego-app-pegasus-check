@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-only
 # Copyright (c) 2026 IT and More Systems (SimpleGo)
-"""Download the Inter font (SIL OFL 1.1) for rendering the screens.
+"""Download the Inter and Space Grotesk fonts (both SIL OFL 1.1) for rendering the screens.
 The fonts are not committed; the licence text is kept next to them.
 
     python tools/fetch_fonts.py
@@ -25,6 +25,9 @@ def main():
         for n in WANT:
             open(os.path.join(DEST, n), "wb").write(z.read("extras/ttf/" + n))
         open(os.path.join(DEST, "Inter-LICENSE.txt"), "wb").write(z.read("LICENSE.txt"))
+    base = "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/"
+    for name, out in (("SpaceGrotesk%5Bwght%5D.ttf", "SpaceGrotesk-Variable.ttf"), ("OFL.txt", "SpaceGrotesk-OFL.txt")):
+        open(os.path.join(DEST, out), "wb").write(urllib.request.urlopen(base + name, timeout=120).read())
     print("fonts in", DEST)
 
 
