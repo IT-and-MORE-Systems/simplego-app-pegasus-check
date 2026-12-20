@@ -1,0 +1,663 @@
+{
+  "format": 1,
+  "updated": "2026-12-20",
+  "languages": [
+    "en",
+    "de"
+  ],
+  "topics": [
+    {
+      "id": "what-is-mercenary-spyware",
+      "order": 0,
+      "kind": "article",
+      "files": {
+        "en": {
+          "path": "what-is-mercenary-spyware.en.md",
+          "sha256": "71660410d7a7394246241518e6398f7fe0c040980f3a6017a1837da50c014867",
+          "title": "What mercenary spyware is",
+          "short": "What mercenary spyware is",
+          "summary": "Phone surveillance software that companies sell to governments, and why it is different from ordinary malware.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S01",
+            "S02",
+            "S06",
+            "S07",
+            "S08",
+            "S05",
+            "S14",
+            "S26"
+          ],
+          "words": 360
+        },
+        "de": {
+          "path": "what-is-mercenary-spyware.de.md",
+          "sha256": "bef760895f0e7f0100bf2806925685a2535abc0e2817f515d965fb5096caf408",
+          "title": "Was Söldner-Spyware ist",
+          "short": "Was Söldner-Spyware ist",
+          "summary": "Überwachungssoftware für Telefone, die Firmen an Regierungen verkaufen, und warum sie sich von gewöhnlicher Schadsoftware unterscheidet.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S01",
+            "S02",
+            "S06",
+            "S07",
+            "S08",
+            "S05",
+            "S14",
+            "S26"
+          ],
+          "words": 347
+        }
+      }
+    },
+    {
+      "id": "zero-click",
+      "order": 1,
+      "kind": "article",
+      "files": {
+        "en": {
+          "path": "zero-click.en.md",
+          "sha256": "c61eee737f70756806a1e0c7715e5cc44b83960307a445f7b46351e1521b75ca",
+          "title": "How zero-click attacks work",
+          "short": "Zero-click attacks",
+          "summary": "Attacks that need no tap from you, how they arrive, and what is known about recent cases.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S03",
+            "S04",
+            "S05",
+            "S07",
+            "S09",
+            "S10",
+            "S22",
+            "S26"
+          ],
+          "words": 366
+        },
+        "de": {
+          "path": "zero-click.de.md",
+          "sha256": "29871072d489165d3ea92a5fc7db4c24fdaf452e2f73d6ba050e9b3bdf5f3fb2",
+          "title": "Wie Zero-Click-Angriffe funktionieren",
+          "short": "Zero-Click-Angriffe",
+          "summary": "Angriffe, die keinen Fingertipp brauchen, wie sie ankommen und was über neuere Fälle bekannt ist.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S03",
+            "S04",
+            "S05",
+            "S07",
+            "S09",
+            "S10",
+            "S22",
+            "S26"
+          ],
+          "words": 383
+        }
+      }
+    },
+    {
+      "id": "who-is-targeted",
+      "order": 2,
+      "kind": "article",
+      "files": {
+        "en": {
+          "path": "who-is-targeted.en.md",
+          "sha256": "815bbfa05375936263e2c6c47ede4fedd58d7e5aa0c9fe640af9dad826262335",
+          "title": "Who is typically targeted",
+          "short": "Who is targeted",
+          "summary": "Journalists, human rights defenders, politicians, lawyers, diplomats, and why most people are never targeted.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S01",
+            "S02",
+            "S05",
+            "S09",
+            "S20",
+            "S21"
+          ],
+          "words": 356
+        },
+        "de": {
+          "path": "who-is-targeted.de.md",
+          "sha256": "35b8f3e438067533c9939af3b39f2d487dd61c0d823ab6bce74a89f63430107e",
+          "title": "Wer typischerweise angegriffen wird",
+          "short": "Wer angegriffen wird",
+          "summary": "Journalistinnen und Journalisten, Menschenrechtsverteidigende, Politik, Rechtsanwälte, Diplomaten, und warum die meisten Menschen nie betroffen sind.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S01",
+            "S02",
+            "S05",
+            "S09",
+            "S20",
+            "S21"
+          ],
+          "words": 350
+        }
+      }
+    },
+    {
+      "id": "warning-signs",
+      "order": 3,
+      "kind": "article",
+      "files": {
+        "en": {
+          "path": "warning-signs.en.md",
+          "sha256": "9599feef42b45a1aee88253750d598920204e5ae78c814653376c9d691f949ec",
+          "title": "Possible warning signs, and why most infections show none",
+          "short": "Warning signs",
+          "summary": "What can and cannot tell you something is wrong with a phone.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S05",
+            "S09",
+            "S16",
+            "S17",
+            "S25"
+          ],
+          "words": 398
+        },
+        "de": {
+          "path": "warning-signs.de.md",
+          "sha256": "e6f266e58e371d870261af82242d03750741e10e0690cafcd4067d0671d349c8",
+          "title": "Mögliche Warnzeichen, und warum die meisten Infektionen keine zeigen",
+          "short": "Warnzeichen",
+          "summary": "Was etwas über ein Telefon verrät und was nicht.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S05",
+            "S09",
+            "S16",
+            "S17",
+            "S25"
+          ],
+          "words": 403
+        }
+      }
+    },
+    {
+      "id": "protect-yourself",
+      "order": 4,
+      "kind": "article",
+      "files": {
+        "en": {
+          "path": "protect-yourself.en.md",
+          "sha256": "4ecc88c90cf019b0e7b407e1709b6858f90072396e86c0c7b862a7f9712e2494",
+          "title": "How to protect yourself",
+          "short": "How to protect yourself",
+          "summary": "Updates, restarts, Lockdown Mode, Android protections, fewer apps and separate devices, with how much each one helps.",
+          "updated": "2026-12-20",
+          "sources": [
+            "S09",
+            "S10",
+            "S11",
+            "S12",
+            "S13",
+            "S17",
+            "S18",
+            "S19",
+            "S21",
+            "S23",
+            "S24"
+          ],
+          "words": 432
+        },
+        "de": {
+          "path": "protect-yourself.de.md",
+          "sha256": "07f19ddbde8e8f0dfa5612e8ced02e1697482a757729293dabf5d0a9705d63c7",
+          "title": "So schützen Sie sich",
+          "short": "So schützen Sie sich",
+          "summary": "Updates, Neustarts, Blockierungsmodus, Schutz unter Android, weniger Apps und getrennte Geräte, und wie weit jeder Schritt hilft.",
+          "updated": "2026-12-20",
+          "sources": [
+            "S09",
+            "S10",
+            "S11",
+            "S12",
+            "S13",
+            "S17",
+            "S18",
+            "S19",
+            "S21",
+            "S23",
+            "S24"
+          ],
+          "words": 419
+        }
+      }
+    },
+    {
+      "id": "what-the-check-does",
+      "order": 5,
+      "kind": "article",
+      "files": {
+        "en": {
+          "path": "what-the-check-does.en.md",
+          "sha256": "3cb0d7b291ab7326b7ee559d5544d57973f4d7b5b9eb1d6ef852e3e8f1494ec0",
+          "title": "What the check does, step by step",
+          "short": "What the check does",
+          "summary": "From consent to deletion: what is read, where it goes and what is compared.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S14",
+            "S15"
+          ],
+          "words": 371
+        },
+        "de": {
+          "path": "what-the-check-does.de.md",
+          "sha256": "1024f93ad1efd02f95c4caad68284c8bdfc981be2ad9c287906d80d29226169e",
+          "title": "Was die Prüfung tut, Schritt für Schritt",
+          "short": "Was die Prüfung tut",
+          "summary": "Von der Einwilligung bis zum Löschen: was gelesen wird, wohin es geht und was verglichen wird.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S14",
+            "S15"
+          ],
+          "words": 353
+        }
+      }
+    },
+    {
+      "id": "what-it-can-and-cannot-find",
+      "order": 6,
+      "kind": "article",
+      "files": {
+        "en": {
+          "path": "what-it-can-and-cannot-find.en.md",
+          "sha256": "7d9f027ec4acee64580b079f3e2dd5f5fe9979bf31f77f9a12bc86f07d122ed1",
+          "title": "What the check can and cannot find, and why \"no known traces\" is not proof",
+          "short": "What it can and cannot find",
+          "summary": "The limits of public indicator lists, iPhone backups and Android collections.",
+          "updated": "2026-12-20",
+          "sources": [
+            "S14",
+            "S15",
+            "S05"
+          ],
+          "words": 401
+        },
+        "de": {
+          "path": "what-it-can-and-cannot-find.de.md",
+          "sha256": "23021de70f42502ac56fe64801ccbc7b12222f7c1df0bf26a9e2fcc3c64a7e87",
+          "title": "Was die Prüfung finden kann und was nicht, und warum \"keine bekannten Spuren\" kein Beweis ist",
+          "short": "Was sie finden kann und was nicht",
+          "summary": "Die Grenzen öffentlicher Indikatorlisten, von iPhone-Backups und Android-Sammlungen.",
+          "updated": "2026-12-20",
+          "sources": [
+            "S14",
+            "S15",
+            "S05"
+          ],
+          "words": 377
+        }
+      }
+    },
+    {
+      "id": "after-a-suspicious-finding",
+      "order": 7,
+      "kind": "article",
+      "files": {
+        "en": {
+          "path": "after-a-suspicious-finding.en.md",
+          "sha256": "5788657a8eb44752618b126bf385552b6935cc23a1818d63e791d2c4630207c8",
+          "title": "What to do after a suspicious finding",
+          "short": "After a suspicious finding",
+          "summary": "Keep the phone as it is, do not reset it, use another device, and contact experts.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S14",
+            "S16",
+            "S17",
+            "S18",
+            "S20",
+            "S25"
+          ],
+          "words": 362
+        },
+        "de": {
+          "path": "after-a-suspicious-finding.de.md",
+          "sha256": "b17c9fa4e6c6ccdf5d43651b5df10f445ccae519228239b363b31d7e9ed64ad4",
+          "title": "Was nach einem verdächtigen Fund zu tun ist",
+          "short": "Nach einem verdächtigen Fund",
+          "summary": "Das Telefon unverändert lassen, nicht zurücksetzen, ein anderes Gerät benutzen und Fachleute kontaktieren.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S14",
+            "S16",
+            "S17",
+            "S18",
+            "S20",
+            "S25"
+          ],
+          "words": 387
+        }
+      }
+    },
+    {
+      "id": "glossary",
+      "order": 8,
+      "kind": "glossary",
+      "files": {
+        "en": {
+          "path": "glossary.en.md",
+          "sha256": "b3ce8cce96f518365a7ef0692425bcc954099167169280e023ee82d4c166e19d",
+          "title": "Glossary",
+          "short": "Glossary",
+          "summary": "The words you meet in this App, in plain language.",
+          "updated": "2026-12-20",
+          "sources": [
+            "S01",
+            "S03",
+            "S09",
+            "S10",
+            "S13",
+            "S14",
+            "S15"
+          ],
+          "words": 539
+        },
+        "de": {
+          "path": "glossary.de.md",
+          "sha256": "1ab9f58a56fce1f52ee7344478662d317c08a91f174bc4d31d0ea57e8178c862",
+          "title": "Glossar",
+          "short": "Glossar",
+          "summary": "Die Wörter, die Ihnen in dieser App begegnen, in einfacher Sprache.",
+          "updated": "2026-12-20",
+          "sources": [
+            "S01",
+            "S03",
+            "S09",
+            "S10",
+            "S13",
+            "S14",
+            "S15"
+          ],
+          "words": 511
+        }
+      }
+    },
+    {
+      "id": "faq",
+      "order": 9,
+      "kind": "faq",
+      "files": {
+        "en": {
+          "path": "faq.en.md",
+          "sha256": "8b36b54774b627c3a5e57736d5d19c45f8c39b76b88244fb9da2d152eccd2529",
+          "title": "Questions and answers",
+          "short": "Questions and answers",
+          "summary": "Short answers to the questions people ask first.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "words": 502
+        },
+        "de": {
+          "path": "faq.de.md",
+          "sha256": "7d423709a4e709f9f6dca16da2fe2dfb30b987293e2f57af3697d39e34903ae1",
+          "title": "Fragen und Antworten",
+          "short": "Fragen und Antworten",
+          "summary": "Kurze Antworten auf die Fragen, die Menschen zuerst stellen.",
+          "updated": "2026-12-19",
+          "sources": [
+            "S14",
+            "S15",
+            "S16"
+          ],
+          "words": 475
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "S01",
+      "title": "Massive data leak reveals Israeli NSO spyware used to target activists, journalists, and political leaders",
+      "url": "https://www.amnesty.org/en/latest/press-release/2021/07/the-pegasus-project/",
+      "publisher": "Amnesty International",
+      "date": "2021-07-18",
+      "status": "fetched",
+      "used_for": "Pegasus Project, about 50,000 numbers, at least 180 journalists, numbers were selected, not proven infections"
+    },
+    {
+      "id": "S02",
+      "title": "Forensic Methodology Report: How to catch NSO Group's Pegasus",
+      "url": "https://www.amnesty.org/en/latest/news/2021/07/forensic-methodology-report-how-to-catch-nso-groups-pegasus/",
+      "publisher": "Amnesty International Security Lab",
+      "date": "2021-07-18, modified 2023-08-10",
+      "status": "fetched",
+      "used_for": "journalists, lawyers and human rights defenders among those examined; Pegasus on iOS and persistence"
+    },
+    {
+      "id": "S03",
+      "title": "FORCEDENTRY: NSO Group iMessage Zero-Click Exploit Captured in the Wild",
+      "url": "https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/",
+      "publisher": "Citizen Lab",
+      "date": "2021-09-13",
+      "status": "fetched",
+      "used_for": "zero-click through iMessage, patched September 2021"
+    },
+    {
+      "id": "S04",
+      "title": "BLASTPASS: NSO Group iPhone Zero-Click, Zero-Day Exploit Captured in the Wild",
+      "url": "https://citizenlab.ca/2023/09/blastpass-nso-group-iphone-zero-click-zero-day-exploit-captured-in-the-wild/",
+      "publisher": "Citizen Lab",
+      "date": "2023-09-07",
+      "status": "fetched",
+      "used_for": "PassKit attachments, Lockdown Mode believed to block it"
+    },
+    {
+      "id": "S05",
+      "title": "First Forensic Confirmation of Paragon's iOS Mercenary Spyware Finds Journalists Targeted (\"Graphite Caught\")",
+      "url": "https://citizenlab.ca/2025/06/first-forensic-confirmation-of-paragons-ios-mercenary-spyware-finds-journalists-targeted/",
+      "publisher": "Citizen Lab",
+      "date": "2025-06-12",
+      "status": "fetched",
+      "used_for": "Graphite, iMessage zero-click on iOS 18.2.1, fixed in 18.3.1, infection not visible to the target"
+    },
+    {
+      "id": "S06",
+      "title": "Hooking Candiru: Another Mercenary Spyware Vendor Comes into Focus",
+      "url": "https://citizenlab.ca/2021/07/hooking-candiru-another-mercenary-spyware-vendor-comes-into-focus/",
+      "publisher": "Citizen Lab",
+      "date": "2021-07-15",
+      "status": "fetched",
+      "used_for": "Candiru sells only to governments"
+    },
+    {
+      "id": "S07",
+      "title": "Sanctioned but Still Spying: Intellexa's Prolific Zero-Day Exploits Continue",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/intellexa-zero-day-exploits-continue",
+      "publisher": "Google Threat Intelligence Group",
+      "date": "2025-12-03",
+      "status": "fetched",
+      "used_for": "Predator and Intellexa, one-click links through messengers, prepared advertisements"
+    },
+    {
+      "id": "S08",
+      "title": "Spyware vendor targets users in Italy and Kazakhstan",
+      "url": "https://blog.google/threat-analysis-group/italian-spyware-vendor-targets-users-in-italy-and-kazakhstan/",
+      "publisher": "Google Threat Analysis Group",
+      "date": "2022-06-23",
+      "status": "fetched",
+      "used_for": "RCS Labs"
+    },
+    {
+      "id": "S09",
+      "title": "About Apple threat notifications and protecting against mercenary spyware",
+      "url": "https://support.apple.com/en-us/102174",
+      "publisher": "Apple",
+      "date": "2026-08-13",
+      "status": "fetched",
+      "used_for": "threat notifications, what Apple never asks, who is typically targeted, \"vast majority never targeted\""
+    },
+    {
+      "id": "S10",
+      "title": "About Lockdown Mode",
+      "url": "https://support.apple.com/en-us/105120",
+      "publisher": "Apple",
+      "date": "2026-09-14",
+      "status": "fetched",
+      "used_for": "what Lockdown Mode blocks, iOS 16 or later"
+    },
+    {
+      "id": "S11",
+      "title": "Improve device security with Advanced Protection for Android",
+      "url": "https://support.google.com/android/answer/16339980",
+      "publisher": "Google",
+      "date": "no date on the page",
+      "status": "fetched",
+      "used_for": "Advanced Protection on Android"
+    },
+    {
+      "id": "S12",
+      "title": "Google Advanced Protection Program",
+      "url": "https://support.google.com/accounts/answer/7539956",
+      "publisher": "Google",
+      "date": "no date on the page",
+      "status": "fetched",
+      "used_for": "account protection, passkeys and security keys"
+    },
+    {
+      "id": "S13",
+      "title": "GrapheneOS FAQ, supported devices",
+      "url": "https://grapheneos.org/faq#supported-devices",
+      "publisher": "GrapheneOS",
+      "date": "read 2026-12-19",
+      "status": "fetched",
+      "used_for": "only Google Pixel models are officially supported"
+    },
+    {
+      "id": "S14",
+      "title": "MVT documentation: Introduction, Indicators",
+      "url": "https://docs.mvt.re/en/latest/introduction/",
+      "publisher": "MVT project",
+      "date": "tag v2026.12.17",
+      "status": "fetched",
+      "used_for": "MVT is not for end-user self-assessment, public indicators cannot show a device is \"clean\", where to get expert help, consensual use"
+    },
+    {
+      "id": "S15",
+      "title": "MVT documentation: Android methodology, iOS install and backup",
+      "url": "https://docs.mvt.re/en/latest/android/methodology/",
+      "publisher": "MVT project",
+      "date": "tag v2026.12.17",
+      "status": "fetched",
+      "used_for": "AndroidQF replaces ADB analysis; pymobiledevice3 for iPhone backups; Android has fewer useful data sources"
+    },
+    {
+      "id": "S16",
+      "title": "Apple threat notifications and spyware",
+      "url": "https://www.accessnow.org/apple-threat-notifications-and-spyware/",
+      "publisher": "Access Now",
+      "date": "2026-08-26 (guide); helpline page read 2026-12-19",
+      "status": "fetched",
+      "used_for": "\"no obvious signs\" is not \"no attack\", keep the device, helpline details (24/7, ten languages, reply within two hours as stated on the page)"
+    },
+    {
+      "id": "S17",
+      "title": "CPJ Safety Advisory: Journalists targeted by Pegasus",
+      "url": "https://cpj.org/2019/11/cpj-safety-advisory-journalist-targets-of-pegasus/",
+      "publisher": "Committee to Protect Journalists",
+      "date": "2019-11-06, updated 2026-03-18",
+      "status": "fetched",
+      "used_for": "journalists learn of infections through experts; restart habit; use another device"
+    },
+    {
+      "id": "S18",
+      "title": "RSF's recommendations for those who could be spied on with Pegasus",
+      "url": "https://rsf.org/en/news/rsfs-recommendations-those-who-could-be-spied-pegasus",
+      "publisher": "Reporters Without Borders",
+      "date": "2021-07-23; 2023-02-01",
+      "status": "fetched",
+      "used_for": "keep the device as evidence, a restart can stop Pegasus on iPhone temporarily, the Lab examines devices for journalists"
+    },
+    {
+      "id": "S19",
+      "title": "Device integrity",
+      "url": "https://www.privacyguides.org/en/device-integrity",
+      "publisher": "Privacy Guides",
+      "date": "undated",
+      "status": "fetched",
+      "used_for": "restarts help only against non-persistent malware"
+    },
+    {
+      "id": "S20",
+      "title": "BSI",
+      "url": "https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Buero/Apple_Mercenary-Spyware/apple_mercenary-spyware_node.html",
+      "publisher": "Bundesamt für Sicherheit in der Informationstechnik",
+      "date": "November 2026",
+      "status": "fetched",
+      "used_for": "update unless a forensic analysis is planned, consider replacing the device when the risk is high"
+    },
+    {
+      "id": "S21",
+      "title": "Thai Opposition Leader Hacked With Paragon Spyware During 2026 Elections",
+      "url": "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/",
+      "publisher": "Citizen Lab",
+      "date": "2026-12-10",
+      "status": "fetched",
+      "used_for": "recent case, politicians as targets, some functions survived restarts and updates"
+    },
+    {
+      "id": "S22",
+      "title": "LANDFALL is new commercial-grade Android spyware",
+      "url": "https://unit42.paloaltonetworks.com/landfall-is-new-commercial-grade-android-spyware/",
+      "publisher": "Palo Alto Networks Unit 42",
+      "date": "2025-11-07",
+      "status": "fetched",
+      "used_for": "Samsung phones, image files, zero-click possible but not confirmed"
+    },
+    {
+      "id": "S23",
+      "title": "What's New in Android Security and Privacy in 2026",
+      "url": "https://blog.google/security/whats-new-in-android-security-privacy-2026/",
+      "publisher": "Google; TechCrunch",
+      "date": "2026-05-12",
+      "status": "fetched",
+      "used_for": "Intrusion Logging is opt-in, rolling out, Pixel first"
+    },
+    {
+      "id": "S24",
+      "title": "Android Intrusion Logging as a new source of data for consensual forensic analysis",
+      "url": "https://securitylab.amnesty.org/latest/2026/05/android-intrusion-logging-as-a-new-source-of-data-for-consensual-forensic-analysis/",
+      "publisher": "Amnesty International Security Lab",
+      "date": "2026-05",
+      "status": "excerpt only",
+      "used_for": "logging has to be on before an attack"
+    },
+    {
+      "id": "S25",
+      "title": "You've been targeted by government spyware, now what?",
+      "url": "https://techcrunch.com/2025/12/29/youve-been-targeted-by-government-spyware-now-what/",
+      "publisher": "TechCrunch",
+      "date": "2025-12-29",
+      "status": "fetched",
+      "used_for": "spyware may leave no traces; steps after a finding"
+    },
+    {
+      "id": "S26",
+      "title": "Spyware maker NSO Group blocked from targeting WhatsApp",
+      "url": "https://techcrunch.com/2025/10/18/spyware-maker-nso-group-blocked-from-whatsapp",
+      "publisher": "TechCrunch",
+      "date": "2025-10-18",
+      "status": "fetched",
+      "used_for": "permanent injunction October 2025; 2019 campaign against more than 1,400 users"
+    },
+    {
+      "id": "S27",
+      "title": "Governments can hack into your phone while you sleep",
+      "url": "https://www.amnesty.org/en/latest/impact/2023/09/governments-can-hack-into-your-phone-while-you-sleep-this-is-how-to-stop-it/",
+      "publisher": "Amnesty International",
+      "date": "2023-09-25",
+      "status": "fetched",
+      "used_for": "background for Lockdown Mode"
+    }
+  ]
+}

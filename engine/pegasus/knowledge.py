@@ -2,7 +2,8 @@
 # Copyright (c) 2026 IT and More Systems (SimpleGo)
 """The offline knowledge and help section.
 
-Texts live in data/knowledge/<id>.<lang>.md with a small header:
+Texts live in shared/help/<id>.<lang>.md (the one data source for the laptop, Android and the
+Phone, see shared/help/FORMAT.md) with a small header:
 
     ---
     id: warning-signs
@@ -21,7 +22,17 @@ import datetime
 import pathlib
 import re
 
-DATA = pathlib.Path(__file__).with_name("data") / "knowledge"
+import os
+
+
+def _data_dir():
+    env = os.environ.get("PEGASUS_HELP_DIR")
+    if env:
+        return pathlib.Path(env)
+    return pathlib.Path(__file__).resolve().parents[2] / "shared" / "help"
+
+
+DATA = _data_dir()
 ORDER = ["what-is-mercenary-spyware", "zero-click", "who-is-targeted", "warning-signs", "protect-yourself",
          "what-the-check-does", "what-it-can-and-cannot-find", "after-a-suspicious-finding", "glossary", "faq"]
 LISTS = {"glossary", "faq"}

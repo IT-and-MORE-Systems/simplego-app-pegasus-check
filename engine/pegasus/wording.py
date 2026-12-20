@@ -7,17 +7,14 @@
 
 `FORBIDDEN` lists the words no result text may contain; the tests check every
 result text in both languages against it."""
+import json
+import pathlib
 import re
 
 from .i18n import t
 from .results import VERDICT_NONE, VERDICT_SUSPICIOUS
 
-FORBIDDEN = {
-    "en": ["clean", "safe", "infected", "not infected", "secure", "hacked", "spyware-free", "no spyware",
-           "you are not", "nothing found on your phone", "all clear"],
-    "de": ["sauber", "sicher", "infiziert", "befallen", "gehackt", "spyware-frei", "keine spyware",
-           "unbedenklich", "alles in ordnung", "freigabe"],
-}
+FORBIDDEN = json.loads((pathlib.Path(__file__).resolve().parents[2] / "shared" / "ui" / "wording-rules.json").read_text(encoding="utf-8"))["forbidden"]
 
 MODULE_LABELS = {
     "en": {"sms": "Text messages", "whatsapp": "WhatsApp", "safari_history": "Safari history",

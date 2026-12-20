@@ -1,0 +1,30 @@
+{
+  "note": "Words no result text may contain. Used by the laptop engine, the Android quick check and their tests.",
+  "forbidden": {
+    "en": [
+      "clean",
+      "safe",
+      "infected",
+      "not infected",
+      "secure",
+      "hacked",
+      "spyware-free",
+      "no spyware",
+      "you are not",
+      "nothing found on your phone",
+      "all clear"
+    ],
+    "de": [
+      "sauber",
+      "sicher",
+      "infiziert",
+      "befallen",
+      "gehackt",
+      "spyware-frei",
+      "keine spyware",
+      "unbedenklich",
+      "alles in ordnung",
+      "freigabe"
+    ]
+  }
+}

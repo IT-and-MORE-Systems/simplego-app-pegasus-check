@@ -25,9 +25,13 @@ The engine itself is not MVT code and does not import it: MVT runs in its own en
 | Acquisition | `acquire.py`, `agekeys.py` | the command lines for pymobiledevice3 (iPhone) and AndroidQF (Android), the pinned hashes, the age key for the Android archive |
 | Result model | `results.py` | MVT's JSON becomes one `Result`; the verdict rule |
 | Wording | `wording.py`, `i18n.py`, `data/i18n/` | the two headlines, the forbidden words, English and German texts |
-| Knowledge | `knowledge.py`, `data/knowledge/` | the offline help section, dated, sourced |
+| Knowledge | `knowledge.py`, `shared/help/` | the offline help section, dated, sourced; one data source for the laptop, Android and the Phone (see [MOBILE.md](MOBILE.md)) |
 | Command line | `cli.py` | one JSON document per command; no flag skips consent |
 | Screens | `tools/render_screens.py`, `screens/` | the design proposal rendered to PNG from the same texts |
+
+## Mobile and the shared data
+
+`shared/` holds what every device uses: the help texts with a generated, hash-checked index, the UI texts of the mobile screens and the wording rules. `android/quickcheck` is the Kotlin engine of the Android quick check, `android/collector` the thin Android reader. See [MOBILE.md](MOBILE.md).
 
 ## Data flow
 

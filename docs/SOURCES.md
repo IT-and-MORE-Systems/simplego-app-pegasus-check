@@ -1,6 +1,6 @@
 # Sources for the knowledge and help section
 
-Every text in `engine/pegasus/data/knowledge/` is written in our own words and carries the date it was written (`updated:` in its header; the App shows the newest date). This file lists what each text rests on. It was checked on **2026-12-19**; three texts were changed on 2026-12-20 (see their `updated:` lines).
+Every text in `shared/help/` is written in our own words and carries the date it was written (`updated:` in its header; the App shows the newest date). This file lists what each text rests on. It was checked on **2026-12-19**; three texts were changed on 2026-12-20 (see their `updated:` lines).
 
 "Fetched" means a person or tool opened the page and read it on 2026-12-19. "Excerpt only" means the page could not be opened (it answered 403 or was blocked) and we know it only from a search-result excerpt or from a second source that cites it. Claims that rest on an excerpt only are worded cautiously or left out. Nothing is quoted at length.
 
