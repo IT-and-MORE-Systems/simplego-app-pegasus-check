@@ -44,6 +44,13 @@ MVT (Mobile Verification Toolkit) is published under **MVT License 1.1**, an ada
 | pyrage | 1.4.0 | MIT | age keys and decryption for the Android archive | https://github.com/woodruffw/pyrage |
 | pytest | 9.2.0 | MIT | tests only | https://pytest.org |
 | Inter | 4.1 | SIL Open Font License 1.1 | typeface for the screens, downloaded by a tool, not committed | https://github.com/rsms/inter |
+| Space Grotesk | variable font from the Google Fonts repository | SIL Open Font License 1.1 | typeface of the mobile screens (title and GO), downloaded by a tool, not committed | https://github.com/google/fonts/tree/main/ofl/spacegrotesk |
+| Kotlin and its standard library | 2.2.10 | Apache-2.0 | the Android quick check engine | https://kotlinlang.org |
+| Gradle (wrapper, distribution hash pinned) | 9.9.1 | Apache-2.0 | builds and tests the Android module on the PC | https://gradle.org |
+| JUnit 5 (through kotlin-test) | as resolved by Gradle | EPL-2.0 | tests only | https://junit.org |
+| android-json (Apache-2.0 copy of Android's org.json API) | 0.0.20131108.vaadin1 | Apache-2.0 | stands in for the platform's own org.json in the PC tests; on Android the platform's org.json is used. The JSON-licensed `org.json:json` is deliberately not used. | https://github.com/vaadin/external-android-json |
+| Android SDK stubs (android.jar) | API 35 | Android SDK License | the collector module is compiled against them only; not distributed | https://developer.android.com |
+| Orbot | – | BSD-3-Clause | Tor on Android; the quick check talks to its SOCKS port, nothing is bundled | https://guardianproject.info/apps/org.torproject.android/ |
 | Pillow | any recent | HPND | only to make the design GIF | https://python-pillow.org |
 | Chrome or Chromium | any recent | its own licences | only to render the screens | |
 

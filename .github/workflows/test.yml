@@ -44,3 +44,15 @@ jobs:
           PEGASUS_MVT_VENV: ${{ github.workspace }}/mvt-venv
           PEGASUS_MVT_ARTIFACTS: ${{ runner.temp }}/mvt-src/tests/artifacts
         run: .venv/bin/python -m pytest -q
+
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Quick check engine (Kotlin, unit tests, synthetic data)
+        working-directory: android
+        run: ./gradlew :quickcheck:test --console=plain

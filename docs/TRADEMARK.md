@@ -32,6 +32,9 @@ SimpleGo Pegasus is an independent, open-source project. It is not affiliated wi
 | WhatsApp | WhatsApp LLC / Meta Platforms, Inc. | named in a help text and as a data source MVT reads |
 | Samsung | Samsung Electronics Co., Ltd. | named in one help text |
 | Linux | Linus Torvalds | the operating system family the App runs on |
+| Orbot | The Guardian Project | the Tor app on Android that the quick check talks to; no logo |
+| Kotlin | JetBrains s.r.o. | the language of the Android engine |
+| Android (SDK stubs), Google Pixel | Google LLC | the platform of the quick check |
 | Inter | Rasmus Andersson | typeface (SIL Open Font License 1.1) |
 
 All other trademarks belong to their owners.

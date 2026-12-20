@@ -13,7 +13,7 @@
 
 ## State
 
-**Engine and screens on the PC, not yet in SimpleGo OS.** The engine (Python) and the design screens run and are tested on a PC, in Linux or WSL. Nothing here has been tried on a real phone: no phone was scanned while building it, and the tests use only public test data and synthetic data. The App's host side in SimpleGo OS does not exist yet.
+**Engine and screens on the PC, not yet in SimpleGo OS.** The engine (Python), the Android quick check engine (Kotlin) and the design screens run and are tested on a PC, in Linux or WSL (Python) and on the JVM (Kotlin). Nothing here has been tried on a real phone: no phone was scanned while building it, and the tests use only public test data and synthetic data. The App's host side in SimpleGo OS does not exist yet.
 
 ## What it is
 
@@ -34,6 +34,12 @@
 - It never says that a phone is "clean" or "safe". Public indicator lists cannot prove that. The wording is "no known traces found", with that note.
 - It never says "you are infected". A match is a "suspicious trace" and points to experts: Amnesty International Security Lab and the Access Now Digital Security Helpline.
 - It does not remove spyware, does not jailbreak, and does not send anything anywhere. The only network use is the Tor download of the public lists.
+
+## Mobile version (2026-12-20)
+
+SimpleGo Pegasus also comes in a mobile version. **The thorough check stays on the laptop.** The mobile version holds the whole help section (the same texts as on the laptop, from one shared data source in `shared/`) and, on Android, a **quick check** of the phone itself: installed apps and their signing certificates, device admin apps, enabled accessibility services, VPN apps and user-installed CA certificates, compared with the public lists (fetched over Tor through Orbot). Its result always says that only the laptop check is thorough and that spyware on the same phone could hide from an app on that phone. The Android engine (Kotlin) is built and tested on the PC; no app was installed on any phone. The iPhone companion and the SimpleGo Phone help App are plans. See [docs/MOBILE.md](docs/MOBILE.md).
+
+<p align="center"><img src="docs/screens/mobile/overview.en.png" alt="SimpleGo Pegasus mobile screens" width="100%"></p>
 
 ## Screens
 
@@ -68,6 +74,8 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the command line, the screens
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | parts, data flow, trust boundaries |
 | [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md) | what is encrypted how, keys, deleting, what it does not protect against |
 | [docs/RESULT_MODEL.md](docs/RESULT_MODEL.md) | MVT output to one result, the verdict rule, the wording rules |
+| [docs/MOBILE.md](docs/MOBILE.md) | the mobile version: shared data, Android quick check, iPhone and Phone plans |
+| [shared/help/FORMAT.md](shared/help/FORMAT.md) | the shared help data format |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | build, tests, screens, regenerating images |
 | [docs/SOURCES.md](docs/SOURCES.md) | sources of the knowledge and help texts, with dates |
 | [docs/LEGAL.md](docs/LEGAL.md) | third-party components, the MVT licence and how we use MVT |
@@ -78,10 +86,10 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the command line, the screens
 
 | Part | Licence |
 |---|---|
-| Our code (`engine`, `tests`, `tools`), the texts and the screens | GNU AGPL-3.0 ([LICENSE](LICENSE)) |
+| Our code (`engine`, `android`, `tests`, `tools`), the texts (`shared`) and the screens | GNU AGPL-3.0 ([LICENSE](LICENSE)) |
 | MVT, AndroidQF (separate programs, installed by you, not part of this repository) | MVT License 1.1 |
 | pymobiledevice3 (separate program) | GPL-3.0-or-later |
-| Inter typeface (downloaded to render the screens, not committed) | SIL Open Font License 1.1 |
+| Inter and Space Grotesk typefaces (downloaded to render the screens, not committed) | SIL Open Font License 1.1 |
 
 MVT's licence allows use only with the explicit, informed consent of the person whose data is read. This App is built around that rule. See [docs/LEGAL.md](docs/LEGAL.md).
 

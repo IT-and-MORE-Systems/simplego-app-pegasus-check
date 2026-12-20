@@ -21,7 +21,8 @@ Bug reports, corrections to the knowledge texts (with a source), translations, t
 | Linux or WSL | needed for MVT; the unit tests also run elsewhere |
 | MVT | 2026.12.17, pinned and hash-locked in `engine/pegasus/data/mvt-requirements.txt` |
 | Chrome or Chromium | only to render the screens |
-| Pillow | only for `tools/make_design_gif.py` |
+| Pillow | only for `tools/make_design_gif.py` and `tools/make_mobile_overview.py` |
+| JDK 17 | for the Android quick check (`android/`, Gradle wrapper, Kotlin 2.2) |
 
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
@@ -33,6 +34,7 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 - **Offline and private.** MVT runs with network access off. The only network use is the Tor download of public indicator lists. No fallback to a direct connection, ever.
 - No secrets, device identifiers or personal data in code, logs, tests or commits. Test values are synthetic and marked (`example.org`, `MARKER-...`).
 - Knowledge texts: our own words, a source in `docs/SOURCES.md` for every claim, `updated:` date in the header. A page we could not open is marked "excerpt only" and not relied on.
+- The help texts and the mobile UI texts exist once, in `shared/`. Never copy them into a platform; run `python tools/build_help_index.py` after a change. Android code must keep the rule "the collector is called only after consent" and a test for it.
 - New source files carry an `SPDX-License-Identifier: AGPL-3.0-only` line.
 - Third-party code must have a licence compatible with AGPL-3.0 and be listed in [docs/LEGAL.md](docs/LEGAL.md).
 

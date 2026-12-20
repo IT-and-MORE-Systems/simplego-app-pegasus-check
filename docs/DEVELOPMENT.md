@@ -78,8 +78,26 @@ The screens are laptop screens and show no SimpleGo Dock (the Dock is the phone 
 
 Needs Google Chrome or Chromium (`--chrome PATH` or the `CHROME` variable). The result screens show sample data and say so in the corner.
 
+## Android quick check and shared data
+
+```sh
+cd android
+./gradlew :quickcheck:test                       # 35 unit tests (JDK 17; the wrapper's Gradle 9.9.1 is hash-pinned)
+PEGASUS_TOR_SOCKS=127.0.0.1:9050 ./gradlew :quickcheck:test --tests '*LiveTorTest*' -i   # optional: the real lists over a real Tor
+ANDROID_HOME=/path/to/sdk ./gradlew :collector:compileKotlin    # the Android part, against the SDK stubs only
+```
+
+The shared help data is in `shared/`. After a change to a help text or to `docs/SOURCES.md`:
+
+```sh
+python tools/build_help_index.py                 # regenerates shared/help/index.json (a test fails if you forget)
+python tools/render_mobile.py                    # docs/screens/mobile/en and /de, 960 x 2080 PNG (use --check for overflow and font sizes)
+python tools/make_mobile_overview.py             # docs/screens/mobile/overview.{en,de}.png
+python tools/render_screens.py --check           # the laptop screens: overflow and font sizes (14 px body, 12 px small print)
+```
+
 ## Not done yet
 
 - The real acquisition steps are not run against a phone (the commands and checks are built and tested, not executed on a device).
-- The screens are images. The UI in SimpleGo OS and the host side do not exist yet.
+- The screens are images. The UI in SimpleGo OS and the host side do not exist yet. The Android app itself (activities, Orbot hand-over, Keystore key store) is not built; see [MOBILE.md](MOBILE.md).
 - Installing the pinned tools is a documented step, not yet a button.
