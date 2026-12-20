@@ -13,5 +13,6 @@
   "licence.reason_no_licence": "its repository states no licence",
   "licence.excluded_title": "Not included by default",
   "licence.excluded_line": "{name}: publisher {publisher}, {reason}",
-  "licence.col_publishers": "Publisher and licence"
+  "licence.col_publishers": "Publisher and licence",
+  "licence.unchecked_notice": "Some lists are new, and their publishers and licences have not been checked yet. Please update the App."
 }

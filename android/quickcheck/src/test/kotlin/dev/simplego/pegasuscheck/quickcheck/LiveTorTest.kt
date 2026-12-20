@@ -21,6 +21,8 @@ class LiveTorTest {
         println("LIVE lists=${m.items.size} entries=${m.items.sumOf { it.entries }} newest=${m.newestEntry()} fetched=${m.fetchedAt.take(10)}")
         assertTrue(m.items.size >= 10); assertEquals("tor", m.via)
         val lists = store.load()
+        val sha256 = lists.flatMap { it.second.fileHashes }.filter { it.length == 64 }.toSet()
+        println("LIVE numbers: lists=${lists.size} entries=${m.items.sumOf { it.entries }} fileHashesSha256=${sha256.size} certHashes=${lists.flatMap { it.second.certHashes }.toSet().size} appIds=${lists.flatMap { it.second.appIds }.toSet().size} excluded=${m.excluded.size} unchecked=${TestData.licences.uncheckedItems(m.items).size}")
         val (item, list) = lists.first { it.second.appIds.isNotEmpty() }
         val planted = list.appIds.first()
         val certList = lists.firstOrNull { it.second.certHashes.isNotEmpty() }

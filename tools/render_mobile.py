@@ -288,11 +288,16 @@ def m_help_article(lang, tid="what-is-mercenary-spyware"):
     return frame(lang, t["m.help.title"], body)
 
 
-def m_lists(lang):
+def m_lists(lang, unknown=False):
     t = texts(lang)
+    items = rs.list_items()
+    if unknown:
+        items = items[:2] + [rs.new_list_sample()]
+    notice = ('<div class="card amber" style="margin-top:8px;padding:10px 14px"><div style="font-size:14px;line-height:19px;color:#F2C88A">%s</div></div>'
+              % E(licences_text(lang, "licence.unchecked_notice"))) if licences.has_unchecked(items) else ""
     ct = lambda k, **kw: licences_text(lang, k, **kw)
     cards = ""
-    for it in rs.list_items():
+    for it in items:
         d = licences.describe(it, lang)
         pubs = "".join('<div style="font-size:14px;line-height:19px;color:#E8E2CC">%s</div>' % E(x) for x in d["publishers"])
         cards += ('<div class="card" style="padding:10px 14px;margin-bottom:8px"><div style="font-weight:600;font-size:15px;line-height:20px">%s</div>%s'
@@ -302,8 +307,8 @@ def m_lists(lang):
     exn, exp = rs.excluded_sample()
     ex = ('<div class="card amber" style="padding:10px 14px"><h3 style="font-size:15px">%s</h3><div style="font-size:14px;line-height:19px;color:#F2F2F2">%s</div></div>') % (
         E(ct("licence.excluded_title")), E(ct("licence.excluded_line", name=exn, publisher=exp, reason=ct("licence.reason_no_licence"))))
-    body = ('<div class="scrl" style="bottom:0;top:12px"><p class="lead" style="margin-top:0;font-size:14px;line-height:19px">%s</p><div style="margin-top:8px">%s</div>%s<div class="fade"></div></div>') % (
-        E(t["m.lists.subtitle"]), cards, ex)
+    body = ('<div class="scrl" style="bottom:0;top:12px"><p class="lead" style="margin-top:0;font-size:14px;line-height:19px">%s</p>%s<div style="margin-top:8px">%s</div>%s<div class="fade"></div></div>') % (
+        E(t["m.lists.subtitle"]), notice, cards, ex)
     return frame(lang, t["m.lists.title"], body, sample=True)
 
 
@@ -314,7 +319,7 @@ def licences_text(lang, key, **kw):
 
 SCREENS = [("01-start", m_start), ("02-consent", m_consent), ("03-quick-check-running", m_running),
            ("04-result-nothing-suspicious", m_result_none), ("05-result-suspicious-entry", m_result_susp),
-           ("06-help-home", m_help_home), ("07-help-article", m_help_article), ("08-indicator-lists", m_lists)]
+           ("06-help-home", m_help_home), ("07-help-article", m_help_article), ("08-indicator-lists", m_lists), ("08b-indicator-lists-update-notice", lambda l: m_lists(l, unknown=True))]
 
 CHECK_JS = """<script>window.addEventListener('load',function(){
 var b=document.querySelector('.body'),o=b.scrollHeight-b.clientHeight,tiny=[],mid={};

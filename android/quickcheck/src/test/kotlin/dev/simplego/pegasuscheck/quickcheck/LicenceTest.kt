@@ -59,4 +59,24 @@ class LicenceTest {
             assertTrue(t[k].isNotBlank(), k)
         assertEquals(listOf("Zimperium"), lic.exclusions.map { it.publisher })
     }
+
+    private fun item(name: String, sources: List<String>, host: String = "mvt-project/mvt-indicators") =
+        ManifestItem(name, sources, "https://raw.githubusercontent.com/$host/main/x.stix2", "00", 1, "2026-12-01", "2026-12-20T00:00:00Z")
+
+    @Test fun noNoticeWhenEveryListIsInTheTable() {
+        val items = lic.checkedIndex().map { item(it.first, it.third, it.second) }
+        assertFalse(lic.hasUnchecked(items)); assertTrue(lic.uncheckedItems(items).isEmpty())
+    }
+
+    @Test fun aNewPublisherOrANewHostMakesTheNoticeAppear() {
+        val ok = item("Known", listOf("Meta")); val newPub = item("New", listOf("Some New Lab")); val newHost = item("Elsewhere", listOf("Meta"), "example-lab/new-iocs")
+        assertTrue(lic.hasUnchecked(listOf(ok, newPub)))
+        assertEquals(listOf("New", "Elsewhere"), lic.uncheckedItems(listOf(ok, newPub, newHost)).map { it.name })
+        assertFalse(lic.hasUnchecked(listOf(ok)))
+    }
+
+    @Test fun theNoticeTextExistsInBothLanguages() {
+        assertTrue("App" in en["licence.unchecked_notice"] && "App" in de["licence.unchecked_notice"])
+        assertNotEquals(en["licence.unchecked_notice"], de["licence.unchecked_notice"])
+    }
 }

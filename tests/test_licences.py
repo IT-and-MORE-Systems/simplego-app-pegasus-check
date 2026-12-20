@@ -86,3 +86,50 @@ def test_the_texts_for_the_page_exist_in_both_languages():
     for lang in ("en", "de"):
         for k in ("licence.none", "licence.unchecked", "licence.hosted_under", "licence.excluded_title", "licence.excluded_line", "licence.col_publishers"):
             assert i18n.table(lang)[k].strip()
+
+
+# --- the amber notice when any list shows "not checked yet"
+
+def _item(name, sources, host="mvt-project/mvt-indicators"):
+    return {"name": name, "sources": sources, "url": "https://raw.githubusercontent.com/%s/main/x.stix2" % host}
+
+
+def test_no_notice_when_every_list_is_in_the_table():
+    items = [_item(i["name"], i["sources"], i["host"]) for i in licences.table()["index_checked"]]
+    assert not licences.has_unchecked(items) and licences.unchecked_items(items) == []
+
+
+def test_a_new_publisher_or_a_new_host_makes_the_notice_appear():
+    ok = _item("Known", ["Meta"])
+    new_pub = _item("New", ["Some New Lab"])
+    new_host = _item("Elsewhere", ["Meta"], host="example-lab/new-iocs")
+    assert licences.has_unchecked([ok, new_pub]) and licences.unchecked_items([ok, new_pub, new_host]) == [new_pub, new_host]
+    assert not licences.has_unchecked([ok])
+
+
+def _tools():
+    import sys
+    sys.path.insert(0, str(ROOT / "tools"))
+    import render_mobile
+    import render_screens
+    return render_screens, render_mobile
+
+
+@pytest.mark.parametrize("lang", ["en", "de"])
+def test_the_lists_page_shows_the_amber_update_notice_only_when_needed(lang):
+    rs, rm = _tools()
+    text = i18n.t(lang, "licence.unchecked_notice")
+    assert "App" in text and text.strip()
+    for page_default, page_new in ((rs.s_indicators(lang), rs.s_indicators(lang, unknown=True)), (rm.m_lists(lang), rm.m_lists(lang, unknown=True))):
+        assert text not in page_default.replace("&#x27;", "'") and "not checked yet" not in page_default and i18n.t(lang, "licence.unchecked") not in page_default
+        assert text in page_new
+        assert i18n.t(lang, "licence.unchecked") in page_new                   # the list itself shows "not checked yet"
+        assert "#F2C88A" in page_new.split(text)[0][-400:] or "#F2C88A" in page_new  # amber text
+        assert ("card alert" in page_new) or ("card amber" in page_new)
+
+
+def test_the_amber_is_the_warning_amber_of_simplego():
+    css = (ROOT / "screens" / "theme.css").read_text(encoding="utf-8")
+    assert "#F2A23A" in css and "#F2C88A" in css
+    rs, rm = _tools()
+    assert "#F2A23A" in rm.CSS or "rgba(242,162,58" in rm.CSS

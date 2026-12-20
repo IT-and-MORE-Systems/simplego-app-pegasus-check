@@ -13,5 +13,6 @@
   "licence.reason_no_licence": "ihr Repository nennt keine Lizenz",
   "licence.excluded_title": "Standardmäßig nicht enthalten",
   "licence.excluded_line": "{name}: Herausgeber {publisher}, {reason}",
-  "licence.col_publishers": "Herausgeber und Lizenz"
+  "licence.col_publishers": "Herausgeber und Lizenz",
+  "licence.unchecked_notice": "Einige Listen sind neu, und ihre Herausgeber und Lizenzen wurden noch nicht geprüft. Bitte aktualisieren Sie die App."
 }

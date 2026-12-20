@@ -38,6 +38,13 @@ class Licences private constructor(private val root: JSONObject) {
         return "${host.ifEmpty { "?" }}, " + (if (hosts.has(host)) hosts.getJSONObject(host).getString("licence") else t["licence.unchecked"])
     }
 
+    /** Items whose publisher or host is not in the table: they show "not checked yet". */
+    fun uncheckedItems(items: List<ManifestItem>): List<ManifestItem> =
+        items.filter { i -> i.sources.any { !publishers.has(it) } || !hosts.has(hostOf(i.url)) }
+
+    /** True when any list shows "not checked yet": the page then asks the user to update the App. */
+    fun hasUnchecked(items: List<ManifestItem>): Boolean = uncheckedItems(items).isNotEmpty()
+
     fun exclusionFor(sources: List<String>): ExclusionRule? = exclusions.firstOrNull { it.publisher in sources }
 
     companion object {

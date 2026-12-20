@@ -430,9 +430,24 @@ def excluded_sample():
     return i["name"], "Zimperium"
 
 
-def s_indicators(lang):
+def new_list_sample():
+    """A list that was added to MVT's index after our table was made: its publisher and host are not in the table."""
+    return {"name": "New Spyware Indicators of Compromise (example)", "sources": ["Some New Lab"],
+            "url": "https://raw.githubusercontent.com/example-lab/new-iocs/main/new.stix2", "fetched": "2026-12-19", "newest": "2026-12-15", "entries": 87}
+
+
+def unchecked_notice_html(lang):
+    return ('<div class="card alert" style="margin-top:14px;padding:12px 20px"><div style="font-size:15px;color:#F2C88A">%s</div></div>'
+            % E(t(lang, "licence.unchecked_notice")))
+
+
+def s_indicators(lang, unknown=False):
+    items = list_items()
+    if unknown:
+        items = items[:2] + [new_list_sample()]
+    notice = unchecked_notice_html(lang) if licences.has_unchecked(items) else ""
     rows = ""
-    for it in list_items():
+    for it in items:
         d = licences.describe(it, lang)
         pubs = "".join("<div>%s</div>" % E(x) for x in d["publishers"])
         rows += ("<tr><td><div>%s</div><div style='color:var(--dim);font-size:14px;margin-top:3px'>%s %s &nbsp;·&nbsp; %s %s</div></td>"
@@ -445,10 +460,10 @@ def s_indicators(lang):
         E(t(lang, "licence.excluded_title")), E(t(lang, "licence.excluded_line", name=ex_name, publisher=ex_pub, reason=t(lang, "licence.reason_no_licence"))))
     main = ('<div class="crumbs"><span class="on">%s</span></div><div class="row"><div><h1>%s</h1><p class="lead" style="margin-top:6px;font-size:16px">%s</p></div><div class="sp"></div>'
             '<div style="text-align:right"><span class="pill gold"><span class="dot" style="margin-right:6px"></span>%s</span><div style="height:10px"></div><span class="btn gold">%s</span></div></div>'
-            '<div class="card" style="margin-top:14px;padding:8px 18px"><table><tr><th>%s</th><th>%s</th><th>%s</th><th style="text-align:right">%s</th></tr>%s</table></div>%s'
+            '%s<div class="card" style="margin-top:14px;padding:8px 18px"><table><tr><th>%s</th><th>%s</th><th>%s</th><th style="text-align:right">%s</th></tr>%s</table></div>%s'
             '<p class="t" style="margin-top:10px;color:var(--dim);font-size:14px;max-width:1000px">%s</p>') % (
         E(t(lang, "nav.indicators")), E(t(lang, "indicators.title")), E(t(lang, "indicators.subtitle")), E(t(lang, "indicators.tor_ok")),
-        E(t(lang, "indicators.update")), E(t(lang, "indicators.col_name")), E(t(lang, "licence.col_publishers")), E(t(lang, "licence.hosted_under")),
+        E(t(lang, "indicators.update")), notice, E(t(lang, "indicators.col_name")), E(t(lang, "licence.col_publishers")), E(t(lang, "licence.hosted_under")),
         E(t(lang, "indicators.col_entries")), rows, ex, E(t(lang, "indicators.limits")))
     return frame(lang, "indicators", main, sample=True)
 
@@ -516,7 +531,7 @@ SCREENS = [
     ("01-start", s_start), ("02-consent", s_consent), ("03-connect-iphone", s_connect_ios),
     ("04-connect-android", s_connect_android), ("05-progress", s_progress),
     ("06-result-no-known-traces", s_result_none), ("07-result-suspicious-trace", s_result_susp),
-    ("08-history", s_history), ("09-delete", s_delete), ("10-indicator-lists", s_indicators),
+    ("08-history", s_history), ("09-delete", s_delete), ("10-indicator-lists", s_indicators), ("10b-indicator-lists-update-notice", lambda l: s_indicators(l, unknown=True)),
     ("11-help-home", s_kb_home),
     ("12-help-what-is-mercenary-spyware", lambda l: s_kb_article(l, "what-is-mercenary-spyware")),
     ("13-help-protect-yourself", lambda l: s_kb_article(l, "protect-yourself")),

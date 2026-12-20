@@ -47,6 +47,17 @@ def describe(item: dict, lang: str) -> dict:
             "hosted_under": hosted_under(item.get("url", ""), lang)}
 
 
+def unchecked_items(items) -> list:
+    """The manifest items whose publisher or host is not in the table: the page shows them as "not checked yet"."""
+    t = table()
+    return [i for i in items if any(s not in t["publishers"] for s in i.get("sources") or []) or host_of(i.get("url", "")) not in t["hosts"]]
+
+
+def has_unchecked(items) -> bool:
+    """True when any list shows "not checked yet": the page then asks the user to update the App."""
+    return bool(unchecked_items(items))
+
+
 def exclusion_for(sources) -> dict | None:
     """The rule that keeps a list out of the default set, if one applies."""
     for rule in table().get("excluded_by_default", []):
