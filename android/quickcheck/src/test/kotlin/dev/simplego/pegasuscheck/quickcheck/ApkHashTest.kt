@@ -23,7 +23,7 @@ class ApkHashTest {
     }
 
     @Test fun withoutAnyFileHashInTheListsNothingIsHashed() {
-        val store = ListStore(TestData.tmp()).also {
+        val store = ListStore(TestData.tmp(), TestData.licences).also {
             it.update(TestData.FakeFetcher(mapOf(ListStore.INDEX_URL to TestData.indexYaml("L").toByteArray(),
                 "https://raw.githubusercontent.com/example-org/example-repo/main/lists/list0.stix2" to TestData.stix("[app:id='invalid.example.a']"))), { true })
         }

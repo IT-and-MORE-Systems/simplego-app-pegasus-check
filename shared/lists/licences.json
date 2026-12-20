@@ -1,0 +1,323 @@
+{
+ "format": 1,
+ "checked": "2026-12-20",
+ "record": "docs/SOURCES.md (section: Indicator lists: licence and terms of every source)",
+ "hosts": {
+  "mvt-project/mvt-indicators": {
+   "licence": "MIT",
+   "url": "https://github.com/mvt-project/mvt-indicators/blob/main/LICENSE",
+   "how": "licence file"
+  },
+  "AmnestyTech/investigations": {
+   "licence": "CC BY 2.0",
+   "url": "https://github.com/AmnestyTech/investigations",
+   "how": "stated in the README, linked to the Creative Commons Attribution 2.0 deed"
+  },
+  "AssoEchap/stalkerware-indicators": {
+   "licence": "CC BY 4.0",
+   "url": "https://github.com/AssoEchap/stalkerware-indicators",
+   "how": "stated in the README (section License)"
+  }
+ },
+ "publishers": {
+  "Amnesty International": {
+   "display": "Amnesty International",
+   "licence": "CC BY 2.0",
+   "note": "its investigations repository states CC-BY (2.0 deed); its site terms reserve other rights",
+   "url": "https://github.com/AmnestyTech/investigations"
+  },
+  "Cisco": {
+   "display": "Cisco Talos",
+   "licence": "CC0",
+   "note": "its repository Cisco-Talos/IOCs is CC0-1.0; its site terms reserve other rights",
+   "url": "https://github.com/Cisco-Talos/IOCs"
+  },
+  "ECHAP": {
+   "display": "ECHAP",
+   "licence": "CC BY 4.0",
+   "note": "its repository states CC-BY 4.0",
+   "url": "https://github.com/AssoEchap/stalkerware-indicators"
+  },
+  "Citizen Lab": {
+   "display": "Citizen Lab",
+   "licence": null,
+   "note": "no licence on its report pages; its older repository citizenlab/malware-indicators states CC BY-NC-SA 4.0 for 2015 to 2020 reports only",
+   "url": "https://github.com/citizenlab/malware-indicators"
+  },
+  "Cyble Research": {
+   "display": "Cyble Research",
+   "licence": null,
+   "note": "none found",
+   "url": "https://cyble.com/blog/btmob-rat-newly-discovered-android-malware"
+  },
+  "ESET": {
+   "display": "ESET",
+   "licence": null,
+   "note": "none found on the report page",
+   "url": "https://www.eset.com/"
+  },
+  "Google": {
+   "display": "Google",
+   "licence": null,
+   "note": "none found for blog content",
+   "url": "https://blog.google/threat-analysis-group/"
+  },
+  "Google Threat Intelligence Group": {
+   "display": "Google Threat Intelligence Group",
+   "licence": null,
+   "note": "none found for blog content",
+   "url": "https://cloud.google.com/blog/topics/threat-intelligence"
+  },
+  "Inside Story": {
+   "display": "Inside Story",
+   "licence": null,
+   "note": "site could not be read (not verified)",
+   "url": "https://insidestory.gr/"
+  },
+  "Kaspersky Lab": {
+   "display": "Kaspersky Lab",
+   "licence": null,
+   "note": "terms allow unchanged republication of text with credit; no licence for indicator data found",
+   "url": "https://securelist.com/terms-of-use/"
+  },
+  "Lookout": {
+   "display": "Lookout",
+   "licence": null,
+   "note": "none found; site terms not verified",
+   "url": "https://security.lookout.com/threat-intelligence"
+  },
+  "Meta": {
+   "display": "Meta",
+   "licence": null,
+   "note": "none found; terms page not readable",
+   "url": "https://about.fb.com/news/2021/12/taking-action-against-surveillance-for-hire/"
+  },
+  "Microsoft": {
+   "display": "Microsoft",
+   "licence": null,
+   "note": "site terms reserve rights; no licence for indicator data found",
+   "url": "https://www.microsoft.com/en-us/legal/terms-of-use"
+  },
+  "Osservatorio Nessuno": {
+   "display": "Osservatorio Nessuno",
+   "licence": null,
+   "note": "none found",
+   "url": "https://osservatorionessuno.org/"
+  },
+  "RESIDENT.NGO": {
+   "display": "RESIDENT.NGO",
+   "licence": null,
+   "note": "none found; technical report not read",
+   "url": "https://rsf.org/en/exclusive-rsf-uncovers-new-spyware-belarus"
+  },
+  "Recorded Future": {
+   "display": "Recorded Future",
+   "licence": null,
+   "note": "none found; website terms not verified",
+   "url": "https://www.recordedfuture.com/research/tracking-candirus-devilstongue-spyware"
+  },
+  "Reporters Without Borders": {
+   "display": "Reporters Without Borders",
+   "licence": null,
+   "note": "none found; technical report not read",
+   "url": "https://rsf.org/en/exclusive-rsf-uncovers-new-spyware-belarus"
+  },
+  "Zimperium": {
+   "display": "Zimperium",
+   "licence": null,
+   "note": "its repository Zimperium/IOC explicitly states no licence (defensive-use disclaimer and all rights reserved)",
+   "url": "https://github.com/Zimperium/IOC"
+  },
+  "iVerify": {
+   "display": "iVerify",
+   "licence": null,
+   "note": "none found; STIX2 files offered without reuse terms",
+   "url": "https://iverify.com/blog/darksword-ios-exploit-kit-explained"
+  }
+ },
+ "excluded_by_default": [
+  {
+   "publisher": "Zimperium",
+   "reason_key": "licence.reason_no_licence",
+   "reason": "its repository Zimperium/IOC explicitly states no licence",
+   "since": "2026-12-20"
+  }
+ ],
+ "index_checked": [
+  {
+   "name": "NSO Group Pegasus Indicators of Compromise",
+   "host": "AmnestyTech/investigations",
+   "path": "2021-07-18_nso/pegasus.stix2",
+   "sources": [
+    "Amnesty International"
+   ]
+  },
+  {
+   "name": "Predator Spyware Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "intellexa_predator/predator.stix2",
+   "sources": [
+    "Meta",
+    "Amnesty International",
+    "Citizen Lab",
+    "Cisco",
+    "Inside Story",
+    "iVerify"
+   ]
+  },
+  {
+   "name": "RCS Lab Spyware Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2022-06-23_rcs_lab/rcs.stix2",
+   "sources": [
+    "Google",
+    "Lookout"
+   ]
+  },
+  {
+   "name": "Stalkerware Indicators of Compromise",
+   "host": "AssoEchap/stalkerware-indicators",
+   "path": "generated/stalkerware.stix2",
+   "sources": [
+    "ECHAP"
+   ]
+  },
+  {
+   "name": "Surveillance campaign linked to mercenary spyware company",
+   "host": "AmnestyTech/investigations",
+   "path": "2023-03-29_android_campaign/malware.stix2",
+   "sources": [
+    "Amnesty International",
+    "Google"
+   ]
+  },
+  {
+   "name": "Quadream KingSpawn Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2023-04-11_quadream/kingspawn.stix2",
+   "sources": [
+    "Citizen Lab",
+    "Microsoft"
+   ]
+  },
+  {
+   "name": "Operation Triangulation Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2023-06_01_operation_triangulation/operation_triangulation.stix2",
+   "sources": [
+    "Kaspersky Lab"
+   ]
+  },
+  {
+   "name": "WyrmSpy and DragonEgg Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2023-07-25_wyrmspy_dragonegg/wyrmspy_dragonegg.stix2",
+   "sources": [
+    "Lookout"
+   ]
+  },
+  {
+   "name": "Wintego Helios Indicators of Compromise",
+   "host": "AmnestyTech/investigations",
+   "path": "2024-05-02_wintego_helios/wintego_helios.stix2",
+   "sources": [
+    "Amnesty International"
+   ]
+  },
+  {
+   "name": "NoviSpy (Serbia) Indicators of Compromise",
+   "host": "AmnestyTech/investigations",
+   "path": "2024-12-16_serbia_novispy/novispy.stix2",
+   "sources": [
+    "Amnesty International"
+   ]
+  },
+  {
+   "name": "EagleMsgSpy Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2024-12-25_eaglemsgspy/eaglemsgspy.stix2",
+   "sources": [
+    "Lookout"
+   ]
+  },
+  {
+   "name": "Candiru (DevilsTongue) Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "candiru/candiru.stix2",
+   "sources": [
+    "Microsoft",
+    "Recorded Future"
+   ]
+  },
+  {
+   "name": "ResidentBat Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "ResidentBat/residentbat.stix2",
+   "sources": [
+    "Reporters Without Borders",
+    "RESIDENT.NGO"
+   ]
+  },
+  {
+   "name": "Cellebrite Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "cellebrite/cellebrite.stix2",
+   "sources": [
+    "Citizen Lab"
+   ]
+  },
+  {
+   "name": "DarkSword Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2026-03-30_darksword/darksword.stix2",
+   "sources": [
+    "Google Threat Intelligence Group",
+    "iVerify",
+    "Lookout"
+   ]
+  },
+  {
+   "name": "Coruna Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2026-03-03_coruna_cryptowaters/coruna.stix2",
+   "sources": [
+    "Google Threat Intelligence Group",
+    "iVerify"
+   ]
+  },
+  {
+   "name": "Morpheus Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2026-04-23_ips_morpheus/morpheus.stix2",
+   "sources": [
+    "Osservatorio Nessuno"
+   ]
+  },
+  {
+   "name": "BTMOB Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2026-05-26_btmob/btmob.stix2",
+   "sources": [
+    "ESET",
+    "Cyble Research",
+    "Zimperium"
+   ]
+  },
+  {
+   "name": "Spyrtacus Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2026-04-09_sio_spyrtacus/spyrtacus.stix2",
+   "sources": [
+    "Osservatorio Nessuno"
+   ]
+  },
+  {
+   "name": "Robco Ultramob Indicators of Compromise",
+   "host": "mvt-project/mvt-indicators",
+   "path": "2026-12-03_robco_ultramob/ultramob.stix2",
+   "sources": [
+    "Osservatorio Nessuno"
+   ]
+  }
+ ]
+}

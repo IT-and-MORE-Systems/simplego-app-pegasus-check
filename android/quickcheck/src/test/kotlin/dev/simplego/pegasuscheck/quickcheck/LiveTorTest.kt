@@ -16,7 +16,7 @@ class LiveTorTest {
         // reported as SKIPPED, not as passed, when there is no Tor (JUnit assumption)
         org.junit.jupiter.api.Assumptions.assumeTrue(socks.isNotEmpty(), "PEGASUS_CHECK_TOR_SOCKS is not set: no Tor available")
         val fetcher = TorFetcher(socks.substringBefore(":"), socks.substringAfter(":").toInt())
-        val store = ListStore(TestData.tmp())
+        val store = ListStore(TestData.tmp(), TestData.licences)
         val m = store.update(fetcher, { fetcher.isTor() })
         println("LIVE lists=${m.items.size} entries=${m.items.sumOf { it.entries }} newest=${m.newestEntry()} fetched=${m.fetchedAt.take(10)}")
         assertTrue(m.items.size >= 10); assertEquals("tor", m.via)

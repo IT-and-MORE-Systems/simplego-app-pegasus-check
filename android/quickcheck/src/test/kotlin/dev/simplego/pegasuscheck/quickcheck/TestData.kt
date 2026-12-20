@@ -17,6 +17,7 @@ object TestData {
 
     val shared: File = File(System.getProperty("pegasuscheck.shared") ?: error("pegasuscheck.shared not set")).also { require(it.isDirectory) }
     val source = FileSource(shared)
+    val licences: Licences = Licences.load(source)
 
     fun tmp(): File = Files.createTempDirectory("pegasus-test").toFile()
 
@@ -48,7 +49,7 @@ object TestData {
             "[file:hashes.'SHA-256'='${PLANTED_APK.uppercase()}']", "[file:hashes.sha1='$PLANTED_APK_SHA1']", modified = "2026-11-05T00:00:00.000Z"),
     ))
 
-    fun storeWithLists(dir: File = tmp()): ListStore = ListStore(dir).also { it.update(fakeLists(), { true }) }
+    fun storeWithLists(dir: File = tmp()): ListStore = ListStore(dir, TestData.licences).also { it.update(fakeLists(), { true }) }
 
     val benign = DeviceSnapshot(
         apps = listOf(AppInfo("invalid.example.mail", certSha256 = listOf("11".repeat(32))), AppInfo("invalid.example.maps", isSystem = true)),

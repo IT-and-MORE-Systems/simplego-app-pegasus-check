@@ -15,6 +15,8 @@ import pathlib
 
 import yaml
 
+from . import licences
+
 from .errors import FetchError, TorUnavailable
 
 INDEX_URL = "https://raw.githubusercontent.com/mvt-project/mvt-indicators/main/indicators.yaml"
@@ -47,8 +49,10 @@ def inspect_stix(data: bytes) -> dict:
     return {"entries": n, "newest_entry": newest[:10]}
 
 
-def update(layout, fetcher, now=None, require_tor=True) -> dict:
+def update(layout, fetcher, now=None, require_tor=True, include=()) -> dict:
     """Fetch the index and every listed file. Returns the new manifest.
+    Lists that name a publisher whose repository states no licence (shared/lists/licences.json) are left out of the
+    default set and recorded in manifest["excluded"]; `include` names lists (by name) to take anyway.
     Raises TorUnavailable / FetchError; the old manifest stays untouched then."""
     layout.ensure()
     if require_tor and not fetcher.is_tor():
@@ -60,12 +64,16 @@ def update(layout, fetcher, now=None, require_tor=True) -> dict:
         entries = index["indicators"]
     except (yaml.YAMLError, KeyError, TypeError) as e:
         raise FetchError("the indicator index has an unexpected shape") from e
-    items, skipped = [], []
+    items, skipped, excluded = [], [], []
     new_files = {}
     for e in entries:
         gh = (e or {}).get("github") if isinstance(e, dict) else None
         if not gh or e.get("type") != "github":
             skipped.append(str((e or {}).get("name", "?")) if isinstance(e, dict) else "?")
+            continue
+        rule = licences.exclusion_for(e.get("sources"))
+        if rule and e.get("name") not in set(include):
+            excluded.append({"name": e.get("name", ""), "publisher": rule["publisher"], "reason": rule["reason"], "reason_key": rule["reason_key"]})
             continue
         url = RAW.format(owner=gh["owner"], repo=gh["repo"], branch=gh["branch"], path=gh["path"])
         body, hdrs = fetcher.fetch(url)
@@ -89,7 +97,7 @@ def update(layout, fetcher, now=None, require_tor=True) -> dict:
             os.replace(tmp, p)
     manifest = {"v": 1, "fetched_at": fetched_at, "index_url": INDEX_URL,
                 "index_sha256": hashlib.sha256(idx_bytes).hexdigest(),
-                "via": "tor", "items": items, "skipped": skipped}
+                "via": "tor", "items": items, "skipped": skipped, "excluded": excluded}
     tmp = layout.manifest.with_suffix(".tmp")
     tmp.write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
     os.replace(tmp, layout.manifest)

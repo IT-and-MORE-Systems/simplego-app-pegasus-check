@@ -4,7 +4,6 @@
   "m.hdr_2": "Listen über Tor",
   "m.back": "Zurück",
   "m.close": "Schließen",
-
   "m.independence": "Unabhängig. Keine Verbindung zu Amnesty International und keine Unterstützung durch sie.",
   "m.start.title": "Schnellprüfung",
   "m.start.lead": "Vergleicht die Apps und Einstellungen dieses Telefons mit öffentlichen Listen bekannter Spyware-Spuren.",
@@ -16,7 +15,6 @@
   "m.start.update": "Listen aktualisieren",
   "m.start.orbot": "Braucht Orbot auf diesem Telefon.",
   "m.start.laptop": "Gründliche Prüfung: auf einem Laptop, mit SimpleGo Pegasus Check.",
-
   "m.consent.title": "Ihre Einwilligung",
   "m.consent.intro": "Die Schnellprüfung liest eine Liste dessen, was installiert und eingeschaltet ist. Nur die Person, die das Telefon benutzt, kann zustimmen, und nur ohne Druck.",
   "m.consent.data_owner": "Wer zustimmt",
@@ -40,7 +38,6 @@
   "m.consent.owner_present": "Die Person, die das Telefon benutzt, ist hier und bestätigt das persönlich.",
   "m.consent.start": "Ich stimme zu, starten",
   "m.consent.cannot_skip": "Die Prüfung startet erst, wenn jeder Punkt abgehakt ist.",
-
   "m.run.title": "Schnellprüfung läuft",
   "m.run.apps": "Installierte Apps und ihre Signaturzertifikate lesen",
   "m.run.admins": "Geräteadministrator-Apps lesen",
@@ -52,7 +49,6 @@
   "m.run.save": "Ergebnis verschlüsselt speichern",
   "m.run.note": "Nichts verlässt dieses Telefon.",
   "m.run.cancel": "Stoppen",
-
   "m.res_none.headline": "Schnellprüfung: nichts Verdächtiges gefunden",
   "m.res_none.lead": "Kein Eintrag auf diesem Telefon stimmte mit den unten genannten öffentlichen Listen überein.",
   "m.res_susp.headline": "Schnellprüfung: verdächtiger Eintrag gefunden",
@@ -72,7 +68,6 @@
   "m.res_susp.now_2": "Machen Sie die gründliche Laptop-Prüfung mit SimpleGo Pegasus Check, auf einem Laptop, dem Sie vertrauen, nicht auf diesem Telefon.",
   "m.res_susp.now_3": "Benutzen Sie ein anderes Gerät für sensible Nachrichten und Gespräche, bis Sie Rat haben.",
   "m.res_susp.now_4": "Wenden Sie sich an Fachleute, von einem anderen Gerät aus.",
-
   "m.cat.app": "App",
   "m.cat.cert": "Signaturzertifikat einer App",
   "m.cat.admin": "Geräteadministrator-App",
@@ -80,10 +75,14 @@
   "m.cat.vpn": "VPN-App",
   "m.cat.apk": "App-Datei (APK-Hash)",
   "m.cat.ca": "Eigenes CA-Zertifikat",
-
   "m.help.title": "Wissen und Hilfe",
   "m.help.subtitle": "Funktioniert offline. Jeder Text zeigt sein Datum.",
   "m.help.updated": "Texte zuletzt aktualisiert am {date}",
   "m.help.article_updated": "Aktualisiert am {date}",
-  "m.help.sources": "Quellen"
+  "m.help.sources": "Quellen",
+  "m.lists.title": "Indikatorlisten",
+  "m.lists.subtitle": "Öffentliche Listen bekannter Spuren. Jede zeigt ihre Herausgeber mit deren Lizenz, wo die Datei veröffentlicht ist und ihre Daten.",
+  "m.lists.hosted": "Veröffentlicht unter",
+  "m.lists.fetched": "Geladen",
+  "m.lists.newest": "Neuester Eintrag"
 }

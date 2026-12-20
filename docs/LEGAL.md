@@ -68,7 +68,7 @@ All dependency versions are those hash-locked in `engine/requirements.lock` and 
 
 ## Indicator lists
 
-The App downloads public lists at run time over Tor. They are not stored in this repository. The index and some collections are published by the mvt-indicators project (MIT); others come from the repositories of the researchers who published them (for example Amnesty International's `investigations` repository). Their licences and terms are recorded, with links, in [SOURCES.md](SOURCES.md) (section "Indicator lists: licence and terms of every source"); where a source states no licence, that is said there. **For the legal check:** before SimpleGo OS ships a copy of any list inside an image, check the licence of each source. Downloading at run time, as MVT's own `download-iocs` does, is how the App avoids this today.
+The App downloads public lists at run time over Tor. They are not stored in this repository. The index and some collections are published by the mvt-indicators project (MIT); others come from the repositories of the researchers who published them (for example Amnesty International's `investigations` repository). Their licences and terms are recorded, with links, in [SOURCES.md](SOURCES.md) (section "Indicator lists: licence and terms of every source"); where a source states no licence, that is said there. **For the legal check:** before SimpleGo OS ships a copy of any list inside an image, check the licence of each source. Downloading at run time, as MVT's own `download-iocs` does, is how the App avoids this today. **Lists that name Zimperium as a publisher** (today: BTMOB) are left out of the default set, because Zimperium's repository explicitly states no licence; see SOURCES.md, section 5.
 
 ## Knowledge texts
 

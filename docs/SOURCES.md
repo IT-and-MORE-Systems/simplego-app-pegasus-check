@@ -105,6 +105,14 @@ The lists are made from research that these organisations published. Our softwar
 - **Bundling.** Nothing is bundled. Before a SimpleGo OS image or a package of ours ever contains a copy of a list, check the terms above for that list again.
 - **Version checked.** The licence wording and the CC-BY versions are those on the pages on 2026-12-20. Amnesty's link target is CC-BY **2.0**, ECHAP's is **4.0**.
 
+### 5. Zimperium: not included by default (2026-12-20)
+
+Zimperium's indicator repository (https://github.com/Zimperium/IOC) **explicitly states no licence**: its README carries a defensive-use disclaimer and "all rights reserved". MVT's index lists Zimperium as a publisher of one list, **BTMOB Indicators of Compromise** (together with ESET and Cyble Research). While that stays so, the App leaves every list that names Zimperium out of the default set: it is not downloaded, and the lists page shows it under "Not included by default" with the reason. A user who wants it can ask for it by name (`python -m pegasus_check indicators update --include-list "BTMOB Indicators of Compromise"`; the Android engine has the same switch). The rule lives in `shared/lists/licences.json` (`excluded_by_default`) and is checked by tests. With it the default set is **19 of the 20 lists** of the index. To lift the rule: Zimperium states a licence, or the project owner decides otherwise; change the file and this paragraph.
+
+### 6. How the App shows it
+
+The indicator-lists page (laptop and mobile) shows, for every list, its publishers each with their licence ("Amnesty International, CC BY 2.0", "Cisco Talos, CC0", "Meta, no licence stated"), where the file is hosted and under which licence ("mvt-project/mvt-indicators, MIT"), and the dates. A publisher that is not in our table (a list added to MVT's index after 2026-12-20) is shown as "not checked yet", never as licensed. The table behind it is `shared/lists/licences.json`; a test checks that every publisher and host of the index we checked is in it and in this file.
+
 ## Things we did not use because they could not be checked
 
 - The NSA's "Mobile Device Best Practices" (weekly restart advice): the PDF could not be opened, so it is not cited. The restart advice in the texts rests on S17, S18 and S19 and is worded as a weak habit.

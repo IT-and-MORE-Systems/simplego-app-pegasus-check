@@ -4,7 +4,6 @@
   "m.hdr_2": "Lists over Tor",
   "m.back": "Back",
   "m.close": "Close",
-
   "m.independence": "Independent. Not affiliated with or endorsed by Amnesty International.",
   "m.start.title": "Quick check",
   "m.start.lead": "Compares the apps and settings of this phone with public lists of known spyware traces.",
@@ -16,7 +15,6 @@
   "m.start.update": "Update lists",
   "m.start.orbot": "Needs Orbot on this phone.",
   "m.start.laptop": "Thorough check: on a laptop, with SimpleGo Pegasus Check.",
-
   "m.consent.title": "Your consent",
   "m.consent.intro": "The quick check reads a list of what is installed and switched on. Only the person who uses the phone can agree, and only without pressure.",
   "m.consent.data_owner": "Who agrees",
@@ -40,7 +38,6 @@
   "m.consent.owner_present": "The person who uses the phone is here and confirms this personally.",
   "m.consent.start": "I agree, start",
   "m.consent.cannot_skip": "The check cannot start until every point is ticked.",
-
   "m.run.title": "Quick check running",
   "m.run.apps": "Reading installed apps and their signing certificates",
   "m.run.admins": "Reading device admin apps",
@@ -52,7 +49,6 @@
   "m.run.save": "Saving the result, encrypted",
   "m.run.note": "Nothing leaves this phone.",
   "m.run.cancel": "Stop",
-
   "m.res_none.headline": "Quick check: nothing suspicious found",
   "m.res_none.lead": "No entry on this phone matched the public lists named below.",
   "m.res_susp.headline": "Quick check: suspicious entry found",
@@ -72,7 +68,6 @@
   "m.res_susp.now_2": "Do the full laptop check with SimpleGo Pegasus Check, on a laptop you trust, not on this phone.",
   "m.res_susp.now_3": "Use a different device for sensitive messages and calls until you have advice.",
   "m.res_susp.now_4": "Contact an expert, from another device.",
-
   "m.cat.app": "App",
   "m.cat.cert": "Signing certificate of an app",
   "m.cat.admin": "Device admin app",
@@ -80,10 +75,14 @@
   "m.cat.vpn": "VPN app",
   "m.cat.apk": "App file (APK hash)",
   "m.cat.ca": "User CA certificate",
-
   "m.help.title": "Knowledge and help",
   "m.help.subtitle": "Works offline. Each text shows its date.",
   "m.help.updated": "Texts last updated {date}",
   "m.help.article_updated": "Updated {date}",
-  "m.help.sources": "Sources"
+  "m.help.sources": "Sources",
+  "m.lists.title": "Indicator lists",
+  "m.lists.subtitle": "Public lists of known traces. Each shows its publishers with their licence, where the file is hosted, and its dates.",
+  "m.lists.hosted": "Hosted under",
+  "m.lists.fetched": "Fetched",
+  "m.lists.newest": "Newest entry"
 }

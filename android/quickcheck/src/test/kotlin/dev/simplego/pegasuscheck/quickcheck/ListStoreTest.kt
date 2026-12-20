@@ -12,24 +12,24 @@ import kotlin.test.*
 class ListStoreTest {
     @Test fun updateRecordsSourceAndDates() {
         val dir = TestData.tmp()
-        val m = ListStore(dir).update(TestData.fakeLists(), { true }, Instant.parse("2026-12-19T08:30:00Z"))
+        val m = ListStore(dir, TestData.licences).update(TestData.fakeLists(), { true }, Instant.parse("2026-12-19T08:30:00Z"))
         assertEquals("2026-12-19T08:30:00Z", m.fetchedAt); assertEquals("tor", m.via)
         val (a, b) = m.items
         assertEquals("Synthetic list A", a.name); assertEquals(listOf("Synthetic Org"), a.sources); assertEquals(2, a.entries)
         assertEquals("2026-12-02", a.newestEntry); assertEquals("2026-11-05", b.newestEntry); assertEquals("2026-12-02", m.newestEntry())
         assertTrue(a.url.startsWith("https://raw.githubusercontent.com/"))
         assertEquals(m.toJson(), Manifest.fromJson(m.toJson()).toJson())
-        assertEquals(2, ListStore(dir).load().size)
+        assertEquals(2, ListStore(dir, TestData.licences).load().size)
     }
 
     @Test fun staleListsAreRecognised() {
-        val m = ListStore(TestData.tmp()).update(TestData.fakeLists(), { true }, Instant.parse("2026-11-01T00:00:00Z"))
+        val m = ListStore(TestData.tmp(), TestData.licences).update(TestData.fakeLists(), { true }, Instant.parse("2026-11-01T00:00:00Z"))
         assertTrue(m.isStale(LocalDate.parse("2026-12-19"))); assertEquals(48, m.ageDays(LocalDate.parse("2026-12-19")))
         assertFalse(m.isStale(LocalDate.parse("2026-11-10")))
     }
 
     @Test fun noTorNoDownloadAndOldListsStay() {
-        val store = ListStore(TestData.tmp())
+        val store = ListStore(TestData.tmp(), TestData.licences)
         val first = store.update(TestData.fakeLists(), { true })
         val f = TestData.fakeLists()
         assertFailsWith<TorUnavailable> { store.update(f, { false }) }
@@ -40,7 +40,7 @@ class ListStoreTest {
     @Test fun aFileThatIsNotStixIsRefused() {
         val files = TestData.fakeLists().files.toMutableMap()
         files["https://raw.githubusercontent.com/example-org/example-repo/main/lists/list0.stix2"] = "<html>no</html>".toByteArray()
-        val store = ListStore(TestData.tmp())
+        val store = ListStore(TestData.tmp(), TestData.licences)
         assertFailsWith<ParseError> { store.update(TestData.FakeFetcher(files), { true }) }
         assertNull(store.manifest())
     }

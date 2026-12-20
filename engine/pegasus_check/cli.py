@@ -11,7 +11,7 @@ import json
 import os
 import sys
 
-from . import __version__, indicators, knowledge, wording
+from . import __version__, indicators, knowledge, licences, wording
 from .acquire import detect_tools
 from .checks import CheckStore
 from .consent import ITEMS
@@ -56,6 +56,9 @@ def build_parser():
     i = sub.add_parser("indicators", help="public indicator lists")
     i.add_argument("what", choices=["update", "list"])
     i.add_argument("--socks", default="127.0.0.1:9050", help="Tor SOCKS5 address")
+    i.add_argument("--include-list", action="append", default=[], metavar="NAME",
+                   help="take a list that is left out of the default set (its publisher states no licence), by name")
+    i.add_argument("--lang", default="en", choices=["en", "de"])
     c = sub.add_parser("check", help="one check")
     cs = c.add_subparsers(dest="step", required=True)
     n = cs.add_parser("new")
@@ -102,10 +105,13 @@ def main(argv=None):
             layout = Layout(home())
             if args.what == "update":
                 host, _, port = args.socks.partition(":")
-                man = indicators.update(layout, TorFetcher((host, int(port))))
+                man = indicators.update(layout, TorFetcher((host, int(port))), include=args.include_list)
                 _out(indicators.summary(man))
             else:
-                _out(indicators.load_manifest(layout))
+                man = indicators.load_manifest(layout)
+                if man:
+                    man = dict(man, items=[dict(i, **licences.describe(i, args.lang)) for i in man["items"]])
+                _out(man)
         elif args.cmd == "check":
             layout, store = _store(args)
             if args.step == "new":

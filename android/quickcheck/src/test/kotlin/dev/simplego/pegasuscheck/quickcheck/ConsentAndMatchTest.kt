@@ -55,7 +55,7 @@ class ConsentTest {
     }
 
     @Test fun noListsNoCheck() {
-        val empty = ListStore(TestData.tmp())
+        val empty = ListStore(TestData.tmp(), TestData.licences)
         var called = 0
         assertFailsWith<FetchError> { QuickCheck(empty).run("c1", TestData.consent("c1")) { called++; TestData.benign } }
         assertEquals(0, called)
@@ -93,7 +93,7 @@ class MatchTest {
         // the CA hash is not in the lists above, so only the three app-id categories match here
         val r = check.run("c1", TestData.consent("c1")) { snap }
         assertEquals(setOf(Category.ADMIN, Category.ACCESSIBILITY, Category.VPN), r.findings.map { it.category }.toSet())
-        val withCa = QuickCheck(ListStore(TestData.tmp()).also {
+        val withCa = QuickCheck(ListStore(TestData.tmp(), TestData.licences).also {
             it.update(TestData.FakeFetcher(mapOf(ListStore.INDEX_URL to TestData.indexYaml("L").toByteArray(),
                 "https://raw.githubusercontent.com/example-org/example-repo/main/lists/list0.stix2" to TestData.stix("[app:cert.sha256='$PLANTED_CA']"))), { true })
         }).run("c2", TestData.consent("c2")) { snap }

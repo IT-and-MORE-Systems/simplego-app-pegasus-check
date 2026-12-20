@@ -86,7 +86,7 @@ class WordingTest {
     }
 
     @Test fun staleListsAreCalledOut() {
-        val store = ListStore(TestData.tmp()).also { it.update(TestData.fakeLists(), { true }, java.time.Instant.parse("2026-10-01T00:00:00Z")) }
+        val store = ListStore(TestData.tmp(), TestData.licences).also { it.update(TestData.fakeLists(), { true }, java.time.Instant.parse("2026-10-01T00:00:00Z")) }
         val r = QuickCheck(store).run("c1", TestData.consent("c1")) { TestData.benign }
         assertTrue(r.listsStale)
         assertTrue("40" in Wording.render(r, Texts(TestData.source, "en"), ageDays = 40).staleLine!!)

@@ -6,5 +6,12 @@
   "result_susp.help_accessnow_line": "Free, around the clock, in ten languages including German. accessnow.org/help",
   "result_susp.help_rsf": "RSF Digital Security Lab",
   "result_susp.help_rsf_line": "For journalists. rsf.org/en/digital-security-lab",
-  "result_susp.help_note": "Use a different device to contact them. They will say what they need from you."
+  "result_susp.help_note": "Use a different device to contact them. They will say what they need from you.",
+  "licence.none": "no licence stated",
+  "licence.unchecked": "not checked yet",
+  "licence.hosted_under": "Hosted under",
+  "licence.reason_no_licence": "its repository states no licence",
+  "licence.excluded_title": "Not included by default",
+  "licence.excluded_line": "{name}: publisher {publisher}, {reason}",
+  "licence.col_publishers": "Publisher and licence"
 }
