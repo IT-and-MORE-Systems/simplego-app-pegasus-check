@@ -17,8 +17,8 @@ GOLD, GOLD2, TEXT, MUTED = (212, 175, 55), (234, 203, 107), (242, 242, 242), (15
 NAMES = ["01-start", "02-consent", "03-quick-check-running", "04-result-nothing-suspicious", "05-result-suspicious-entry", "06-help-home", "07-help-article"]
 CAPS = {"en": ["Start", "Consent first", "Quick check running", "Nothing suspicious found", "Suspicious entry found", "Knowledge and help", "A help article"],
         "de": ["Start", "Erst die Einwilligung", "Schnellprüfung läuft", "Nichts Verdächtiges gefunden", "Verdächtiger Eintrag gefunden", "Wissen und Hilfe", "Ein Hilfetext"]}
-HEAD = {"en": ("SimpleGo Pegasus, mobile", "A quick look at the phone. The thorough check stays on the laptop."),
-        "de": ("SimpleGo Pegasus, mobil", "Ein schneller Blick aufs Telefon. Die gründliche Prüfung bleibt auf dem Laptop.")}
+HEAD = {"en": ("SimpleGo Pegasus Check, mobile", "A quick look at the phone. The thorough check stays on the laptop."),
+        "de": ("SimpleGo Pegasus Check, mobil", "Ein schneller Blick aufs Telefon. Die gründliche Prüfung bleibt auf dem Laptop.")}
 
 
 def font(n, s):

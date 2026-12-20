@@ -180,7 +180,7 @@ def frame(lang, active, main, overlay="", sample=False):
     return ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><link rel="stylesheet" href="theme.css"></head><body>'
             '%s<div class="screen"><div class="sysbar"><div><b>SimpleGo</b> &nbsp;·&nbsp; %s</div>'
             '<div class="r"><span><span class="dot"></span>Offline</span><span>2026-12-19</span></div></div>'
-            '<div class="app"><div class="side"><div class="brand">%s<div><div class="n1">SimpleGo</div><div class="n2">Pegasus</div></div></div>'
+            '<div class="app"><div class="side"><div class="brand">%s<div><div class="n1">SimpleGo</div><div class="n2">Pegasus Check</div></div></div>'
             '<div class="nav">%s</div><div class="foot"><div class="off"><span class="dot"></span>%s</div>%s</div></div>'
             '<div class="main">%s%s</div></div></div>%s</body></html>') % (
         lang, stars(), E(t(lang, "app.name")), mark(), nav, E(t(lang, "app.offline_note")), E(t(lang, "app.version")),
@@ -223,27 +223,31 @@ def s_start(lang):
             '<div class="card"><h3>%s</h3><p>%s</p></div><div class="card"><h3>%s</h3><p>%s</p></div></div></div>'
             '<div style="flex:none;padding-top:6px">%s</div></div>'
             '<div class="rule" style="margin-top:20px"></div><h2 style="margin-top:0">%s</h2><div class="grid3" style="grid-template-columns:repeat(4,1fr);gap:22px">%s</div>'
-            '<p style="margin-top:14px;color:var(--dim);font-size:14px;max-width:900px">%s</p>') % (
+            '<p style="margin-top:10px;color:var(--dim);font-size:14px;max-width:1000px">%s<br>%s</p>') % (
         E(t(lang, "nav.check")), E(t(lang, "start.title")), E(t(lang, "start.subtitle")),
         ico("phone"), E(t(lang, "start.card_ios")), E(t(lang, "start.card_ios_line")),
         ico("phone"), E(t(lang, "start.card_android")), E(t(lang, "start.card_android_line")),
         ico("book"), E(t(lang, "start.help_title")), E(t(lang, "start.help_line")), topics,
         E(t(lang, "start.history_title")), E(t(lang, "start.history_line", n=4)),
         E(t(lang, "start.lists_title")), E(lists), scanner(330),
-        E(t(lang, "start.how_title")), how, E(t(lang, "start.for_whom")))
+        E(t(lang, "start.how_title")), how, E(t(lang, "start.for_whom")), E(t(lang, "app.independence")))
     return frame(lang, "check", main)
 
 
 def s_consent(lang):
-    items = ["what_is_read", "privacy", "where_kept", "how_deleted", "limits", "own_free_choice"]
+    items = ["data_owner", "what_is_read", "privacy", "where_kept", "how_deleted", "limits", "own_free_choice"]
     rows = "".join('<div class="chk"><div class="box on">%s</div><div><div class="h">%s</div><div class="d">%s</div></div></div>' % (
         ico("check"), E(t(lang, "consent." + k)), E(t(lang, "consent.%s_text" % k))) for k in items)
-    main = (stepper(lang, 0) + '<h1>%s</h1><p class="lead" style="max-width:900px">%s</p>'
-            '<div class="card cols" style="margin-top:20px;padding:6px 28px">%s</div>'
-            '<div class="row" style="margin-top:18px"><div class="box on">%s</div><div style="font-size:16px">%s</div></div>'
-            '<div class="row" style="margin-top:18px"><span class="btn ghost">%s</span><span class="btn gold">%s</span><div class="sp"></div>'
-            '<div style="color:var(--dim);font-size:14px;max-width:430px">%s</div></div>') % (
-        E(t(lang, "consent.title")), E(t(lang, "consent.intro")), rows, ico("check"), E(t(lang, "consent.owner_present")),
+    who = ('<div class="card" style="margin-top:14px;padding:12px 22px"><div class="row" style="gap:28px"><b style="font-size:15px">%s</b>'
+           '<div class="row" style="gap:10px"><span class="radio on"></span><span style="font-size:15px">%s</span></div>'
+           '<div class="row" style="gap:10px"><span class="radio"></span><span style="font-size:15px;color:var(--muted)">%s</span></div></div></div>') % (
+        E(t(lang, "consent.who_title")), E(t(lang, "consent.who_user")), E(t(lang, "consent.who_owner_only")))
+    main = (stepper(lang, 0) + '<h1>%s</h1><p class="lead" style="max-width:1000px;margin-top:6px;font-size:16px">%s</p>'
+            '<div class="card cols" style="margin-top:14px;padding:2px 28px">%s</div>%s'
+            '<div class="row" style="margin-top:12px"><div class="box on">%s</div><div style="font-size:15.5px">%s</div></div>'
+            '<div class="row" style="margin-top:14px"><span class="btn ghost">%s</span><span class="btn gold">%s</span><div class="sp"></div>'
+            '<div style="color:var(--dim);font-size:14px;max-width:560px">%s</div></div>') % (
+        E(t(lang, "consent.title")), E(t(lang, "consent.intro")), rows, who, ico("check"), E(t(lang, "consent.owner_present")),
         E(t(lang, "common.back")), E(t(lang, "consent.start")), E(t(lang, "consent.license_note")))
     return frame(lang, "check", main)
 

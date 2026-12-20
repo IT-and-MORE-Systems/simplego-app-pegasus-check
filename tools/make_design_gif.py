@@ -20,25 +20,25 @@ GOLD, GOLD2, TEXT, MUTED, DIM = (212, 175, 55), (234, 203, 107), (242, 242, 242)
 
 COPY = {
     "en": {
-        "label": "NEW APP FOR SIMPLEGO", "t1": "SimpleGo", "t2": "Pegasus",
+        "label": "NEW APP FOR SIMPLEGO", "t1": "SimpleGo", "t2": "Pegasus Check",
         "tag": ["A careful look at your phone.", "An honest answer."],
         "bullets": ["Checks iPhone and Android for known spyware traces", "Works offline, results stay on your laptop", "Knowledge and help built in"],
         "section": "HONEST BY DESIGN",
-        "items": [("Consent first", "Only the phone's owner can start a check."),
+        "items": [("Consent first", "Only the person who uses the phone can start a check."),
                   ("No false comfort", "\"No known traces found\", never \"safe\"."),
                   ("Delete everything", "One action removes a check for good.")],
-        "close": ["When a phone may be watched,", "look closely first."], "foot": "In development  ·  simplego.dev",
+        "close": ["When a phone may be watched,", "look closely first."], "foot": "In development  ·  simplego.dev", "indep": "Independent. Not affiliated with or endorsed by Amnesty International.",
         "frames": ["01-start", "02-consent", "05-progress", "06-result-no-known-traces", "07-result-suspicious-trace", "11-help-home"],
         "caps": ["Check a phone", "Consent first", "Offline, over USB", "No known traces found", "Suspicious trace found", "Knowledge and help"]},
     "de": {
-        "label": "NEUE APP FÜR SIMPLEGO", "t1": "SimpleGo", "t2": "Pegasus",
+        "label": "NEUE APP FÜR SIMPLEGO", "t1": "SimpleGo", "t2": "Pegasus Check",
         "tag": ["Ein sorgfältiger Blick aufs Telefon.", "Eine ehrliche Antwort."],
         "bullets": ["Prüft iPhone und Android auf bekannte Spyware-Spuren", "Arbeitet offline, Ergebnisse bleiben auf dem Laptop", "Wissen und Hilfe eingebaut"],
         "section": "EHRLICH VON ANFANG AN",
-        "items": [("Erst die Einwilligung", "Nur die Besitzerin oder der Besitzer startet."),
+        "items": [("Erst die Einwilligung", "Nur die Person, die das Telefon benutzt, startet."),
                   ("Kein falscher Trost", "\"Keine bekannten Spuren\", nie \"sicher\"."),
                   ("Alles löschen", "Eine Aktion entfernt die Prüfung endgültig.")],
-        "close": ["Wenn ein Telefon beobachtet sein könnte,", "erst genau hinsehen."], "foot": "In Entwicklung  ·  simplego.dev",
+        "close": ["Wenn ein Telefon beobachtet sein könnte,", "erst genau hinsehen."], "foot": "In Entwicklung  ·  simplego.dev", "indep": "Unabhängig. Keine Verbindung zu Amnesty International, keine Unterstützung durch sie.",
         "frames": ["01-start", "02-consent", "05-progress", "06-result-no-known-traces", "07-result-suspicious-trace", "11-help-home"],
         "caps": ["Telefon prüfen", "Erst die Einwilligung", "Offline, per USB", "Keine bekannten Spuren gefunden", "Verdächtige Spur gefunden", "Wissen und Hilfe"]},
 }
@@ -86,7 +86,8 @@ def text_col(img, c):
     y += 20
     d.text((x, y), c["close"][0], font=font("Inter-SemiBold.ttf", 25), fill=TEXT)
     d.text((x, y + 34), c["close"][1], font=font("Inter-SemiBold.ttf", 25), fill=GOLD2)
-    d.text((x, H - 52), c["foot"], font=font("Inter-Regular.ttf", 19), fill=DIM)
+    d.text((x, H - 80), c["foot"], font=font("Inter-Regular.ttf", 19), fill=DIM)
+    d.text((x, H - 52), c["indep"], font=font("Inter-Regular.ttf", 17), fill=DIM)
 
 
 def laptop(base, shot, caption):

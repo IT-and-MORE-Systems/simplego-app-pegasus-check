@@ -143,6 +143,8 @@ h1{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:28px;line-he
 .step{display:flex;gap:12px;align-items:center;padding:9px 0;font-size:15px}
 .step .n{width:26px;height:26px;border-radius:50%;border:1px solid rgba(212,175,55,.45);color:#EACB6B;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;flex:none}
 .step.done .n{background:#D4AF37;color:#1A160C;border-color:#D4AF37}.step.dim{color:#6E6E76}
+.radio{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(212,175,55,.55);display:inline-block;flex:none}.radio.on{border-color:#D4AF37;background:radial-gradient(circle,#D4AF37 0 4px,transparent 5px)}
+.scrl{position:absolute;left:24px;right:24px;top:14px;bottom:190px;overflow:hidden}.pin{position:absolute;left:24px;right:24px;bottom:6px}
 .soft{height:1px;background:linear-gradient(90deg,transparent,#26262A 20%,#26262A 80%,transparent)}
 .hrow{display:flex;align-items:center;gap:12px;height:64px;position:relative}
 .hrow:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:linear-gradient(90deg,transparent,#26262A 20%,#26262A 80%,transparent)}
@@ -195,10 +197,11 @@ def m_start(lang):
             '<div class="btn gold" style="margin-top:16px">%s</div><div class="btn" style="margin-top:10px">%s</div>'
             '<div style="margin-top:16px;font-size:14px;line-height:20px;color:#9C9CA3">%s</div>'
             '<div class="row" style="margin-top:12px;gap:10px"><span class="pill gold">%s</span><span style="font-size:14px;color:#9C9CA3">%s</span></div>'
-            '<div style="margin-top:12px;font-size:14px;line-height:20px;color:#6E6E76">%s</div>') % (
-        scanner(170), E(t["m.start.title"]), E(t["m.start.lead"]), E(t["m.start.honest"]),
+            '<div style="margin-top:12px;font-size:14px;line-height:20px;color:#6E6E76">%s</div>'
+            '<div style="margin-top:8px;font-size:12px;line-height:16px;color:#6E6E76">%s</div>') % (
+        scanner(130), E(t["m.start.title"]), E(t["m.start.lead"]), E(t["m.start.honest"]),
         E(t["m.consent.what_is_read"]), E(t["m.consent.what_is_read_text"]), E(t["m.start.btn_check"]), E(t["m.start.btn_help"]),
-        E(fmt(t["m.start.lists"], fetched=LISTS[0], newest=LISTS[1])), E(t["m.start.update"]), E(t["m.start.orbot"]), E(t["m.start.laptop"]))
+        E(fmt(t["m.start.lists"], fetched=LISTS[0], newest=LISTS[1])), E(t["m.start.update"]), E(t["m.start.orbot"]), E(t["m.start.laptop"]), E(t["m.independence"]))
     return frame(lang, t["m.app"], body, sample=True)
 
 
@@ -206,10 +209,14 @@ def m_consent(lang):
     t = texts(lang)
     items = "".join('<div class="chk"><div class="box on">%s</div><div><div class="h">%s</div><div class="d">%s</div></div></div>' % (
         check_icon(), E(t["m.consent." + k]), E(t["m.consent.%s_text" % k])) for k in
-        ("what_is_read", "privacy", "where_kept", "how_deleted", "limits", "own_free_choice"))
-    body = ('<p class="lead" style="margin-top:0">%s</p><div style="margin-top:6px">%s</div>'
-            '<div class="chk" style="padding-top:6px"><div class="box on">%s</div><div class="h" style="font-weight:500">%s</div></div>'
-            '<div class="btn gold" style="margin-top:8px">%s</div>') % (E(t["m.consent.intro"]), items, check_icon(), E(t["m.consent.owner_present"]), E(t["m.consent.start"]))
+        ("data_owner", "what_is_read", "privacy", "where_kept", "how_deleted", "limits", "own_free_choice"))
+    who = ('<div class="card" style="padding:8px 14px"><div style="font-weight:600;font-size:15px">%s</div>'
+           '<div class="row" style="gap:10px;margin-top:4px"><span class="radio on"></span><span style="font-size:14px">%s</span></div>'
+           '<div class="row" style="gap:10px;margin-top:2px"><span class="radio"></span><span style="font-size:14px;color:#9C9CA3">%s</span></div></div>') % (
+        E(t["m.consent.who_title"]), E(t["m.consent.who_user"]), E(t["m.consent.who_owner_only"]))
+    body = ('<div class="scrl"><p class="lead" style="margin-top:0;font-size:14px;line-height:19px">%s</p><div style="margin-top:2px">%s</div><div class="fade"></div></div>'
+            '<div class="pin">%s<div class="chk" style="padding:8px 0 4px"><div class="box on">%s</div><div class="h" style="font-weight:500;font-size:14px">%s</div></div>'
+            '<div class="btn gold">%s</div></div>') % (E(t["m.consent.intro"]), items, who, check_icon(), E(t["m.consent.owner_present"]), E(t["m.consent.start"]))
     return frame(lang, t["m.consent.title"], body)
 
 
@@ -311,7 +318,7 @@ def main():
                                       "file:///" + str(chk).replace("\\", "/")], capture_output=True, text=True, timeout=120).stdout
                 m = re.search(r"data-check='([^']*)'|data-check=\"([^\"]*)\"", dom)
                 res = json.loads(html.unescape(m.group(1) or m.group(2))) if m else {}
-                intended = name.startswith("07")          # the article fades out on purpose
+                intended = name.startswith(("07", "02"))          # the article and the consent list scroll, and fade out on purpose
                 bad = res.get("tiny") or (res.get("overflow", 0) > 0 and not intended)
                 print(("CHECK-FAIL " if bad else "check ok  ") + page.name, "overflow=%s" % res.get("overflow"), "tiny=%s" % res.get("tiny"),
                       "12-14px: %s" % ", ".join(sorted(res.get("mid", {}))))

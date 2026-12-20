@@ -1,4 +1,4 @@
-/* SimpleGo Pegasus: black and gold, laptop screen 1440 x 900.
+/* SimpleGo Pegasus Check: black and gold, laptop screen 1440 x 900.
    Same palette as the SOS Light and Moneypenny designs. */
 @font-face { font-family: Inter; font-weight: 400; src: url("fonts/Inter-Regular.ttf"); }
 @font-face { font-family: Inter; font-weight: 500; src: url("fonts/Inter-Medium.ttf"); }
@@ -74,7 +74,7 @@ h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .1em; color: va
 .icobox svg { width: 28px; height: 28px; stroke: var(--gold2); }
 .tile { display: flex; gap: 18px; align-items: flex-start; }
 
-.stepper { display: flex; gap: 10px; align-items: center; margin-bottom: 26px; }
+.stepper { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; }
 .stepper .s { display: flex; align-items: center; gap: 10px; color: var(--dim); font-size: 14px; }
 .stepper .s b { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line2); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
 .stepper .s.on { color: var(--text); } .stepper .s.on b { background: var(--gold); border-color: var(--gold); color: #17130a; }
@@ -127,3 +127,10 @@ tr:last-child td { border-bottom: none; }
 .gl dt { font-weight: 600; color: var(--gold2); font-size: 16px; margin-top: 12px; } .gl dd { color: #cfcfd4; font-size: 14.5px; max-width: 640px; }
 
 .nw { white-space: nowrap; }
+
+.radio { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--goldline); display: inline-block; flex: none; }
+.radio.on { border-color: var(--gold); background: radial-gradient(circle, var(--gold) 0 5px, transparent 6px); }
+
+.cols .chk { padding: 6px 0; }
+.cols .chk .h { font-size: 16px; }
+.cols .chk .d { font-size: 14px; line-height: 1.4; }
