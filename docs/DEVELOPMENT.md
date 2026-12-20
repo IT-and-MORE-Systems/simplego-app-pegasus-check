@@ -82,7 +82,7 @@ Needs Google Chrome or Chromium (`--chrome PATH` or the `CHROME` variable). The 
 
 ```sh
 cd android
-./gradlew :quickcheck:test                       # 35 unit tests (JDK 17; the wrapper's Gradle 9.9.1 is hash-pinned)
+./gradlew :quickcheck:test                       # 43 tests (JDK 17; the wrapper's Gradle 9.9.1 is hash-pinned); the live test is reported as skipped without Tor
 PEGASUS_TOR_SOCKS=127.0.0.1:9050 ./gradlew :quickcheck:test --tests '*LiveTorTest*' -i   # optional: the real lists over a real Tor
 ANDROID_HOME=/path/to/sdk ./gradlew :collector:compileKotlin    # the Android part, against the SDK stubs only
 ```

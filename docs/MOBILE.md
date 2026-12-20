@@ -42,6 +42,9 @@ shared/
 | enabled accessibility services | `AccessibilityManager.getEnabledAccessibilityServiceList` | `app:id` |
 | VPN apps | `PackageManager.queryIntentServices(android.net.VpnService)` | `app:id` |
 | user-installed CA certificates | `KeyStore "AndroidCAStore"`, aliases starting with `user:` | `app:cert.*` |
+| APK files (the base file and the split files) of apps that are not part of the system image | SHA-256, SHA-1 or MD5 of each file, read on the phone in 64 KiB pieces, never copied or sent | `file:hashes.sha256/sha1/md5` |
+
+**APK hashes only where the lists provide them.** Before the collector runs, the check looks at the stored lists and tells the collector (a `CollectPlan`) which algorithms some list holds; an APK is hashed only with those, and with no file-hash list nothing is hashed. On 2026-12-20, 11 of the 20 public lists hold file hashes (3,462 SHA-256 values, no SHA-1 or MD5), so the plan today asks for SHA-256 only. Both spellings of the STIX key (`file:hashes.'SHA-256'` and `file:hashes.sha256`) are read, as MVT does. System apps are skipped unless they were updated (they live on the read-only system image).
 
 The lists are MVT's public STIX2 lists (the same ones as on the laptop), fetched through Tor (Orbot, SOCKS5 on 127.0.0.1:9050) with their source and date and stored under their SHA-256. The result shows the date of the lists.
 
@@ -51,7 +54,7 @@ The lists are MVT's public STIX2 lists (the same ones as on the laptop), fetched
 - It sees only what the public lists name: app ids and certificate hashes. It does not read messages, files or network traffic, and it does not use MVT.
 - Android does not tell an app which VPN profiles other apps hold, so it lists VPN-capable apps instead, and it cannot tell which VPN is active.
 - Seeing all installed apps needs the permission `QUERY_ALL_PACKAGES` (Android 11 and later). Stores that restrict that permission would not accept the App; SimpleGo distributes it itself.
-- Few public indicators are certificate hashes (4 of 20 lists on 2026-12-20) or app ids (the RCS Lab list has 5). A clear result therefore says little.
+- Few public indicators are app ids or certificate hashes (4 of the 20 lists hold certificate hashes on 2026-12-20, the RCS Lab list holds 5 app ids). File hashes cover more (11 of 20 lists). A clear result still says little, and hashing all apps reads a lot of data on a phone (time and battery; the result screen says how many files were compared).
 
 ### Consent, privacy, delete
 
@@ -70,6 +73,10 @@ Two headlines, both always with the note above:
 | a match | Quick check: suspicious entry found | Schnellprüfung: verdächtiger Eintrag gefunden |
 
 A match shows what was found, says it can be a false alarm, names Amnesty International Security Lab, the Access Now Digital Security Helpline and the RSF Digital Security Lab, and advises: keep the phone as it is, do the full laptop check with SimpleGo Pegasus on a laptop you trust (not on this phone), use another device for sensitive messages, contact an expert from another device.
+
+### What the project owner decided about it (2026-12-20)
+
+The quick check stays, with its honest wording. `QUERY_ALL_PACKAGES` is accepted: the App is distributed by SimpleGo itself. APK file hashes are added where the lists provide them (done in the engine, section above). The two readings of the Dock reference are confirmed: the icon's centre sits 25 u from the box's inner edge, and a mock draws no hold ring.
 
 ### Not done
 
