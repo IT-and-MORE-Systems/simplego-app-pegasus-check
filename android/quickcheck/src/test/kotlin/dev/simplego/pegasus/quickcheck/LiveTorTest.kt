@@ -6,14 +6,15 @@ import kotlin.test.*
 
 /**
  * The public lists over a real Tor. Runs only when PEGASUS_TOR_SOCKS=host:port is set (Orbot on a phone,
- * a Tor on the PC), otherwise it is skipped. Nothing about a phone is involved: the snapshot is synthetic and
+ * a Tor on the PC); otherwise it is reported as skipped. Nothing about a phone is involved: the snapshot is synthetic and
  * the one "planted" app id is taken from a real public list.
  */
 class LiveTorTest {
     private val socks = System.getenv("PEGASUS_TOR_SOCKS").orEmpty()
 
     @Test fun realListsOverTorAndAPlantedPublicAppId() {
-        if (socks.isEmpty()) { println("skipped: PEGASUS_TOR_SOCKS not set"); return }
+        // reported as SKIPPED, not as passed, when there is no Tor (JUnit assumption)
+        org.junit.jupiter.api.Assumptions.assumeTrue(socks.isNotEmpty(), "PEGASUS_TOR_SOCKS is not set: no Tor available")
         val fetcher = TorFetcher(socks.substringBefore(":"), socks.substringAfter(":").toInt())
         val store = ListStore(TestData.tmp())
         val m = store.update(fetcher, { fetcher.isTor() })
@@ -29,6 +30,14 @@ class LiveTorTest {
         assertTrue(hit.findings.any { it.value == planted && it.listName == item.name })
         val miss = QuickCheck(store).run("live2", TestData.consent("live2")) { TestData.benign }
         assertEquals(Verdict.NOTHING_SUSPICIOUS, miss.verdict)
+        val fileList = lists.firstOrNull { it.second.fileHashes.isNotEmpty() }
+        if (fileList != null) {
+            val h = fileList.second.fileHashes.first()
+            val apk = if (h.length == 64) AppInfo("invalid.example.x", apkSha256 = listOf(h)) else if (h.length == 40) AppInfo("invalid.example.x", apkSha1 = listOf(h)) else AppInfo("invalid.example.x", apkMd5 = listOf(h))
+            val viaApk = QuickCheck(store).run("live4", TestData.consent("live4")) { TestData.benign.copy(apps = listOf(apk)) }
+            assertEquals(Category.APK, viaApk.findings.first().category)
+            println("LIVE file-hash lists: ${lists.count { it.second.fileHashes.isNotEmpty() }} of ${lists.size}; hashes: ${lists.sumOf { it.second.fileHashes.size }} (sha256 ${lists.count { it.second.hasSha256 }} lists, sha1 ${lists.count { it.second.hasSha1 }}, md5 ${lists.count { it.second.hasMd5 }}), from \"${fileList.first.name}\"")
+        }
         if (certList != null) {
             val h = certList.second.certHashes.first()
             val viaCert = QuickCheck(store).run("live3", TestData.consent("live3")) { TestData.benign.copy(apps = listOf(AppInfo("invalid.example.x", certSha256 = listOf(h)))) }

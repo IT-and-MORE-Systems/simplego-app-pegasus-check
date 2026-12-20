@@ -12,18 +12,22 @@ class IndicatorList(
     val certHashes: Set<String>,
     val entries: Int,
     val newestEntry: String,
-)
+    /** `file:hashes.*` values (md5, sha1, sha256), lower case; the hash length tells the algorithm. */
+    val fileHashes: Set<String> = emptySet(),
+) {
+    val hasSha256 get() = fileHashes.any { it.length == 64 }
+    val hasSha1 get() = fileHashes.any { it.length == 40 }
+    val hasMd5 get() = fileHashes.any { it.length == 32 }
+}
 
 object StixParser {
-    private val appId = Regex("""^\[app:id\s*=\s*'([^']+)'\]$""")
-    private val cert = Regex("""^\[app:cert\.(?:md5|sha1|sha256)\s*=\s*'([0-9A-Fa-f]+)'\]$""")
 
     /** @throws ParseError if the file is not a STIX2 bundle. */
     fun parse(json: ByteArray, fallbackName: String): IndicatorList {
         val doc = try { JSONObject(String(json, Charsets.UTF_8)) } catch (e: Exception) { throw ParseError("an indicator file is not valid JSON") }
         val objects = doc.optJSONArray("objects")
         if (doc.optString("type") != "bundle" || objects == null) throw ParseError("an indicator file is not a STIX2 bundle")
-        val apps = HashSet<String>(); val certs = HashSet<String>()
+        val apps = HashSet<String>(); val certs = HashSet<String>(); val files = HashSet<String>()
         var entries = 0; var newest = ""
         for (i in 0 until objects.length()) {
             val o = objects.optJSONObject(i) ?: continue
@@ -31,11 +35,31 @@ object StixParser {
             entries++
             val modified = o.optString("modified", o.optString("created", "")).take(10)
             if (modified > newest) newest = modified
-            val pattern = o.optString("pattern").trim()
-            appId.find(pattern)?.let { apps += it.groupValues[1] }
-            cert.find(pattern)?.let { certs += it.groupValues[1].lowercase() }
+            val (key, value) = splitPattern(o.optString("pattern")) ?: continue
+            when (key) {
+                "app:id" -> apps += value
+                "app:cert.md5", "app:cert.sha1", "app:cert.sha256" -> certs += value.lowercase()
+                "file:hashes.md5", "file:hashes.sha1", "file:hashes.sha256" -> files += value.lowercase()
+            }
         }
-        return IndicatorList(fallbackName, apps, certs, entries, newest)
+        return IndicatorList(fallbackName, apps, certs, entries, newest, files)
+    }
+
+    /**
+     * `[file:hashes.'SHA-256'='abc']` and `[file:hashes.sha256='abc']` both become ("file:hashes.sha256", "abc"), as in MVT:
+     * quotes and hyphens are removed from the algorithm name only. Only single comparisons are understood.
+     */
+    internal fun splitPattern(pattern: String): Pair<String, String>? {
+        val body = pattern.trim().removePrefix("[").removeSuffix("]")
+        val i = body.indexOf('=')
+        if (i < 0) return null
+        var key = body.substring(0, i).trim()
+        for (sep in listOf("hashes.", "cert.")) if (sep in key) {
+            val at = key.indexOf(sep) + sep.length
+            key = key.substring(0, at) + key.substring(at).replace("'", "").replace("-", "").lowercase(); break
+        }
+        val value = body.substring(i + 1).trim().trim('\'')
+        return if (value.isEmpty()) null else key to value
     }
 
     fun sha256Hex(bytes: ByteArray): String = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }

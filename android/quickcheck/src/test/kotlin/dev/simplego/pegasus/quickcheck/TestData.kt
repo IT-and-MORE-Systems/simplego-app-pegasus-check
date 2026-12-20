@@ -11,6 +11,8 @@ import java.nio.file.Files
 object TestData {
     const val PLANTED_PKG = "invalid.example.planted.spy"
     const val PLANTED_CERT = "aabbccddeeff00112233445566778899aabbccddeeff00112233445566778899"
+    const val PLANTED_APK = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"      // sha256 of a made-up APK
+    const val PLANTED_APK_SHA1 = "fedcba9876543210fedcba9876543210fedcba98"
     const val PLANTED_CA = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
 
     val shared: File = File(System.getProperty("pegasus.shared") ?: error("pegasus.shared not set")).also { require(it.isDirectory) }
@@ -42,7 +44,8 @@ object TestData {
     fun fakeLists(): FakeFetcher = FakeFetcher(mapOf(
         ListStore.INDEX_URL to indexYaml("Synthetic list A", "Synthetic list B").toByteArray(),
         "https://raw.githubusercontent.com/example-org/example-repo/main/lists/list0.stix2" to stix("[app:id='$PLANTED_PKG']", "[app:cert.sha256='$PLANTED_CERT']"),
-        "https://raw.githubusercontent.com/example-org/example-repo/main/lists/list1.stix2" to stix("[app:id='invalid.example.other']", "[domain-name:value='x.example.invalid']", modified = "2026-11-05T00:00:00.000Z"),
+        "https://raw.githubusercontent.com/example-org/example-repo/main/lists/list1.stix2" to stix("[app:id='invalid.example.other']", "[domain-name:value='x.example.invalid']",
+            "[file:hashes.'SHA-256'='${PLANTED_APK.uppercase()}']", "[file:hashes.sha1='$PLANTED_APK_SHA1']", modified = "2026-11-05T00:00:00.000Z"),
     ))
 
     fun storeWithLists(dir: File = tmp()): ListStore = ListStore(dir).also { it.update(fakeLists(), { true }) }

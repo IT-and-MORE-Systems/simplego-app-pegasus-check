@@ -48,7 +48,7 @@ class MatchTest {
         val r = check.run("c1", TestData.consent("c1")) { TestData.benign }
         assertEquals(Verdict.NOTHING_SUSPICIOUS, r.verdict)
         assertTrue(r.findings.isEmpty())
-        assertEquals(Counts(2, 1, 1, 1, 1), r.counts)
+        assertEquals(Counts(2, 1, 1, 1, 1, 0), r.counts)
         assertEquals("2026-12-02", r.lists.maxOf { it.newestEntry })
         assertEquals(2, r.lists.size)
     }

@@ -10,7 +10,19 @@ data class AppInfo(
     val certSha1: List<String> = emptyList(),
     val certMd5: List<String> = emptyList(),
     val isSystem: Boolean = false,
+    /** Hashes of the app's APK files (base and splits), lower-case hex, only the algorithms the [CollectPlan] asked for. */
+    val apkSha256: List<String> = emptyList(),
+    val apkSha1: List<String> = emptyList(),
+    val apkMd5: List<String> = emptyList(),
 )
+
+/**
+ * What the collector has to compute, decided by the stored lists: an APK is hashed only with an algorithm for which
+ * some list holds file hashes. With no such list nothing is hashed at all.
+ */
+data class CollectPlan(val apkSha256: Boolean = false, val apkSha1: Boolean = false, val apkMd5: Boolean = false) {
+    val hashesApks get() = apkSha256 || apkSha1 || apkMd5
+}
 
 data class ServiceRef(val packageName: String, val className: String)
 
@@ -30,7 +42,7 @@ data class DeviceSnapshot(
 
 /** The only door to the phone's data. It is called after the consent check and not before. */
 fun interface SnapshotCollector {
-    fun collect(): DeviceSnapshot
+    fun collect(plan: CollectPlan): DeviceSnapshot
 }
 
 class ConsentRequired(message: String) : Exception(message)

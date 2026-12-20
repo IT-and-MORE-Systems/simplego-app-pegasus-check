@@ -57,10 +57,11 @@ object Wording {
      */
     fun render(r: QuickResult, t: Texts, ageDays: Int? = null): Rendered {
         val suspicious = r.verdict == Verdict.SUSPICIOUS_ENTRY
-        val checked = t.format("m.res.checked", "apps" to r.counts.apps, "admins" to r.counts.admins, "accessibility" to r.counts.accessibility, "vpn" to r.counts.vpn, "ca" to r.counts.ca)
+        val checked = t.format("m.res.checked", "apps" to r.counts.apps, "admins" to r.counts.admins, "accessibility" to r.counts.accessibility, "vpn" to r.counts.vpn, "ca" to r.counts.ca) +
+            (if (r.counts.apksHashed > 0) " " + t.format("m.res.checked_apk", "n" to r.counts.apksHashed) else "")
         val lists = t.format("m.res.lists", "fetched" to r.fetchDate.ifEmpty { "?" }, "newest" to r.newestEntry.ifEmpty { "?" })
         val stale = if (r.listsStale && ageDays != null) t.format("m.res.lists_stale", "days" to ageDays) else null
-        val cat = mapOf(Category.APP to "m.cat.app", Category.CERT to "m.cat.cert", Category.ADMIN to "m.cat.admin",
+        val cat = mapOf(Category.APP to "m.cat.app", Category.CERT to "m.cat.cert", Category.APK to "m.cat.apk", Category.ADMIN to "m.cat.admin",
             Category.ACCESSIBILITY to "m.cat.accessibility", Category.VPN to "m.cat.vpn", Category.CA to "m.cat.ca")
         return if (suspicious) Rendered(
             t["m.res_susp.headline"], t.format("m.res_susp.lead", "n" to r.findings.size), t["m.res.limit"], checked, lists, stale,
