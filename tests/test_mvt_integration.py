@@ -3,7 +3,7 @@
 """The real, pinned MVT as a separate process, on MVT's public test artifacts
 and our synthetic indicator list. Run in WSL or Linux:
 
-    PEGASUS_MVT_VENV=/path/to/mvt-venv PEGASUS_MVT_ARTIFACTS=/path/to/mvt/tests/artifacts pytest tests/test_mvt_integration.py
+    PEGASUS_CHECK_MVT_VENV=/path/to/mvt-venv PEGASUS_CHECK_MVT_ARTIFACTS=/path/to/mvt/tests/artifacts pytest tests/test_mvt_integration.py
 
 No phone is involved. The public artifacts are downloaded by
 tools/fetch_mvt_test_artifacts.sh into a cache outside this repository.
@@ -17,11 +17,11 @@ import sys
 
 import pytest
 
-from pegasus import agekeys, indicators
-from pegasus.checks import CheckStore
-from pegasus.consent import ITEMS, ROLE_USER
-from pegasus.mvtrun import MvtRuntime, sandbox_available
-from pegasus.results import VERDICT_NONE, VERDICT_SUSPICIOUS
+from pegasus_check import agekeys, indicators
+from pegasus_check.checks import CheckStore
+from pegasus_check.consent import ITEMS, ROLE_USER
+from pegasus_check.mvtrun import MvtRuntime, sandbox_available
+from pegasus_check.results import VERDICT_NONE, VERDICT_SUSPICIOUS
 from tests import synth
 from tests.conftest import MVT_ARTIFACTS, MVT_VENV, needs_mvt
 
@@ -116,7 +116,7 @@ def test_delete_after_a_real_check_removes_everything(layout, vault, runtime):
 
 
 def test_mvt_cannot_start_without_the_pinned_lock(tmp_path):
-    from pegasus.errors import RuntimeProblem
+    from pegasus_check.errors import RuntimeProblem
     rt = MvtRuntime(tmp_path / "empty")
     with pytest.raises(RuntimeProblem):
         rt.verify()

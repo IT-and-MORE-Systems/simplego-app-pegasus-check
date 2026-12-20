@@ -9,7 +9,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "engine"))
-from pegasus import helpindex  # noqa: E402
+from pegasus_check import helpindex  # noqa: E402
 
 helpindex.write()
 print("wrote shared/help/index.json")

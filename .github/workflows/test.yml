@@ -36,13 +36,13 @@ jobs:
           python -m venv .venv
           .venv/bin/pip install --require-hashes -r engine/requirements-dev.lock -r engine/requirements.lock
           python -m venv mvt-venv
-          mvt-venv/bin/pip install --require-hashes --no-deps -r engine/pegasus/data/mvt-requirements.txt
+          mvt-venv/bin/pip install --require-hashes --no-deps -r engine/pegasus_check/data/mvt-requirements.txt
       - name: MVT public test artifacts (pinned tag, outside the repository)
         run: tools/fetch_mvt_test_artifacts.sh "$RUNNER_TEMP/mvt-src"
       - name: Tests with the real, pinned MVT
         env:
-          PEGASUS_MVT_VENV: ${{ github.workspace }}/mvt-venv
-          PEGASUS_MVT_ARTIFACTS: ${{ runner.temp }}/mvt-src/tests/artifacts
+          PEGASUS_CHECK_MVT_VENV: ${{ github.workspace }}/mvt-venv
+          PEGASUS_CHECK_MVT_ARTIFACTS: ${{ runner.temp }}/mvt-src/tests/artifacts
         run: .venv/bin/python -m pytest -q
 
   android:

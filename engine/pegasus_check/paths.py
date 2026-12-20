@@ -7,11 +7,11 @@ import pathlib
 
 
 def home() -> pathlib.Path:
-    env = os.environ.get("PEGASUS_HOME")
+    env = os.environ.get("PEGASUS_CHECK_HOME")
     if env:
         return pathlib.Path(env)
     base = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
-    return pathlib.Path(base) / "simplego-pegasus"
+    return pathlib.Path(base) / "simplego-pegasus-check"
 
 
 class Layout:

@@ -49,5 +49,5 @@ Honest limits: overwriting a file is best effort. On SSDs with wear levelling, o
 ## Residual risks we know
 
 - pymobiledevice3 takes the backup password on its command line, so other local users could see it in the process list while the command runs. Use the App on a single-user laptop; a later version should use a prompt or a file descriptor if the tool allows it.
-- The passphrase can be given in an environment variable for scripts (`PEGASUS_PASSPHRASE`). The screens will prompt instead.
+- The passphrase can be given in an environment variable for scripts (`PEGASUS_CHECK_PASSPHRASE`). The screens will prompt instead.
 - Work folders live under the App's home folder on disk. Putting `work/` on a RAM disk (tmpfs) would avoid writing phone data to a disk at all, but an iPhone backup can be tens of gigabytes. A configurable work folder is an open point.

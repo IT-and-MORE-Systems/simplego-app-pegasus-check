@@ -16,9 +16,9 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
     // the shared data (help texts, UI texts, wording rules) is read from the repository, never copied
-    systemProperty("pegasus.shared", rootDir.parentFile.resolve("shared").absolutePath)
-    // optional live test over Tor: PEGASUS_TOR_SOCKS=127.0.0.1:9050
-    environment("PEGASUS_TOR_SOCKS", System.getenv("PEGASUS_TOR_SOCKS") ?: "")
+    systemProperty("pegasuscheck.shared", rootDir.parentFile.resolve("shared").absolutePath)
+    // optional live test over Tor: PEGASUS_CHECK_TOR_SOCKS=127.0.0.1:9050
+    environment("PEGASUS_CHECK_TOR_SOCKS", System.getenv("PEGASUS_CHECK_TOR_SOCKS") ?: "")
     testLogging { events("passed", "failed", "skipped"); showStandardStreams = false }
 }
 

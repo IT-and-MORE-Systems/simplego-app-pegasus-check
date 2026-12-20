@@ -5,8 +5,8 @@ import json
 
 import pytest
 
-from pegasus.errors import ParseError
-from pegasus.results import Result, VERDICT_NONE, VERDICT_SUSPICIOUS, parse_output
+from pegasus_check.errors import ParseError
+from pegasus_check.results import Result, VERDICT_NONE, VERDICT_SUSPICIOUS, parse_output
 from tests import synth
 from tests.synth import alert, match, write_mvt_output
 

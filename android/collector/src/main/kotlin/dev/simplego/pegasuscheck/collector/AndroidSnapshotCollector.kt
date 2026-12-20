@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 IT and More Systems (SimpleGo)
-package dev.simplego.pegasus.collector
+package dev.simplego.pegasuscheck.collector
 
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.app.admin.DevicePolicyManager
@@ -9,13 +9,13 @@ import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.view.accessibility.AccessibilityManager
-import dev.simplego.pegasus.quickcheck.AppInfo
-import dev.simplego.pegasus.quickcheck.CaCert
-import dev.simplego.pegasus.quickcheck.CollectPlan
-import dev.simplego.pegasus.quickcheck.DeviceSnapshot
-import dev.simplego.pegasus.quickcheck.ServiceRef
-import dev.simplego.pegasus.quickcheck.SnapshotCollector
-import dev.simplego.pegasus.quickcheck.VpnApp
+import dev.simplego.pegasuscheck.quickcheck.AppInfo
+import dev.simplego.pegasuscheck.quickcheck.CaCert
+import dev.simplego.pegasuscheck.quickcheck.CollectPlan
+import dev.simplego.pegasuscheck.quickcheck.DeviceSnapshot
+import dev.simplego.pegasuscheck.quickcheck.ServiceRef
+import dev.simplego.pegasuscheck.quickcheck.SnapshotCollector
+import dev.simplego.pegasuscheck.quickcheck.VpnApp
 import java.io.File
 import java.io.IOException
 import java.security.KeyStore

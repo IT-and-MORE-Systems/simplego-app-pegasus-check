@@ -5,12 +5,12 @@ import json
 
 import pytest
 
-from pegasus import consent
-from pegasus.checks import CheckStore
-from pegasus.cli import build_parser
-from pegasus.consent import ITEMS, ROLE_DEVICE_OWNER_ONLY, ROLE_USER
-from pegasus.errors import ConsentRequired
-from pegasus.vault import open_json, seal_json
+from pegasus_check import consent
+from pegasus_check.checks import CheckStore
+from pegasus_check.cli import build_parser
+from pegasus_check.consent import ITEMS, ROLE_DEVICE_OWNER_ONLY, ROLE_USER
+from pegasus_check.errors import ConsentRequired
+from pegasus_check.vault import open_json, seal_json
 from tests import synth
 
 
@@ -127,7 +127,7 @@ def test_a_company_phone_cannot_be_checked_on_the_companys_word(layout, vault, l
 
 def test_the_data_owner_is_one_of_the_items_and_the_texts_say_who(layout):
     assert "data_owner" in ITEMS
-    from pegasus import i18n
+    from pegasus_check import i18n
     for lang in ("en", "de"):
         for key in ("consent.data_owner", "consent.data_owner_text", "consent.who_user", "consent.who_owner_only", "consent.who_owner_only_note"):
             assert i18n.table(lang)[key].strip()
@@ -148,7 +148,7 @@ def test_a_record_of_the_earlier_version_or_of_the_device_owner_is_not_valid(lay
 
 
 def test_the_command_line_refuses_an_owner_only_confirmation():
-    from pegasus.cli import build_parser
+    from pegasus_check.cli import build_parser
     ap = build_parser()
     args = ap.parse_args(["check", "consent", "abc", "--accept", ",".join(ITEMS), "--confirmed-by", "device-owner-only", "--present"])
     assert args.confirmed_by == "device-owner-only"

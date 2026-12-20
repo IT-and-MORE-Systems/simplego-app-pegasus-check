@@ -10,11 +10,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 sys.path.insert(0, str(ROOT))
 
-from pegasus import indicators                       # noqa: E402
-from pegasus.checks import CheckStore                 # noqa: E402
-from pegasus.consent import ITEMS, ROLE_USER                     # noqa: E402
-from pegasus.paths import Layout                      # noqa: E402
-from pegasus.vault import Vault                       # noqa: E402
+from pegasus_check import indicators                       # noqa: E402
+from pegasus_check.checks import CheckStore                 # noqa: E402
+from pegasus_check.consent import ITEMS, ROLE_USER                     # noqa: E402
+from pegasus_check.paths import Layout                      # noqa: E402
+from pegasus_check.vault import Vault                       # noqa: E402
 from tests import synth                               # noqa: E402
 
 FAST_KDF = {"name": "scrypt", "n": 2 ** 10, "r": 8, "p": 1}     # tests only
@@ -50,8 +50,8 @@ def consented(layout, vault, lists):
     return make
 
 
-MVT_VENV = os.environ.get("PEGASUS_MVT_VENV")
-MVT_ARTIFACTS = os.environ.get("PEGASUS_MVT_ARTIFACTS")
+MVT_VENV = os.environ.get("PEGASUS_CHECK_MVT_VENV")
+MVT_ARTIFACTS = os.environ.get("PEGASUS_CHECK_MVT_ARTIFACTS")
 
 needs_mvt = pytest.mark.skipif(not (MVT_VENV and MVT_ARTIFACTS and os.path.isdir(MVT_ARTIFACTS or "")),
-                               reason="set PEGASUS_MVT_VENV and PEGASUS_MVT_ARTIFACTS (see docs/DEVELOPMENT.md)")
+                               reason="set PEGASUS_CHECK_MVT_VENV and PEGASUS_CHECK_MVT_ARTIFACTS (see docs/DEVELOPMENT.md)")

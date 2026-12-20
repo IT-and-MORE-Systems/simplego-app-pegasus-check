@@ -23,7 +23,7 @@ Never open a public issue for a security problem. Never put real phone data, bac
 
 ## Scope
 
-In scope: the engine (`engine/pegasus/`), the tests and tools in this repository, and the knowledge texts when they are wrong in a way that could hurt someone. Of special interest:
+In scope: the engine (`engine/pegasus_check/`), the tests and tools in this repository, and the knowledge texts when they are wrong in a way that could hurt someone. Of special interest:
 
 - any path where phone data is read, written or kept without a valid consent record for that check;
 - any path where phone data, a key or a result stays on disk after a delete, or is written to disk unencrypted (outside the work folder that is wiped after every check);

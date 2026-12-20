@@ -23,7 +23,7 @@ from .vault import Vault
 
 
 def _passphrase():
-    p = os.environ.get("PEGASUS_PASSPHRASE")
+    p = os.environ.get("PEGASUS_CHECK_PASSPHRASE")
     return p if p else getpass.getpass("Vault passphrase: ")
 
 
@@ -43,9 +43,9 @@ def _out(obj):
 
 
 def build_parser():
-    ap = argparse.ArgumentParser(prog="pegasus", description="SimpleGo Pegasus Check engine (alpha)")
+    ap = argparse.ArgumentParser(prog="pegasus_check", description="SimpleGo Pegasus Check engine (alpha)")
     ap.add_argument("--version", action="version", version=__version__)
-    ap.add_argument("--mvt-venv", default=os.environ.get("PEGASUS_MVT_VENV"),
+    ap.add_argument("--mvt-venv", default=os.environ.get("PEGASUS_CHECK_MVT_VENV"),
                     help="folder of the pinned MVT environment")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status", help="pins, tools, indicator lists")
@@ -114,7 +114,7 @@ def main(argv=None):
                 store.give_consent(args.id, [x for x in args.accept.split(",") if x], args.confirmed_by.replace("-", "_"), args.present)
                 _out({"id": args.id, "consent": "recorded"})
             elif args.step == "analyze":
-                res = store.analyze(args.id, args.input, backup_password=os.environ.get("PEGASUS_BACKUP_PASSWORD"),
+                res = store.analyze(args.id, args.input, backup_password=os.environ.get("PEGASUS_CHECK_BACKUP_PASSWORD"),
                                     keep_data=args.keep_data)
                 _out({"id": args.id, "verdict": res.verdict, "headline": wording.headline(res.verdict, "en")})
             elif args.step == "show":

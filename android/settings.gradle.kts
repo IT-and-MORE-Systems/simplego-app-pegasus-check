@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 IT and More Systems (SimpleGo)
-rootProject.name = "simplego-pegasus-android"
+rootProject.name = "simplego-pegasus-check-android"
 
 pluginManagement {
     repositories {

@@ -31,7 +31,7 @@ MAGIC_BLOB = b"PGS1"
 MAGIC_STREAM = b"PGF1"
 CHUNK = 1024 * 1024
 KDF_DEFAULT = {"name": "scrypt", "n": 2 ** 15, "r": 8, "p": 1}
-_CANARY = b"simplego-pegasus-vault-ok"
+_CANARY = b"simplego-pegasus-check-vault-ok"
 
 
 def _scrypt(passphrase: str, salt: bytes, n: int, r: int, p: int) -> bytes:

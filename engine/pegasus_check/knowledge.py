@@ -26,7 +26,7 @@ import os
 
 
 def _data_dir():
-    env = os.environ.get("PEGASUS_HELP_DIR")
+    env = os.environ.get("PEGASUS_CHECK_HELP_DIR")
     if env:
         return pathlib.Path(env)
     return pathlib.Path(__file__).resolve().parents[2] / "shared" / "help"

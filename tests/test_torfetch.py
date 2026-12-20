@@ -6,8 +6,8 @@ import threading
 
 import pytest
 
-from pegasus.errors import FetchError
-from pegasus.torfetch import socks5_connect
+from pegasus_check.errors import FetchError
+from pegasus_check.torfetch import socks5_connect
 
 
 def test_socks5_sends_the_name_not_an_address():

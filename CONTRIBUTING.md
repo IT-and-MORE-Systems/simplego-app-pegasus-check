@@ -19,7 +19,7 @@ Bug reports, corrections to the knowledge texts (with a source), translations, t
 |---|---|
 | Python | 3.11 or newer (3.12 tested) |
 | Linux or WSL | needed for MVT; the unit tests also run elsewhere |
-| MVT | 2026.12.17, pinned and hash-locked in `engine/pegasus/data/mvt-requirements.txt` |
+| MVT | 2026.12.17, pinned and hash-locked in `engine/pegasus_check/data/mvt-requirements.txt` |
 | Chrome or Chromium | only to render the screens |
 | Pillow | only for `tools/make_design_gif.py` and `tools/make_mobile_overview.py` |
 | JDK 17 | for the Android quick check (`android/`, Gradle wrapper, Kotlin 2.2) |

@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 IT and More Systems (SimpleGo)
-package dev.simplego.pegasus.quickcheck
+package dev.simplego.pegasuscheck.quickcheck
 
 import kotlin.test.*
 
 /**
- * The public lists over a real Tor. Runs only when PEGASUS_TOR_SOCKS=host:port is set (Orbot on a phone,
+ * The public lists over a real Tor. Runs only when PEGASUS_CHECK_TOR_SOCKS=host:port is set (Orbot on a phone,
  * a Tor on the PC); otherwise it is reported as skipped. Nothing about a phone is involved: the snapshot is synthetic and
  * the one "planted" app id is taken from a real public list.
  */
 class LiveTorTest {
-    private val socks = System.getenv("PEGASUS_TOR_SOCKS").orEmpty()
+    private val socks = System.getenv("PEGASUS_CHECK_TOR_SOCKS").orEmpty()
 
     @Test fun realListsOverTorAndAPlantedPublicAppId() {
         // reported as SKIPPED, not as passed, when there is no Tor (JUnit assumption)
-        org.junit.jupiter.api.Assumptions.assumeTrue(socks.isNotEmpty(), "PEGASUS_TOR_SOCKS is not set: no Tor available")
+        org.junit.jupiter.api.Assumptions.assumeTrue(socks.isNotEmpty(), "PEGASUS_CHECK_TOR_SOCKS is not set: no Tor available")
         val fetcher = TorFetcher(socks.substringBefore(":"), socks.substringAfter(":").toInt())
         val store = ListStore(TestData.tmp())
         val m = store.update(fetcher, { fetcher.isTor() })

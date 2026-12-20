@@ -14,7 +14,7 @@ First look by the developers, **not legal advice**. The points marked "for the l
 
 ## Our code
 
-`engine/pegasus/` (code, texts, i18n tables, knowledge texts), `tests/`, `tools/`, `screens/theme.css` and the rendered screens in `docs/screens/`: AGPL-3.0-only, Copyright IT and More Systems. The files `engine/pegasus/data/*-requirements.txt` are lists of names, versions and hashes of other people's packages. They contain none of their code.
+`engine/pegasus_check/` (code, texts, i18n tables, knowledge texts), `tests/`, `tools/`, `screens/theme.css` and the rendered screens in `docs/screens/`: AGPL-3.0-only, Copyright IT and More Systems. The files `engine/pegasus_check/data/*-requirements.txt` are lists of names, versions and hashes of other people's packages. They contain none of their code.
 
 ## MVT and how we use it
 
@@ -34,7 +34,7 @@ MVT (Mobile Verification Toolkit) is published under **MVT License 1.1**, an ada
 
 **Rule: we never ship MVT.** Not in this repository, not in a release, not in a SimpleGo OS image built from it unless the licence terms for distribution (MVT License 1.1, sections 3.1, 3.2 and 3.4) are met in that image. What the App does instead:
 
-- At setup it installs MVT **from PyPI** into its own Python environment, with `pip install --require-hashes` from a lock file (`engine/pegasus/data/mvt-requirements.txt`) that names version 2026.12.17 and the SHA-256 of every package. The pinned wheel and source archive hashes are in `engine/pegasus/data/pins.json`; `MvtRuntime.verify()` refuses to run MVT when the lock or the installed set differs.
+- At setup it installs MVT **from PyPI** into its own Python environment, with `pip install --require-hashes` from a lock file (`engine/pegasus_check/data/mvt-requirements.txt`) that names version 2026.12.17 and the SHA-256 of every package. The pinned wheel and source archive hashes are in `engine/pegasus_check/data/pins.json`; `MvtRuntime.verify()` refuses to run MVT when the lock or the installed set differs.
 - **Licence:** MVT License 1.1 (an adaptation of the Mozilla Public License 2.0 with a Consensual Use Restriction). Text: https://github.com/mvt-project/mvt/blob/main/LICENSE (and in every MVT package as `LICENSE`).
 - **Where MVT's source is:** https://github.com/mvt-project/mvt (the pinned release is the tag `v2026.12.17`, commit `420534b5211484a226fa109bfc49c7a0aecc2f84`); the source archive is also on PyPI (`mvt-2026.12.17.tar.gz`, SHA-256 in `pins.json`).
 - AndroidQF (the Android collector) is likewise a separate download: the release asset from https://github.com/mvt-project/androidqf (licence: MVT License 1.1), checked against its pinned SHA-256 before use. pymobiledevice3 (GPL-3.0-or-later) is installed from PyPI into its own environment.
@@ -64,7 +64,7 @@ MVT (Mobile Verification Toolkit) is published under **MVT License 1.1**, an ada
 | Pillow | any recent | HPND | only to make the design GIF | https://python-pillow.org |
 | Chrome or Chromium | any recent | its own licences | only to render the screens | |
 
-All dependency versions are those hash-locked in `engine/requirements.lock` and in `engine/pegasus/data/`. The licences of the engine's own dependencies (Apache-2.0, BSD, MIT) are compatible with AGPL-3.0. pymobiledevice3 (GPL-3.0-or-later) is compatible with AGPL-3.0 as well, and we only call it as a separate process.
+All dependency versions are those hash-locked in `engine/requirements.lock` and in `engine/pegasus_check/data/`. The licences of the engine's own dependencies (Apache-2.0, BSD, MIT) are compatible with AGPL-3.0. pymobiledevice3 (GPL-3.0-or-later) is compatible with AGPL-3.0 as well, and we only call it as a separate process.
 
 ## Indicator lists
 

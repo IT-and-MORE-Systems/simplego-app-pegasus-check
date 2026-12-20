@@ -17,7 +17,7 @@ from .errors import FetchError, TorUnavailable
 
 ALLOWED_HOSTS = frozenset({"raw.githubusercontent.com", "check.torproject.org"})
 MAX_BYTES = 64 * 1024 * 1024
-UA = "simplego-pegasus"
+UA = "simplego-pegasus-check"
 
 
 def socks5_connect(proxy, host, port, timeout=60):

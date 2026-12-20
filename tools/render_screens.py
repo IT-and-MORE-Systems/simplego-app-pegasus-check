@@ -3,7 +3,7 @@
 # Copyright (c) 2026 IT and More Systems (SimpleGo)
 """Render the design proposal screens (laptop, 1440 x 900) to PNG, English and German.
 
-The texts come from the engine's own tables (engine/pegasus/data/i18n and
+The texts come from the engine's own tables (engine/pegasus_check/data/i18n and
 shared/help), so the screens show exactly the words the App will use. The
 data in the result screens is a sample, marked as such in the corner.
 
@@ -25,9 +25,9 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 
-from pegasus import knowledge, wording                       # noqa: E402
-from pegasus.i18n import t                                    # noqa: E402
-from pegasus.results import (Alert, IndicatorUse, ModuleRun, Result, TimelineEntry,    # noqa: E402
+from pegasus_check import knowledge, wording                       # noqa: E402
+from pegasus_check.i18n import t                                    # noqa: E402
+from pegasus_check.results import (Alert, IndicatorUse, ModuleRun, Result, TimelineEntry,    # noqa: E402
                              VERDICT_NONE, VERDICT_SUSPICIOUS)
 
 E = html.escape
@@ -531,7 +531,7 @@ def main():
         args = [a for a in args if a != chrome]
     out = (pathlib.Path(args[0]).resolve() if args else ROOT / "docs" / "screens")
     out.mkdir(parents=True, exist_ok=True)
-    work = pathlib.Path(tempfile.mkdtemp(prefix="pegasus-screens-"))
+    work = pathlib.Path(tempfile.mkdtemp(prefix="pegasus-check-screens-"))
     shutil.copy(ROOT / "screens" / "theme.css", work / "theme.css")
     shutil.copytree(ROOT / "screens" / "fonts", work / "fonts")
     only = [a for a in sys.argv if a.startswith("--only=")]

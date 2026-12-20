@@ -4,8 +4,8 @@ import hashlib
 
 import pytest
 
-from pegasus import acquire, agekeys
-from pegasus.mvtrun import pins
+from pegasus_check import acquire, agekeys
+from pegasus_check.mvtrun import pins
 
 
 def test_ios_plan_is_an_encrypted_full_backup_and_hides_the_password():
@@ -57,7 +57,7 @@ def test_pins_are_complete():
     p = pins()
     assert p["mvt"]["version"] == "2026.12.17" and len(p["mvt"]["wheel_sha256"]) == 64
     assert all(len(a["sha256"]) == 64 for a in p["androidqf"]["assets"].values())
-    from pegasus.mvtrun import DATA
+    from pegasus_check.mvtrun import DATA
     for k in ("mvt", "pymobiledevice3"):
         lock = DATA / p[k]["lock_file"]
         assert hashlib.sha256(lock.read_bytes()).hexdigest() == p[k]["lock_sha256"]

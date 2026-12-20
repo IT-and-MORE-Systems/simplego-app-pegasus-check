@@ -3,7 +3,7 @@
 # Copyright (c) 2026 IT and More Systems (SimpleGo)
 """The design image of the App, in the style of the SOS Light and Moneypenny
 designs: feature column on the left, the screens on a laptop on the right.
-Writes docs/screens/pegasus-design.en.gif and .de.gif (and a still PNG).
+Writes docs/screens/pegasus-check-design.en.gif and .de.gif (and a still PNG).
 
     python tools/render_screens.py && python tools/make_design_gif.py
 """
@@ -120,10 +120,10 @@ def main():
         for name, cap in zip(c["frames"], c["caps"]):
             shot = Image.open(SCR / ("%s.%s.png" % (name, lang))).convert("RGB")
             frames.append(laptop(base, shot, cap))
-        frames[0].save(SCR / ("pegasus-design.%s.png" % lang), optimize=True)
+        frames[0].save(SCR / ("pegasus-check-design.%s.png" % lang), optimize=True)
         pal = [f.convert("P", palette=Image.ADAPTIVE, colors=96, dither=Image.Dither.NONE) for f in frames]
-        pal[0].save(SCR / ("pegasus-design.%s.gif" % lang), save_all=True, append_images=pal[1:], duration=2200, loop=0, optimize=True)
-        print("wrote pegasus-design.%s.gif/.png" % lang)
+        pal[0].save(SCR / ("pegasus-check-design.%s.gif" % lang), save_all=True, append_images=pal[1:], duration=2200, loop=0, optimize=True)
+        print("wrote pegasus-check-design.%s.gif/.png" % lang)
 
 
 if __name__ == "__main__":

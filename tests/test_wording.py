@@ -5,8 +5,8 @@ import json
 
 import pytest
 
-from pegasus import i18n, wording
-from pegasus.results import VERDICT_NONE, VERDICT_SUSPICIOUS, parse_output
+from pegasus_check import i18n, wording
+from pegasus_check.results import VERDICT_NONE, VERDICT_SUSPICIOUS, parse_output
 from tests import synth
 from tests.synth import alert, match, write_mvt_output
 

@@ -32,7 +32,7 @@ html,body{margin:0;width:1280px;height:320px;background:#0a0a0b;overflow:hidden;
 
 def main():
     chrome = rs.find_chrome()
-    work = pathlib.Path(tempfile.mkdtemp(prefix="pegasus-banner-"))
+    work = pathlib.Path(tempfile.mkdtemp(prefix="pegasus-check-banner-"))
     shutil.copytree(ROOT / "screens" / "fonts", work / "fonts")
     (work / "b.html").write_text(HTML.replace("@@STARS@@", rs.stars(seed=5, n=60)).replace("@@SCAN@@", rs.scanner(330)), encoding="utf-8")
     out = ROOT / ".github" / "assets" / "simplego_pegasus-check_banner.png"

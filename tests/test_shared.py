@@ -4,7 +4,7 @@
 import json
 import pathlib
 
-from pegasus import helpindex, knowledge, wording
+from pegasus_check import helpindex, knowledge, wording
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHARED = ROOT / "shared"
@@ -20,7 +20,7 @@ def test_the_laptop_reads_the_shared_folder_and_no_second_copy_exists():
     assert knowledge.DATA == SHARED / "help"
     copies = [p for p in ROOT.rglob("*.en.md") if "shared" not in p.parts and not any(x.startswith(".") or x.endswith("venv") or x in ("build", "node_modules") for x in p.relative_to(ROOT).parts)]
     assert copies == []
-    assert not (ROOT / "engine" / "pegasus" / "data" / "knowledge").exists()
+    assert not (ROOT / "engine" / "pegasus_check" / "data" / "knowledge").exists()
 
 
 def test_index_covers_all_topics_with_hashes_dates_sources():
@@ -80,7 +80,7 @@ def test_the_product_name_is_simplego_pegasus_check_everywhere():
 
 
 def test_the_independence_line_is_in_the_app_and_the_docs():
-    from pegasus import i18n
+    from pegasus_check import i18n
     for lang, needle in (("en", "not affiliated with or endorsed by Amnesty International"), ("de", "Amnesty International")):
         assert needle in i18n.t(lang, "app.independence")
     for f in ("README.md", "docs/TRADEMARK.md", "docs/LEGAL.md"):
@@ -105,9 +105,30 @@ def test_mvt_is_never_part_of_the_package():
     # MVT is not a dependency of the engine's own environment; it has its own hash-locked file
     for lock in ("engine/requirements.lock", "engine/requirements-dev.lock"):
         assert not re.search(r"^mvt==", (ROOT / lock).read_text(encoding="utf-8"), re.M), lock
-    pins = json.loads((ROOT / "engine" / "pegasus" / "data" / "pins.json").read_text(encoding="utf-8"))["mvt"]
-    lock = (ROOT / "engine" / "pegasus" / "data" / pins["lock_file"]).read_text(encoding="utf-8")
+    pins = json.loads((ROOT / "engine" / "pegasus_check" / "data" / "pins.json").read_text(encoding="utf-8"))["mvt"]
+    lock = (ROOT / "engine" / "pegasus_check" / "data" / pins["lock_file"]).read_text(encoding="utf-8")
     assert "mvt==" + pins["version"] in lock and "--hash=sha256:" + pins["wheel_sha256"] in lock
     legal = (ROOT / "docs" / "LEGAL.md").read_text(encoding="utf-8")
     for needle in ("MVT is never part of our package", "MVT License 1.1", "https://github.com/mvt-project/mvt", "PyPI"):
         assert needle in legal
+
+
+def test_internal_names_use_pegasus_check():
+    """Decision of 2026-12-20: Python package pegasus_check, Kotlin package dev.simplego.pegasuscheck, PEGASUS_CHECK_* variables."""
+    import re
+    assert (ROOT / "engine" / "pegasus_check").is_dir() and not (ROOT / "engine" / "pegasus").exists()
+    assert (ROOT / "android" / "quickcheck" / "src" / "main" / "kotlin" / "dev" / "simplego" / "pegasuscheck").is_dir()
+    assert not (ROOT / "android" / "quickcheck" / "src" / "main" / "kotlin" / "dev" / "simplego" / "pegasus").exists()
+    old = re.compile(r"\b(from|import) pegasus\b(?!_)|-m pegasus\b(?!_)|engine/pegasus(?!_check)|PEGASUS_(?!CHECK_)|dev\.simplego\.pegasus(?!check)|simplego-pegasus(?!-check)")
+    skip_dirs = {".git", "build", ".gradle", "node_modules", "screens", "fonts"}
+    bad = []
+    for p in ROOT.rglob("*"):
+        if not p.is_file() or p.suffix in (".png", ".gif", ".jar", ".ttf") or p.name == "LICENSE" or p.name.endswith(".lock") or p.as_posix().endswith("tests/test_shared.py") or any(x in skip_dirs or x.endswith("venv") or x.startswith(".venv") for x in p.relative_to(ROOT).parts):
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        if old.search(text):
+            bad.append(str(p.relative_to(ROOT)))
+    assert bad == [], bad

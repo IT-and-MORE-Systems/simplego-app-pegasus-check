@@ -9,18 +9,18 @@ Three separate Python environments, each hash-locked, so nothing is mixed:
 | Environment | Holds | Lock file |
 |---|---|---|
 | engine (`.venv`) | cryptography, PyYAML, pyrage, pytest | `engine/requirements.lock`, `engine/requirements-dev.lock` |
-| MVT (`mvt-venv`) | MVT 2026.12.17 and its dependencies | `engine/pegasus/data/mvt-requirements.txt` |
-| iPhone backup (`ios-venv`) | pymobiledevice3 11.78.1 | `engine/pegasus/data/pymobiledevice3-requirements.txt` |
+| MVT (`mvt-venv`) | MVT 2026.12.17 and its dependencies | `engine/pegasus_check/data/mvt-requirements.txt` |
+| iPhone backup (`ios-venv`) | pymobiledevice3 11.78.1 | `engine/pegasus_check/data/pymobiledevice3-requirements.txt` |
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install --require-hashes -r engine/requirements-dev.lock -r engine/requirements.lock
-python3 -m venv mvt-venv && mvt-venv/bin/pip install --require-hashes --no-deps -r engine/pegasus/data/mvt-requirements.txt
-python3 -m venv ios-venv && ios-venv/bin/pip install --require-hashes --no-deps -r engine/pegasus/data/pymobiledevice3-requirements.txt
+python3 -m venv mvt-venv && mvt-venv/bin/pip install --require-hashes --no-deps -r engine/pegasus_check/data/mvt-requirements.txt
+python3 -m venv ios-venv && ios-venv/bin/pip install --require-hashes --no-deps -r engine/pegasus_check/data/pymobiledevice3-requirements.txt
 ```
 
 If `python3 -m venv` is missing (Ubuntu without `python3-venv` and without sudo), `pip install --user virtualenv` and `virtualenv DIR` do the same.
 
-The lock files were made with `pip-compile --generate-hashes`. To change a pin: edit `engine/pegasus/data/pins.json`, regenerate the lock, update `lock_sha256` in the pins, run all tests, and review the diff by hand.
+The lock files were made with `pip-compile --generate-hashes`. To change a pin: edit `engine/pegasus_check/data/pins.json`, regenerate the lock, update `lock_sha256` in the pins, run all tests, and review the diff by hand.
 
 ## Tests
 
@@ -28,8 +28,8 @@ The lock files were made with `pip-compile --generate-hashes`. To change a pin: 
 .venv/bin/python -m pytest -q                       # unit tests, no MVT, no network
 
 tools/fetch_mvt_test_artifacts.sh                   # public MVT test artifacts into a cache outside the repository
-PEGASUS_MVT_VENV=$PWD/mvt-venv \
-PEGASUS_MVT_ARTIFACTS=$HOME/.cache/simplego-pegasus/mvt-src/tests/artifacts \
+PEGASUS_CHECK_MVT_VENV=$PWD/mvt-venv \
+PEGASUS_CHECK_MVT_ARTIFACTS=$HOME/.cache/simplego-pegasus-check/mvt-src/tests/artifacts \
   .venv/bin/python -m pytest -q                     # also the real-MVT tests
 ```
 
@@ -50,27 +50,27 @@ Without the two variables the real-MVT tests are skipped, not failed.
 ## Command line
 
 ```sh
-export PEGASUS_HOME=$HOME/.local/share/simplego-pegasus-dev PEGASUS_MVT_VENV=$PWD/mvt-venv
+export PEGASUS_CHECK_HOME=$HOME/.local/share/simplego-pegasus-check-dev PEGASUS_CHECK_MVT_VENV=$PWD/mvt-venv
 cd engine
-python -m pegasus status
-python -m pegasus indicators update --socks 127.0.0.1:9050      # needs Tor
-python -m pegasus knowledge list --lang de
-python -m pegasus check new --platform ios                       # prints an id
-python -m pegasus check consent ID --accept data_owner,what_is_read,privacy,where_kept,how_deleted,limits,own_free_choice --confirmed-by user --present
-python -m pegasus check analyze ID --input /path/to/decrypted-or-plain/backup
-python -m pegasus check show ID --lang en
-python -m pegasus history
-python -m pegasus delete ID
+python -m pegasus_check status
+python -m pegasus_check indicators update --socks 127.0.0.1:9050      # needs Tor
+python -m pegasus_check knowledge list --lang de
+python -m pegasus_check check new --platform ios                       # prints an id
+python -m pegasus_check check consent ID --accept data_owner,what_is_read,privacy,where_kept,how_deleted,limits,own_free_choice --confirmed-by user --present
+python -m pegasus_check check analyze ID --input /path/to/decrypted-or-plain/backup
+python -m pegasus_check check show ID --lang en
+python -m pegasus_check history
+python -m pegasus_check delete ID
 ```
 
-The vault passphrase is asked for, or taken from `PEGASUS_PASSPHRASE` for scripts. An encrypted iPhone backup's password goes in `PEGASUS_BACKUP_PASSWORD`. The consent command has no option to skip anything.
+The vault passphrase is asked for, or taken from `PEGASUS_CHECK_PASSPHRASE` for scripts. An encrypted iPhone backup's password goes in `PEGASUS_CHECK_BACKUP_PASSWORD`. The consent command has no option to skip anything.
 
 ## Screens
 
 ```sh
 python tools/fetch_fonts.py           # Inter, SIL OFL, into screens/fonts (not committed)
 python tools/render_screens.py        # docs/screens/*.png, English and German, from the engine's own texts
-python tools/make_design_gif.py       # docs/screens/pegasus-design.{en,de}.{gif,png}
+python tools/make_design_gif.py       # docs/screens/pegasus-check-design.{en,de}.{gif,png}
 python tools/make_banner.py           # .github/assets/simplego_pegasus-check_banner.png
 ```
 
@@ -83,7 +83,7 @@ Needs Google Chrome or Chromium (`--chrome PATH` or the `CHROME` variable). The 
 ```sh
 cd android
 ./gradlew :quickcheck:test                       # 43 tests (JDK 17; the wrapper's Gradle 9.9.1 is hash-pinned); the live test is reported as skipped without Tor
-PEGASUS_TOR_SOCKS=127.0.0.1:9050 ./gradlew :quickcheck:test --tests '*LiveTorTest*' -i   # optional: the real lists over a real Tor
+PEGASUS_CHECK_TOR_SOCKS=127.0.0.1:9050 ./gradlew :quickcheck:test --tests '*LiveTorTest*' -i   # optional: the real lists over a real Tor
 ANDROID_HOME=/path/to/sdk ./gradlew :collector:compileKotlin    # the Android part, against the SDK stubs only
 ```
 

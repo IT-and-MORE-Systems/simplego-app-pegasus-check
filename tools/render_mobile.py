@@ -27,7 +27,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from pegasus import knowledge                            # noqa: E402
+from pegasus_check import knowledge                            # noqa: E402
 import render_screens as rs                               # noqa: E402
 
 E = html.escape
@@ -304,7 +304,7 @@ def main():
     check = "--check" in sys.argv
     out = pathlib.Path(args[0]).resolve() if args else ROOT / "docs" / "screens" / "mobile"
     chrome = rs.find_chrome()
-    work = pathlib.Path(tempfile.mkdtemp(prefix="pegasus-mobile-"))
+    work = pathlib.Path(tempfile.mkdtemp(prefix="pegasus-check-mobile-"))
     shutil.copytree(ROOT / "screens" / "fonts", work / "fonts")
     for lang in ("en", "de"):
         (out / lang).mkdir(parents=True, exist_ok=True)

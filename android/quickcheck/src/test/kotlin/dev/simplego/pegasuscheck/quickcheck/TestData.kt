@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 IT and More Systems (SimpleGo)
-package dev.simplego.pegasus.quickcheck
+package dev.simplego.pegasuscheck.quickcheck
 
 import org.json.JSONArray
 import org.json.JSONObject
@@ -15,7 +15,7 @@ object TestData {
     const val PLANTED_APK_SHA1 = "fedcba9876543210fedcba9876543210fedcba98"
     const val PLANTED_CA = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
 
-    val shared: File = File(System.getProperty("pegasus.shared") ?: error("pegasus.shared not set")).also { require(it.isDirectory) }
+    val shared: File = File(System.getProperty("pegasuscheck.shared") ?: error("pegasuscheck.shared not set")).also { require(it.isDirectory) }
     val source = FileSource(shared)
 
     fun tmp(): File = Files.createTempDirectory("pegasus-test").toFile()

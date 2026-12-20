@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 IT and More Systems (SimpleGo)
-package dev.simplego.pegasus.quickcheck
+package dev.simplego.pegasuscheck.quickcheck
 
 /** What the quick check reads from the phone. Plain data: the Android side fills it (see the collector module). */
 data class AppInfo(

@@ -6,11 +6,11 @@ import pathlib
 
 import pytest
 
-from pegasus import indicators
-from pegasus.checks import CheckStore
-from pegasus.errors import FetchError, VaultError
-from pegasus.results import VERDICT_NONE, VERDICT_SUSPICIOUS
-from pegasus.vault import Vault
+from pegasus_check import indicators
+from pegasus_check.checks import CheckStore
+from pegasus_check.errors import FetchError, VaultError
+from pegasus_check.results import VERDICT_NONE, VERDICT_SUSPICIOUS
+from pegasus_check.vault import Vault
 from tests import synth
 from tests.conftest import FAST_KDF
 from tests.synth import alert, match
@@ -54,7 +54,7 @@ def test_the_lists_given_to_mvt_are_the_stored_ones(layout, consented, lists):
 
 
 def test_no_lists_no_check(layout, vault):
-    from pegasus.consent import ITEMS, ROLE_USER
+    from pegasus_check.consent import ITEMS, ROLE_USER
     store = CheckStore(layout, vault, runtime=synth.FakeRuntime([]))
     cid = store.new_check("ios")
     store.give_consent(cid, ITEMS, ROLE_USER, True)

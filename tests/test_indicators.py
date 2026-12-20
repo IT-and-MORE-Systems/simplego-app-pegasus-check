@@ -6,9 +6,9 @@ import json
 
 import pytest
 
-from pegasus import indicators
-from pegasus.errors import FetchError, TorUnavailable
-from pegasus.torfetch import TorFetcher
+from pegasus_check import indicators
+from pegasus_check.errors import FetchError, TorUnavailable
+from pegasus_check.torfetch import TorFetcher
 from tests import synth
 
 

@@ -23,7 +23,7 @@ shared/
           wording-rules.json (the words no result text may contain)
 ```
 
-- The laptop engine reads `shared/help` (`engine/pegasus/knowledge.py`) and merges `shared/ui/common.<lang>.json` into its own texts.
+- The laptop engine reads `shared/help` (`engine/pegasus_check/knowledge.py`) and merges `shared/ui/common.<lang>.json` into its own texts.
 - The Android module packages the same folder as assets (`assets.srcDir("../../shared")`) and its Kotlin code reads `index.json` and verifies every text against the SHA-256 in it (`Help.kt`).
 - `index.json` is generated (`python tools/build_help_index.py`). Tests on both sides fail when it is out of date, when a text does not match its hash, when a second copy of a help text exists anywhere else, when English and German keys differ, and when a result text uses a forbidden word.
 - The format is in [`shared/help/FORMAT.md`](../shared/help/FORMAT.md).

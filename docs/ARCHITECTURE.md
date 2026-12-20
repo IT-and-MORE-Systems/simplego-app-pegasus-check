@@ -9,7 +9,7 @@ SimpleGo Pegasus Check checks a phone for known traces of mercenary spyware. It 
 | MVT is Python | The engine and MVT can use the same interpreter on the target system, and the engine can read MVT's output without a bridge. |
 | Small job | The engine starts programs, reads JSON, seals files and deletes them. It does no heavy work and has no real-time needs. |
 | Reviewable | One standard-library-heavy package with three small dependencies (cryptography, PyYAML, pyrage), all hash-locked. |
-| Replaceable | The interface to the screens is a command line that prints JSON (`python -m pegasus`). SimpleGo OS's shell is written in Rust. When the App moves into the OS, the Rust side can call that interface, or the engine can be ported. The result model, the wording and the texts are plain data and do not change. |
+| Replaceable | The interface to the screens is a command line that prints JSON (`python -m pegasus_check`). SimpleGo OS's shell is written in Rust. When the App moves into the OS, the Rust side can call that interface, or the engine can be ported. The result model, the wording and the texts are plain data and do not change. |
 
 The engine itself is not MVT code and does not import it: MVT runs in its own environment.
 
@@ -69,4 +69,4 @@ See [SECURITY_MODEL.md](SECURITY_MODEL.md) for keys and threats.
 
 ## The pins
 
-`engine/pegasus/data/pins.json` names the versions the App uses, with their hashes: MVT 2026.12.17, pymobiledevice3 11.78.1 and AndroidQF 1.8.3 (SHA-256 of every release asset). `verify()` refuses to run MVT when the lock file or the installed packages differ from the pins. Updating a pin is a reviewed change, never an automatic one.
+`engine/pegasus_check/data/pins.json` names the versions the App uses, with their hashes: MVT 2026.12.17, pymobiledevice3 11.78.1 and AndroidQF 1.8.3 (SHA-256 of every release asset). `verify()` refuses to run MVT when the lock file or the installed packages differ from the pins. Updating a pin is a reviewed change, never an automatic one.

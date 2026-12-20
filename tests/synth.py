@@ -14,7 +14,7 @@ import pathlib
 
 import yaml
 
-from pegasus.mvtrun import RunInfo
+from pegasus_check.mvtrun import RunInfo
 
 MARKER = "MARKER-7f3a9c-private-text"      # stands for private phone content
 PLANTED = "badbadbad.example.org"           # the planted indicator (fake domain)
@@ -55,7 +55,7 @@ class FakeIndicatorServer:
                 stix_bundle(domains, name=name, modified=modified)).encode()
             entries.append({"type": "github", "name": name, "sources": sources, "references": ["https://example.org/ref"],
                             "github": {"owner": "example-org", "repo": "example-repo", "branch": "main", "path": path}})
-        from pegasus.indicators import INDEX_URL
+        from pegasus_check.indicators import INDEX_URL
         self.files[INDEX_URL] = yaml.safe_dump({"indicators": entries}).encode()
         self.calls = []
 

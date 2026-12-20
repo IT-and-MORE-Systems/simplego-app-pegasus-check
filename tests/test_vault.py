@@ -5,9 +5,9 @@ import secrets
 
 import pytest
 
-from pegasus.errors import VaultError
-from pegasus.paths import Layout
-from pegasus.vault import (OpenReader, SealWriter, Vault, open_bytes, open_dir, open_json, seal_bytes, seal_dir,
+from pegasus_check.errors import VaultError
+from pegasus_check.paths import Layout
+from pegasus_check.vault import (OpenReader, SealWriter, Vault, open_bytes, open_dir, open_json, seal_bytes, seal_dir,
                            seal_json, shred_tree)
 from tests.conftest import FAST_KDF
 

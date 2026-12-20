@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 IT and More Systems (SimpleGo)
-package dev.simplego.pegasus.quickcheck
+package dev.simplego.pegasuscheck.quickcheck
 
 import kotlin.test.*
-import dev.simplego.pegasus.quickcheck.TestData.PLANTED_CA
-import dev.simplego.pegasus.quickcheck.TestData.PLANTED_CERT
-import dev.simplego.pegasus.quickcheck.TestData.PLANTED_PKG
+import dev.simplego.pegasuscheck.quickcheck.TestData.PLANTED_CA
+import dev.simplego.pegasuscheck.quickcheck.TestData.PLANTED_CERT
+import dev.simplego.pegasuscheck.quickcheck.TestData.PLANTED_PKG
 
 class ConsentTest {
     private val user = ConfirmedBy.USER

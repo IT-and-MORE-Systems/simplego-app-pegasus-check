@@ -7,7 +7,7 @@ import re
 
 import pytest
 
-from pegasus import knowledge
+from pegasus_check import knowledge
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCES = (ROOT / "docs" / "SOURCES.md").read_text(encoding="utf-8")

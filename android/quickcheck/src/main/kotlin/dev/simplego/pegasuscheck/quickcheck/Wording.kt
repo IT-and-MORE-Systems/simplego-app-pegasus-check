@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 IT and More Systems (SimpleGo)
-package dev.simplego.pegasus.quickcheck
+package dev.simplego.pegasuscheck.quickcheck
 
 import org.json.JSONObject
 import java.io.File

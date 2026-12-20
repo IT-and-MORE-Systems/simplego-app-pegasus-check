@@ -49,7 +49,7 @@ SimpleGo Pegasus Check also comes in a mobile version. **The thorough check stay
 
 The design proposal, as images in English and German, is in [docs/screens/](docs/screens/): start, consent, connect the phone (iPhone and Android), progress, the two results, history, delete, indicator lists, and the knowledge and help section.
 
-<p align="center"><img src="docs/screens/pegasus-design.en.gif" alt="SimpleGo Pegasus Check design" width="80%"></p>
+<p align="center"><img src="docs/screens/pegasus-check-design.en.gif" alt="SimpleGo Pegasus Check design" width="80%"></p>
 
 ## Getting started
 
@@ -59,14 +59,14 @@ Needs Linux or WSL (MVT does not run natively on Windows), Python 3.11+, and for
 # the engine's own environment (hash-locked)
 python3 -m venv .venv && .venv/bin/pip install --require-hashes -r engine/requirements-dev.lock -r engine/requirements.lock
 # MVT in its own environment (hash-locked, pinned)
-python3 -m venv mvt-venv && mvt-venv/bin/pip install --require-hashes --no-deps -r engine/pegasus/data/mvt-requirements.txt
+python3 -m venv mvt-venv && mvt-venv/bin/pip install --require-hashes --no-deps -r engine/pegasus_check/data/mvt-requirements.txt
 
 # unit tests (no MVT, no network)
 .venv/bin/python -m pytest -q
 
 # with the real MVT on its public test artifacts
 tools/fetch_mvt_test_artifacts.sh
-PEGASUS_MVT_VENV=$PWD/mvt-venv PEGASUS_MVT_ARTIFACTS=$HOME/.cache/simplego-pegasus/mvt-src/tests/artifacts .venv/bin/python -m pytest -q
+PEGASUS_CHECK_MVT_VENV=$PWD/mvt-venv PEGASUS_CHECK_MVT_ARTIFACTS=$HOME/.cache/simplego-pegasus-check/mvt-src/tests/artifacts .venv/bin/python -m pytest -q
 ```
 
 See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the command line, the screens and the tools.

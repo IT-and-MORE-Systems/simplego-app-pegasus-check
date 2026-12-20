@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Copyright (c) 2026 IT and More Systems (SimpleGo)
-package dev.simplego.pegasus.quickcheck
+package dev.simplego.pegasuscheck.quickcheck
 
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
@@ -45,7 +45,7 @@ class TorFetcher(
             val tls = (SSLSocketFactory.getDefault() as SSLSocketFactory).createSocket(raw, u.host, 443, true) as javax.net.ssl.SSLSocket
             tls.startHandshake()
             val path = (u.rawPath.ifEmpty { "/" }) + (u.rawQuery?.let { "?$it" } ?: "")
-            tls.outputStream.write(("GET $path HTTP/1.0\r\nHost: ${u.host}\r\nUser-Agent: simplego-pegasus\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n").toByteArray())
+            tls.outputStream.write(("GET $path HTTP/1.0\r\nHost: ${u.host}\r\nUser-Agent: simplego-pegasus-check\r\nAccept-Encoding: identity\r\nConnection: close\r\n\r\n").toByteArray())
             tls.outputStream.flush()
             val (status, headers, body) = readResponse(tls.inputStream)
             if (status in setOf(301, 302, 307, 308) && hops < 3) {
