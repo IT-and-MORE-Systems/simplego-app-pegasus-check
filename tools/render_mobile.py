@@ -27,7 +27,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 sys.path.insert(0, str(ROOT / "tools"))
 
-from pegasus_check import knowledge                            # noqa: E402
+from pegasus_check import knowledge, licences                            # noqa: E402
 import render_screens as rs                               # noqa: E402
 
 E = html.escape
@@ -288,9 +288,33 @@ def m_help_article(lang, tid="what-is-mercenary-spyware"):
     return frame(lang, t["m.help.title"], body)
 
 
+def m_lists(lang):
+    t = texts(lang)
+    ct = lambda k, **kw: licences_text(lang, k, **kw)
+    cards = ""
+    for it in rs.list_items():
+        d = licences.describe(it, lang)
+        pubs = "".join('<div style="font-size:14px;line-height:19px;color:#E8E2CC">%s</div>' % E(x) for x in d["publishers"])
+        cards += ('<div class="card" style="padding:10px 14px;margin-bottom:8px"><div style="font-weight:600;font-size:15px;line-height:20px">%s</div>%s'
+                  '<div style="font-size:14px;line-height:19px;color:#9C9CA3;margin-top:4px">%s: %s</div>'
+                  '<div style="font-size:14px;line-height:19px;color:#6E6E76">%s %s · %s %s</div></div>') % (
+            E(it["name"]), pubs, E(t["m.lists.hosted"]), E(d["hosted_under"]), E(t["m.lists.fetched"]), it["fetched"], E(t["m.lists.newest"]), it["newest"])
+    exn, exp = rs.excluded_sample()
+    ex = ('<div class="card amber" style="padding:10px 14px"><h3 style="font-size:15px">%s</h3><div style="font-size:14px;line-height:19px;color:#F2F2F2">%s</div></div>') % (
+        E(ct("licence.excluded_title")), E(ct("licence.excluded_line", name=exn, publisher=exp, reason=ct("licence.reason_no_licence"))))
+    body = ('<div class="scrl" style="bottom:0;top:12px"><p class="lead" style="margin-top:0;font-size:14px;line-height:19px">%s</p><div style="margin-top:8px">%s</div>%s<div class="fade"></div></div>') % (
+        E(t["m.lists.subtitle"]), cards, ex)
+    return frame(lang, t["m.lists.title"], body, sample=True)
+
+
+def licences_text(lang, key, **kw):
+    from pegasus_check.i18n import t as tt
+    return tt(lang, key, **kw)
+
+
 SCREENS = [("01-start", m_start), ("02-consent", m_consent), ("03-quick-check-running", m_running),
            ("04-result-nothing-suspicious", m_result_none), ("05-result-suspicious-entry", m_result_susp),
-           ("06-help-home", m_help_home), ("07-help-article", m_help_article)]
+           ("06-help-home", m_help_home), ("07-help-article", m_help_article), ("08-indicator-lists", m_lists)]
 
 CHECK_JS = """<script>window.addEventListener('load',function(){
 var b=document.querySelector('.body'),o=b.scrollHeight-b.clientHeight,tiny=[],mid={};
@@ -318,7 +342,7 @@ def main():
                                       "file:///" + str(chk).replace("\\", "/")], capture_output=True, text=True, timeout=120).stdout
                 m = re.search(r"data-check='([^']*)'|data-check=\"([^\"]*)\"", dom)
                 res = json.loads(html.unescape(m.group(1) or m.group(2))) if m else {}
-                intended = name.startswith(("07", "02"))          # the article and the consent list scroll, and fade out on purpose
+                intended = name.startswith(("07", "02", "08"))          # the article and the consent list scroll, and fade out on purpose
                 bad = res.get("tiny") or (res.get("overflow", 0) > 0 and not intended)
                 print(("CHECK-FAIL " if bad else "check ok  ") + page.name, "overflow=%s" % res.get("overflow"), "tiny=%s" % res.get("tiny"),
                       "12-14px: %s" % ", ".join(sorted(res.get("mid", {}))))

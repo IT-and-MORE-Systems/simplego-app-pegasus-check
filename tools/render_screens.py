@@ -25,7 +25,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 
-from pegasus_check import knowledge, wording                       # noqa: E402
+from pegasus_check import knowledge, licences, wording                       # noqa: E402
 from pegasus_check.i18n import t                                    # noqa: E402
 from pegasus_check.results import (Alert, IndicatorUse, ModuleRun, Result, TimelineEntry,    # noqa: E402
                              VERDICT_NONE, VERDICT_SUSPICIOUS)
@@ -407,17 +407,49 @@ def s_delete(lang):
     return s_history(lang, overlay=ov)
 
 
+# sample rows for the lists page: real list names, publishers and hosts of MVT's index (checked 2026-12-20), sample dates
+LIST_PAGE = [("NSO Group Pegasus Indicators of Compromise", "2026-12-19", "2024-01-26", 1549),
+             ("Predator Spyware Indicators of Compromise", "2026-12-19", "2023-09-26", 583),
+             ("RCS Lab Spyware Indicators of Compromise", "2026-12-19", "2022-06-23", 40),
+             ("Stalkerware Indicators of Compromise", "2026-12-19", "2026-10-20", 6086)]
+
+
+def list_items():
+    """Manifest-like items for the sample rows, built from the index we checked."""
+    idx = {i["name"]: i for i in licences.table()["index_checked"]}
+    out = []
+    for name, fetched, newest, entries in LIST_PAGE:
+        i = idx[name]
+        out.append({"name": name, "sources": i["sources"], "url": "https://raw.githubusercontent.com/%s/main/%s" % (i["host"], i["path"]),
+                    "fetched": fetched, "newest": newest, "entries": entries})
+    return out
+
+
+def excluded_sample():
+    i = next(x for x in licences.table()["index_checked"] if "Zimperium" in x["sources"])
+    return i["name"], "Zimperium"
+
+
 def s_indicators(lang):
-    body = "".join("<tr><td>%s</td><td class='m'>%s</td><td class='m nw'>%s</td><td class='m nw'>%s</td><td class='m' style='text-align:right'>%s</td></tr>" % (
-        E(n), E(s), f, nw, "{:,}".format(e)) for n, s, f, nw, e in LISTS)
-    main = ('<div class="crumbs"><span class="on">%s</span></div><div class="row"><div><h1>%s</h1><p class="lead">%s</p></div><div class="sp"></div>'
-            '<div style="text-align:right"><span class="pill gold"><span class="dot" style="margin-right:6px"></span>%s</span><div style="height:12px"></div><span class="btn gold">%s</span></div></div>'
-            '<div class="card" style="margin-top:22px;padding:12px 18px"><table><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th><th style="text-align:right">%s</th></tr>%s</table></div>'
-            '<p class="t" style="margin-top:14px;color:var(--dim);font-size:14px;max-width:900px">%s</p>') % (
+    rows = ""
+    for it in list_items():
+        d = licences.describe(it, lang)
+        pubs = "".join("<div>%s</div>" % E(x) for x in d["publishers"])
+        rows += ("<tr><td><div>%s</div><div style='color:var(--dim);font-size:14px;margin-top:3px'>%s %s &nbsp;·&nbsp; %s %s</div></td>"
+                 "<td class='m'>%s</td><td class='m'>%s</td><td class='m' style='text-align:right'>%s</td></tr>") % (
+            E(it["name"]), E(t(lang, "indicators.col_fetched")), it["fetched"], E(t(lang, "indicators.col_newest")), it["newest"], pubs,
+            E(d["hosted_under"]), "{:,}".format(it["entries"]))
+    ex_name, ex_pub = excluded_sample()
+    ex = ('<div class="card" style="margin-top:14px;padding:12px 20px"><div class="row"><b style="font-size:15px">%s</b></div>'
+          '<div style="margin-top:4px;font-size:14px;color:var(--muted)">%s</div></div>') % (
+        E(t(lang, "licence.excluded_title")), E(t(lang, "licence.excluded_line", name=ex_name, publisher=ex_pub, reason=t(lang, "licence.reason_no_licence"))))
+    main = ('<div class="crumbs"><span class="on">%s</span></div><div class="row"><div><h1>%s</h1><p class="lead" style="margin-top:6px;font-size:16px">%s</p></div><div class="sp"></div>'
+            '<div style="text-align:right"><span class="pill gold"><span class="dot" style="margin-right:6px"></span>%s</span><div style="height:10px"></div><span class="btn gold">%s</span></div></div>'
+            '<div class="card" style="margin-top:14px;padding:8px 18px"><table><tr><th>%s</th><th>%s</th><th>%s</th><th style="text-align:right">%s</th></tr>%s</table></div>%s'
+            '<p class="t" style="margin-top:10px;color:var(--dim);font-size:14px;max-width:1000px">%s</p>') % (
         E(t(lang, "nav.indicators")), E(t(lang, "indicators.title")), E(t(lang, "indicators.subtitle")), E(t(lang, "indicators.tor_ok")),
-        E(t(lang, "indicators.update")), E(t(lang, "indicators.col_name")), E(t(lang, "indicators.col_source")),
-        E(t(lang, "indicators.col_fetched")), E(t(lang, "indicators.col_newest")), E(t(lang, "indicators.col_entries")), body,
-        E(t(lang, "indicators.limits")))
+        E(t(lang, "indicators.update")), E(t(lang, "indicators.col_name")), E(t(lang, "licence.col_publishers")), E(t(lang, "licence.hosted_under")),
+        E(t(lang, "indicators.col_entries")), rows, ex, E(t(lang, "indicators.limits")))
     return frame(lang, "indicators", main, sample=True)
 
 

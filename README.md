@@ -81,7 +81,7 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the command line, the screens
 | [docs/MOBILE.md](docs/MOBILE.md) | the mobile version: shared data, Android quick check, iPhone and Phone plans |
 | [shared/help/FORMAT.md](shared/help/FORMAT.md) | the shared help data format |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | build, tests, screens, regenerating images |
-| [docs/SOURCES.md](docs/SOURCES.md) | sources of the knowledge and help texts, with dates |
+| [docs/SOURCES.md](docs/SOURCES.md) | sources of the help texts with dates, and the licence or terms of every indicator-list source |
 | [docs/LEGAL.md](docs/LEGAL.md) | third-party components, the MVT licence and how we use MVT |
 | [docs/DISCLAIMER.md](docs/DISCLAIMER.md) | disclaimer (EN/DE) |
 | [docs/TRADEMARK.md](docs/TRADEMARK.md) | trademark notice (EN/DE) |
