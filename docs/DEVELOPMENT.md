@@ -74,6 +74,8 @@ python tools/make_design_gif.py       # docs/screens/pegasus-design.{en,de}.{gif
 python tools/make_banner.py           # .github/assets/simplego_pegasus_banner.png
 ```
 
+The screens are laptop screens and show no SimpleGo Dock (the Dock is the phone host's element). The bar on top and the sidebar are a mock of the laptop host. If a screen ever shows the Dock, it has to be built exactly from the Dock reference of the SimpleGo project (starry sky, GO, chevrons, side handles).
+
 Needs Google Chrome or Chromium (`--chrome PATH` or the `CHROME` variable). The result screens show sample data and say so in the corner.
 
 ## Not done yet

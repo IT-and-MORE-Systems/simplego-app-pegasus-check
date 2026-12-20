@@ -61,6 +61,6 @@ The help texts are written by us, in our own words, from the sources in [SOURCES
 
 1. The reading of MVT License 1.1 (separate program, section 3.0, "Larger Work", "Incompatible With Secondary Licenses") against our AGPL-3.0 App, above all if a future SimpleGo OS image bundles MVT.
 2. The licence of each indicator source, before any list is bundled.
-3. The product name (see [TRADEMARK.md](TRADEMARK.md)).
+3. The product name, which is decided; the register search and a lawyer's view of the confusion risk with NSO Group's product are still recommended (see [TRADEMARK.md](TRADEMARK.md)).
 4. Whether the consent step is enough as a "Data Owner" consent in the sense of section 3.0 for the situations where a person hands their phone to a helper, and how to word that for lawyers and NGOs.
 5. Data-protection law (GDPR) for the case where a helper organisation uses the App on other people's phones: the App keeps everything local, but the organisation is the controller.

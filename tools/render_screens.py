@@ -173,6 +173,8 @@ NAV = [("check", "scan"), ("history", "clock"), ("knowledge", "book"), ("indicat
 
 
 def frame(lang, active, main, overlay="", sample=False):
+    # The system bar on top is a mock of the laptop host. The phone Dock (GO, bell, moon) is NOT drawn on
+    # any Pegasus screen; if one ever shows it, it must be built from .simplego/briefings/dock-reference.md.
     nav = "".join('<a class="%s">%s<span>%s</span></a>' % ("on" if k == active else "", ico(i), E(t(lang, "nav." + k)))
                   for k, i in NAV)
     return ('<!doctype html><html lang="%s"><head><meta charset="utf-8"><link rel="stylesheet" href="theme.css"></head><body>'
